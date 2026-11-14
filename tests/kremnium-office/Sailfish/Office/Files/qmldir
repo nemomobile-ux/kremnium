@@ -1,0 +1,4 @@
+module Sailfish.Office.Files
+TrackerDocumentProvider 1.0 TrackerDocumentProvider.qml
+FilterModel 1.0 FilterModel.qml
+DocumentListModel 1.0 DocumentListModel.qml
