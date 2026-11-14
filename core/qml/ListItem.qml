@@ -29,11 +29,14 @@ BackgroundItem {
     property bool highlighted: down || menuOpen
     property var contextMenu: null
     property Item _menuItem: contextMenu
+    property bool hidden: false
 
     implicitWidth: parent ? parent.width : Screen.width
-    implicitHeight: contentHeight
+    implicitHeight: hidden ? 0 : contentHeight
     width: parent ? parent.width : implicitWidth
-    height: contentHeight
+    height: hidden ? 0 : contentHeight
+    visible: !hidden
+    opacity: hidden ? 0.0 : 1.0
 
     property bool _remorseActive: false
 
