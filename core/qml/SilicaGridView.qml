@@ -9,6 +9,11 @@ Flickable {
     property alias cellHeight: gridView.cellHeight
     property alias header: gridView.header
     property alias footer: gridView.footer
+    property alias headerItem: gridView.headerItem
+    property alias footerItem: gridView.footerItem
+    property alias contentItem: gridView.contentItem
+    property alias originY: gridView.originY
+    property alias originX: gridView.originX
     property alias count: gridView.count
     property alias currentIndex: gridView.currentIndex
     property alias currentItem: gridView.currentItem

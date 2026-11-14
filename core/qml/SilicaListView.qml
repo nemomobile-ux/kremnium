@@ -12,6 +12,11 @@ Flickable {
     property alias section: listView.section
     property alias header: listView.header
     property alias footer: listView.footer
+    property alias headerItem: listView.headerItem
+    property alias footerItem: listView.footerItem
+    property alias contentItem: listView.contentItem
+    property alias originY: listView.originY
+    property alias originX: listView.originX
     property alias spacing: listView.spacing
     property alias orientation: listView.orientation
     property alias snapMode: listView.snapMode
