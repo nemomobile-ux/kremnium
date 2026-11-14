@@ -11,6 +11,8 @@ Item {
     property int textLeftMargin: Theme.horizontalPageMargin
     property int textRightMargin: Theme.horizontalPageMargin
     property int textMargin: Theme.horizontalPageMargin
+    property int inputMethodHints: Qt.ImhNone
+    property alias _editor: input
 
     function forceActiveFocus() { input.forceActiveFocus() }
     onActiveFocusChanged: if (activeFocus) input.forceActiveFocus()
@@ -25,6 +27,7 @@ Item {
         anchors.rightMargin: root.textRightMargin
         verticalAlignment: Text.AlignVCenter
         color: Theme.primaryColor
+        inputMethodHints: root.inputMethodHints
     }
     Label {
         anchors.fill: input
