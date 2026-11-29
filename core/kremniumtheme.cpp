@@ -18,7 +18,6 @@
  */
 
 
-#include <sizing.h>
 
 #include "kremniumtheme.h"
 #include <QRegularExpression>
