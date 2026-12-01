@@ -44,6 +44,10 @@ void tst_ApplicationWindow::rootOfQuickView()
     QTRY_COMPARE(page->property("pageStack").value<QObject*>(), pageStack);
     QCOMPARE(root->width(), 480.0);
     QCOMPARE(root->height(), 800.0);
+    QCOMPARE(root->property("orientation").toInt(), int(Qt::PortraitOrientation));
+    view.resize(800, 480);
+    QTRY_COMPARE(root->property("orientation").toInt(), int(Qt::LandscapeOrientation));
+    QTRY_COMPARE(page->width(), 800.0);
 
     // No second window next to the view.
     QCoreApplication::processEvents();

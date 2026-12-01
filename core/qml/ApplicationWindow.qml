@@ -34,6 +34,7 @@ Item {
     property Item mainPage
     property int allowedOrientations: Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedPortraitOrientation | Qt.InvertedLandscapeOrientation
     property int defaultAllowedOrientations: allowedOrientations
+    readonly property int orientation: width > height ? Qt.LandscapeOrientation : Qt.PortraitOrientation
     property int _defaultPageOrientations: 15 // Orientation.All
     property int _defaultLabelFormat: Text.AutoText
     property real bottomMargin: 0
