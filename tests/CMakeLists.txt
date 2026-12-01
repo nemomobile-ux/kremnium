@@ -1,3 +1,4 @@
 add_subdirectory(kremnium-calculator)
 add_subdirectory(kremnium-clock)
 add_subdirectory(silicacomponentgallery)
+add_subdirectory(applicationwindow)

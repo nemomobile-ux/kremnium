@@ -54,5 +54,6 @@ endif()
 
 option(BUILD_TESTING "Build tests and examples" ON)
 if(BUILD_TESTING)
+    enable_testing()
     add_subdirectory(tests)
 endif()
