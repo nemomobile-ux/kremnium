@@ -9,6 +9,8 @@ BackgroundItem {
     property int currentIndex: -1
     property var currentItem: null
     property var menu: null
+    property alias labelColor: labelLabel.color
+    property alias valueColor: valueLabel.color
 
     signal activated(int index)
 
