@@ -50,7 +50,18 @@ static QWindow *activeAppWindow()
     return nullptr;
 }
 
+// Silica gives the screen size in portrait orientation, whatever the current orientation is.
 int SilicaScreen::width() const
+{
+    return qMin(currentWidth(), currentHeight());
+}
+
+int SilicaScreen::height() const
+{
+    return qMax(currentWidth(), currentHeight());
+}
+
+int SilicaScreen::currentWidth() const
 {
     if (m_overrideWidth > 0) return m_overrideWidth;
     if (QWindow *w = activeAppWindow()) {
@@ -61,7 +72,7 @@ int SilicaScreen::width() const
     return s ? s->size().width() : 0;
 }
 
-int SilicaScreen::height() const
+int SilicaScreen::currentHeight() const
 {
     if (m_overrideHeight > 0) return m_overrideHeight;
     if (QWindow *w = activeAppWindow()) {

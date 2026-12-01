@@ -49,6 +49,12 @@ void tst_ApplicationWindow::rootOfQuickView()
     QTRY_COMPARE(root->property("orientation").toInt(), int(Qt::LandscapeOrientation));
     QTRY_COMPARE(page->width(), 800.0);
 
+    // Screen keeps its portrait size in a landscape window, as in Silica.
+    QObject* screen = view.engine()->singletonInstance<QObject*>("Sailfish.Silica", "Screen");
+    QVERIFY(screen);
+    QCOMPARE(screen->property("width").toInt(), 480);
+    QCOMPARE(screen->property("height").toInt(), 800);
+
     // No second window next to the view.
     QCoreApplication::processEvents();
     QCOMPARE(QGuiApplication::topLevelWindows().size(), 1);
