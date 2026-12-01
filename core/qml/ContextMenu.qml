@@ -28,6 +28,7 @@ Item {
     property alias menuItems: menuColumn.children
     property bool active: visible
     property Item _parentItem
+    property bool _closeOnOutsideClick: true
     signal closed()
     signal activated(int index)
 
