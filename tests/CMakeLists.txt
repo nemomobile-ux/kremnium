@@ -2,3 +2,11 @@ add_subdirectory(kremnium-calculator)
 add_subdirectory(kremnium-clock)
 add_subdirectory(silicacomponentgallery)
 add_subdirectory(applicationwindow)
+
+# QML tests: qmltestrunner with the built Sailfish.Silica module first in the import path.
+find_program(QMLTESTRUNNER qmltestrunner PATHS ${QT6_INSTALL_PREFIX}/${QT6_INSTALL_BINS} /usr/lib64/qt6/bin /usr/lib/qt6/bin)
+if(QMLTESTRUNNER)
+    add_test(NAME tst_qml
+        COMMAND ${QMLTESTRUNNER} -import ${CMAKE_BINARY_DIR} -input ${CMAKE_CURRENT_SOURCE_DIR}/qml)
+    set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()

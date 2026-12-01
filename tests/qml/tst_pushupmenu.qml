@@ -1,0 +1,64 @@
+import QtQuick 2.0
+import QtTest 1.0
+import Sailfish.Silica 1.0
+
+Item {
+    id: root
+    width: 480
+    height: 800
+
+    Page {
+        id: page
+        anchors.fill: parent
+
+        SilicaFlickable {
+            id: flickable
+            anchors.fill: parent
+            contentHeight: 300
+
+            PushUpMenu {
+                id: pushUpMenu
+                MenuItem {
+                    id: menuItem
+                    text: "Item"
+                }
+            }
+        }
+    }
+
+    TestCase {
+        name: "PushUpMenu"
+        when: windowShown
+
+        function test_attachesToFlickable() {
+            compare(flickable.pushUpMenu, pushUpMenu)
+            compare(pushUpMenu.flickable, flickable)
+            compare(pushUpMenu.parent, flickable.contentItem)
+        }
+
+        function test_sitsBelowContent() {
+            // Content shorter than the view: the menu starts at the bottom of the view.
+            compare(pushUpMenu.y, flickable.height)
+            flickable.contentHeight = 1200
+            compare(pushUpMenu.y, 1200)
+            flickable.contentHeight = 300
+        }
+
+        function test_showAndHide() {
+            pushUpMenu.show()
+            verify(pushUpMenu.active)
+            verify(pushUpMenu.visible)
+            compare(pushUpMenu._pull, pushUpMenu.height)
+            pushUpMenu.hide()
+            verify(!pushUpMenu.active)
+            compare(pushUpMenu._pull, 0)
+        }
+
+        function test_pageNavigationProperties() {
+            verify(page.backNavigation)
+            verify(page.forwardNavigation)
+            page.forwardNavigation = false
+            verify(!page.forwardNavigation)
+        }
+    }
+}
