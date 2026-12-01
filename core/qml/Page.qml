@@ -37,6 +37,7 @@ NemoPage {
     property bool canNavigateForward: false
     property bool showNavigationIndicator: true
     property bool backNavigation: true
+    property bool forwardNavigation: true
     property bool highContrast: false
     property var mainPage
     property color backgroundColor: "transparent"
