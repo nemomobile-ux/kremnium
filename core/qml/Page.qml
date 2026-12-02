@@ -80,11 +80,6 @@ NemoPage {
 
     clip: true
 
-    headerTools: HeaderToolsLayout {
-        showBackButton: true
-        title: "Untitled"
-    }
-
     Item {
         id: content
         anchors.fill: parent
