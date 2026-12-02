@@ -3,6 +3,7 @@
 #include <QQuickItem>
 #include <QQuickView>
 #include <QQuickWindow>
+#include <QScreen>
 #include <QtTest>
 
 // ApplicationWindow must work as the root of a QQuickView (libsailfishapp) and on its own
@@ -13,11 +14,17 @@ class tst_ApplicationWindow : public QObject {
 private slots:
     void rootOfQuickView();
     void withoutParent();
+    void landscapeScreen();
 };
 
 static QUrl appQml()
 {
     return QUrl::fromLocalFile(QStringLiteral(TEST_DATA_DIR "/app.qml"));
+}
+
+static QUrl landscapeQml()
+{
+    return QUrl::fromLocalFile(QStringLiteral(TEST_DATA_DIR "/landscape.qml"));
 }
 
 void tst_ApplicationWindow::rootOfQuickView()
@@ -78,6 +85,33 @@ void tst_ApplicationWindow::withoutParent()
     QTRY_VERIFY(page->isVisible());
     QTRY_VERIFY(page->width() > 0 && page->height() > 0);
     QCOMPARE(root->width(), qreal(window->width()));
+}
+
+// On a landscape screen the first page is created in landscape, as on Sailfish OS, where the window is full screen
+// from the start. A page created in portrait and turned later kept the portrait anchor position (harbour-sudoku).
+void tst_ApplicationWindow::landscapeScreen()
+{
+    QScreen* screen = QGuiApplication::primaryScreen();
+    QVERIFY(screen->size().width() > screen->size().height());
+
+    QQuickView view;
+    view.engine()->addImportPath(QStringLiteral(KREMNIUM_IMPORT_DIR));
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.setSource(landscapeQml());
+    QCOMPARE(view.status(), QQuickView::Ready);
+    QQuickItem* root = view.rootObject();
+    QVERIFY(root);
+    QCOMPARE(root->size(), QSizeF(screen->size()));
+
+    view.showFullScreen();
+    QVERIFY(QTest::qWaitForWindowExposed(&view));
+
+    QQuickItem* page = root->findChild<QQuickItem*>(QStringLiteral("initialPage"));
+    QVERIFY(page);
+    QTRY_VERIFY(page->property("isLandscape").toBool());
+    QQuickItem* pad = root->findChild<QQuickItem*>(QStringLiteral("pad"));
+    QVERIFY(pad);
+    QCOMPARE(pad->x(), 300.0);
 }
 
 QTEST_MAIN(tst_ApplicationWindow)
