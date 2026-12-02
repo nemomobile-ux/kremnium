@@ -56,7 +56,7 @@ Item {
     function _showInOwnWindow() {
         if (parent)
             return
-        _hostWindow = hostWindowComponent.createObject(null)
+        _hostWindow = hostWindowComponent.createObject(null, { width: width, height: height })
         parent = _hostWindow.contentItem
         anchors.fill = parent
     }
@@ -91,8 +91,6 @@ Item {
 
         NemoWindow {
             visible: true
-            width: 540
-            height: 960
         }
     }
 
