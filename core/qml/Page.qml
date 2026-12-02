@@ -18,7 +18,7 @@
  */
 
 import QtQuick
-import QtQuick.Controls 2.0
+import QtQuick.Controls.Basic
 import QtQuick.Window
 
 import Nemo
