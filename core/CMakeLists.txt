@@ -116,6 +116,12 @@ set_source_files_properties(qml/Clipboard.qml PROPERTIES
 set_source_files_properties(qml/Formatter.qml PROPERTIES
     QT_QML_SINGLETON_TYPE TRUE
 )
+set_source_files_properties(qml/Notices.qml PROPERTIES
+    QT_QML_SINGLETON_TYPE TRUE
+)
+set_source_files_properties(qml/Remorse.qml PROPERTIES
+    QT_QML_SINGLETON_TYPE TRUE
+)
 set_source_files_properties(qml/KremniumFlickable.qml PROPERTIES
     QT_QML_SOURCE_TYPENAME "SilicaFlickable"
 )
@@ -167,15 +173,23 @@ target_link_libraries(silicaprivateplugin PUBLIC
     Qt6::Quick
 )
 
-install(TARGETS kremniumplugin silicaprivateplugin
+install(TARGETS kremniumplugin
     RUNTIME DESTINATION "${QT_INSTALL_QML}/Sailfish/Silica"
     BUNDLE DESTINATION "${QT_INSTALL_QML}/Sailfish/Silica"
     LIBRARY DESTINATION "${QT_INSTALL_QML}/Sailfish/Silica"
 )
-
-install(DIRECTORY qml/
-    DESTINATION ${QT_INSTALL_QML}/Sailfish/Silica)
-
-set_source_files_properties(qml/Notices.qml PROPERTIES
-    QT_QML_SINGLETON_TYPE TRUE
+install(TARGETS silicaprivateplugin
+    RUNTIME DESTINATION "${QT_INSTALL_QML}/Sailfish/Silica/private"
+    BUNDLE DESTINATION "${QT_INSTALL_QML}/Sailfish/Silica/private"
+    LIBRARY DESTINATION "${QT_INSTALL_QML}/Sailfish/Silica/private"
 )
+
+# The generated qmldir files make the engine load the QML files compiled into the plugins.
+install(FILES
+    ${CMAKE_BINARY_DIR}/Sailfish/Silica/qmldir
+    ${CMAKE_BINARY_DIR}/Sailfish/Silica/kremniumplugin.qmltypes
+    DESTINATION ${QT_INSTALL_QML}/Sailfish/Silica)
+install(FILES
+    ${CMAKE_BINARY_DIR}/Sailfish/Silica/private/qmldir
+    ${CMAKE_BINARY_DIR}/Sailfish/Silica/private/silicaprivateplugin.qmltypes
+    DESTINATION ${QT_INSTALL_QML}/Sailfish/Silica/private)
