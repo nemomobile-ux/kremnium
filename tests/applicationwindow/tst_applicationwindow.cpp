@@ -15,6 +15,7 @@ private slots:
     void rootOfQuickView();
     void withoutParent();
     void landscapeScreen();
+    void appCompletedBeforeInitialPage();
 };
 
 static QUrl appQml()
@@ -112,6 +113,21 @@ void tst_ApplicationWindow::landscapeScreen()
     QQuickItem* pad = root->findChild<QQuickItem*>(QStringLiteral("pad"));
     QVERIFY(pad);
     QCOMPARE(pad->x(), 300.0);
+}
+
+// The app's Component.onCompleted runs before the initial page is created.
+void tst_ApplicationWindow::appCompletedBeforeInitialPage()
+{
+    QQuickView view;
+    view.engine()->addImportPath(QStringLiteral(KREMNIUM_IMPORT_DIR));
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.setSource(QUrl::fromLocalFile(QStringLiteral(TEST_DATA_DIR "/order.qml")));
+    QCOMPARE(view.status(), QQuickView::Ready);
+    QQuickItem* root = view.rootObject();
+    QVERIFY(root);
+
+    QTRY_VERIFY(root->findChild<QQuickItem*>(QStringLiteral("initialPage")));
+    QVERIFY(root->property("startedBeforePage").toBool());
 }
 
 QTEST_MAIN(tst_ApplicationWindow)

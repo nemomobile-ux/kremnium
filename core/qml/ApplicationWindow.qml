@@ -53,6 +53,11 @@ Item {
         }
     }
 
+    function _pushInitialPage() {
+        if (initialPage)
+            pageStackItem.push(initialPage)
+    }
+
     function _showInOwnWindow() {
         if (parent)
             return
@@ -79,9 +84,8 @@ Item {
             Screen._overrideWidth = width
             Screen._overrideHeight = height
         }
-        if (initialPage) {
-            pageStackItem.push(initialPage)
-        }
+        // After the app's own Component.onCompleted, which often opens the database the first page reads.
+        Qt.callLater(_pushInitialPage)
         // A QQuickView sets the parent only after creating the root object.
         Qt.callLater(_showInOwnWindow)
     }
