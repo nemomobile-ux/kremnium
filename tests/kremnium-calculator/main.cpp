@@ -71,17 +71,17 @@ int main(int argc, char* argv[])
         return QString();
     };
 
-    const QString mainQml = findFile(QStringLiteral("main.qml"));
-    qInfo() << "kremnium-calculator: mainQml" << mainQml;
+    QString mainQml = findFile(QStringLiteral("main.qml"));
     if (mainQml.isEmpty()) {
-        qWarning("kremnium-calculator: cannot find main.qml");
-        return -1;
+        engine.addImportPath(QStringLiteral(":/kremnium-calculator"));
+        mainQml = QStringLiteral(":/kremnium-calculator/main.qml");
     }
+    qInfo() << "kremnium-calculator: mainQml" << mainQml;
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
                      &app, []() { QCoreApplication::exit(-1); },
                      Qt::QueuedConnection);
-    engine.load(QUrl::fromLocalFile(mainQml));
+    engine.load(mainQml);
     qInfo() << "kremnium-calculator: rootObjects after main" << engine.rootObjects().size();
 
     if (engine.rootObjects().isEmpty()) {
