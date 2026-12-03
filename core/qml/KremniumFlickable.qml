@@ -19,7 +19,14 @@ Flickable {
     //property alias _quickScrollItem: quickScrollItem
     readonly property Item pageStack: {
         var w = flick.Window.window
-        return (w && w.pageStack) ? w.pageStack : null
+        if (!w)
+            return null
+        var roots = w.contentItem.children
+        for (var i = 0; i < roots.length; i++) {
+            if (roots[i].pageStack)
+                return roots[i].pageStack
+        }
+        return null
     }
 
     default property alias _contentData: contentColumn.data

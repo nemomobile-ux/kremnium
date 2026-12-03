@@ -24,7 +24,9 @@ import QtQuick.Window 2.0
 import Nemo
 import Nemo.Controls
 
-NemoWindow {
+// An Item, as in Silica: libsailfishapp loads it into a QQuickView, which discards a window root.
+// Without a parent (QQmlApplicationEngine, createObject(null)) it shows itself in its own NemoWindow.
+Item {
     id: applicationWindow
 
     property var cover
@@ -32,6 +34,7 @@ NemoWindow {
     property Item mainPage
     property int allowedOrientations: Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedPortraitOrientation | Qt.InvertedLandscapeOrientation
     property int defaultAllowedOrientations: allowedOrientations
+    readonly property int orientation: width > height ? Qt.LandscapeOrientation : Qt.PortraitOrientation
     property int _defaultPageOrientations: 15 // Orientation.All
     property int _defaultLabelFormat: Text.AutoText
     property real bottomMargin: 0
@@ -40,7 +43,24 @@ NemoWindow {
     // Silica-like page stack wrapper
     property alias pageStack: pageStackItem
 
-    visible: true
+    property var _hostWindow: null
+
+    function activate() {
+        var w = applicationWindow.Window.window
+        if (w) {
+            w.raise()
+            w.requestActivate()
+        }
+    }
+
+    function _showInOwnWindow() {
+        if (parent)
+            return
+        _hostWindow = hostWindowComponent.createObject(null, { width: width, height: height })
+        parent = _hostWindow.contentItem
+        anchors.fill = parent
+    }
+
     width: 540
     height: 960
 
@@ -61,6 +81,16 @@ NemoWindow {
         }
         if (initialPage) {
             pageStackItem.push(initialPage)
+        }
+        // A QQuickView sets the parent only after creating the root object.
+        Qt.callLater(_showInOwnWindow)
+    }
+
+    Component {
+        id: hostWindowComponent
+
+        NemoWindow {
+            visible: true
         }
     }
 

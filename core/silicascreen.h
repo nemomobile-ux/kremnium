@@ -53,6 +53,8 @@ signals:
 
 private:
     QScreen *screen() const;
+    int currentWidth() const;
+    int currentHeight() const;
     int m_overrideWidth = -1;
     int m_overrideHeight = -1;
 };

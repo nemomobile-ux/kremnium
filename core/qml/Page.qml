@@ -17,9 +17,9 @@
  * Boston, MA 02110-1301, USA.
  */
 
-import QtQuick 2.0
+import QtQuick
 import QtQuick.Controls 2.0
-import QtQuick.Window 2.0
+import QtQuick.Window
 
 import Nemo
 import Nemo.Controls
@@ -43,7 +43,17 @@ NemoPage {
 
     property var pageStack: {
         var w = page.Window.window
-        var s = (w && w.pageStack) ? w.pageStack : (StackView.view ? StackView.view : null)
+        var app = null
+        if (w) {
+            var roots = w.contentItem.children
+            for (var i = 0; i < roots.length; i++) {
+                if (roots[i].pageStack) {
+                    app = roots[i]
+                    break
+                }
+            }
+        }
+        var s = app ? app.pageStack : (StackView.view ? StackView.view : null)
         if (!s) return null
         if (s.currentPage) return s
         // fallback proxy during initialization
