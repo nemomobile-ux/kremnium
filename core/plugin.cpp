@@ -49,27 +49,6 @@
 #include <QEvent>
 #include <QPointer>
 
-class ThemeEffectStub : public QObject
-{
-    Q_OBJECT
-    Q_PROPERTY(int effect READ effect WRITE setEffect NOTIFY effectChanged)
-public:
-    enum Effect {
-        Press = 0, Release, PressWeak, ReleaseWeak, PressStrong, ReleaseStrong,
-        DragStart, DragDropInZone, DragDropOutOfZone, DragCrossBoundary, Appear
-    };
-    Q_ENUM(Effect)
-    explicit ThemeEffectStub(QObject *parent = nullptr) : QObject(parent) {}
-    int effect() const { return m_effect; }
-    void setEffect(int e) { if (m_effect == e) return; m_effect = e; emit effectChanged(); }
-    Q_INVOKABLE void play() {}
-    Q_INVOKABLE bool supported() { return false; }
-signals:
-    void effectChanged();
-private:
-    int m_effect = 0;
-};
-
 void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
 {
     Q_ASSERT(uri == QLatin1String("Sailfish.Silica"));
@@ -162,9 +141,6 @@ void QQuickKremniumControlsExtensionPlugin::initializeEngine(QQmlEngine *engine,
     context->setContextProperty("Theme", theme);
     context->setContextProperty("palette", theme);
     engine->addImageProvider(QStringLiteral("theme"), new ThemeImageProvider());
-
-    // Provide QtFeedback stub for apps that use it (e.g. ThemeEffect) without requiring QtFeedback module
-    qmlRegisterType<ThemeEffectStub>("QtFeedback", 5, 0, "ThemeEffect");
 
     // placeholder so name exists early; replaced with real Silica ApplicationWindow when found
     context->setContextProperty("applicationWindow", QVariant::fromValue<QObject*>(nullptr));
