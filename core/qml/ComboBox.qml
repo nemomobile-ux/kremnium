@@ -1,7 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 
-Item {
+BackgroundItem {
     id: root
     property string label
     property string value
@@ -9,10 +9,10 @@ Item {
     property int currentIndex: -1
     property var currentItem: null
     property var menu: null
-    property bool enabled: true
+    property alias labelColor: labelLabel.color
+    property alias valueColor: valueLabel.color
 
     signal activated(int index)
-    signal clicked()
 
     implicitHeight: Theme.itemSizeSmall
     width: parent ? parent.width : implicitWidth
@@ -79,16 +79,11 @@ Item {
 
     onCurrentIndexChanged: _syncFromIndex()
 
-    MouseArea {
-        anchors.fill: parent
-        enabled: root.enabled
-        onClicked: {
-            root.clicked()
-            if (root._menuItem) {
-                try { if (root._menuItem.open) root._menuItem.open(root); else root._menuItem.visible = true } catch(e) { root._menuItem.visible = true }
-                root._menuItem.z = 1000
-                root._menuItem.width = root.width
-            }
+    onClicked: {
+        if (root._menuItem) {
+            try { if (root._menuItem.open) root._menuItem.open(root); else root._menuItem.visible = true } catch(e) { root._menuItem.visible = true }
+            root._menuItem.z = 1000
+            root._menuItem.width = root.width
         }
     }
 

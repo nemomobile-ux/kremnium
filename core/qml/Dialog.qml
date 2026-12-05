@@ -11,6 +11,8 @@ Page {
     property bool acceptPending: false
     signal accepted()
     signal rejected()
+    signal canceled()
+    signal exited()
     signal done()
     signal acceptBlocked()
     signal opened()
