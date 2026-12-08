@@ -46,6 +46,7 @@ pkg_check_modules(NEMOCORE nemocoreplugin REQUIRED IMPORTED_TARGET)
 pkg_check_modules(MLITE mlite6 REQUIRED IMPORTED_TARGET)
 
 add_subdirectory(core)
+add_subdirectory(graphicaleffects)
 if(TARGET Qt6::WebEngineQuick)
     add_subdirectory(webview)
 else()
