@@ -48,6 +48,7 @@ Item {
     property alias label: labelText.text
     property alias value: valueText.text
     property alias valueFont: valueText.font
+    property alias valueTextFormat: valueText.textFormat
     property real leftMargin: Theme.horizontalPageMargin
     property real rightMargin: Theme.horizontalPageMargin
     // supported: Qt.AlignHCenter and Qt.AlignLeft
@@ -57,6 +58,8 @@ Item {
     property bool forceValueBelow
     property alias _valueItem: valueText
     readonly property bool _center: alignment === Qt.AlignHCenter
+
+    signal valueLinkActivated(string link)
 
     Text {
         id: labelText
@@ -95,5 +98,6 @@ Item {
         font.pixelSize: Theme.fontSizeSmall
         textFormat: Text.PlainText
         wrapMode: Text.Wrap
+        onLinkActivated: function(link) { detailItem.valueLinkActivated(link) }
     }
 }
