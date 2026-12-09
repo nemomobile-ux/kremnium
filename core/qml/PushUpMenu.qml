@@ -76,10 +76,9 @@ Item {
     }
 
     function _activate() {
-        if (_highlightedItem) {
-            if (_highlightedItem.delayedClick)
-                _highlightedItem.delayedClick()
-        }
+        // Apps handle onClicked; MenuItem's own onClicked handler emits delayedClick
+        if (_highlightedItem)
+            _highlightedItem.clicked(null)
         active = false
         _highlightedItem = null
         _updateHighlight()

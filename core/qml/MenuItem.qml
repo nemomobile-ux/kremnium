@@ -39,6 +39,9 @@ MouseArea {
 
     onClicked: {
         delayedClick()
+        // A pulley menu held open closes after a tap on one of its items
+        if (parent && parent.parent && typeof parent.parent._itemClicked === "function")
+            parent.parent._itemClicked()
     }
 
     Rectangle {

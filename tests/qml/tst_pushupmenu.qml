@@ -7,6 +7,8 @@ Item {
     width: 480
     height: 800
 
+    property int itemClicks: 0
+
     Page {
         id: page
         anchors.fill: parent
@@ -21,6 +23,7 @@ Item {
                 MenuItem {
                     id: menuItem
                     text: "Item"
+                    onClicked: root.itemClicks++
                 }
             }
         }
@@ -42,6 +45,14 @@ Item {
             flickable.contentHeight = 1200
             compare(pushUpMenu.y, 1200)
             flickable.contentHeight = 300
+        }
+
+        function test_releaseOverItemEmitsClicked() {
+            pushUpMenu.active = true
+            pushUpMenu._highlightedItem = menuItem
+            pushUpMenu._activate()
+            compare(root.itemClicks, 1)
+            verify(!pushUpMenu.active)
         }
 
         function test_showAndHide() {

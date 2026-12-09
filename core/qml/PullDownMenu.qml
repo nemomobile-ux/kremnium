@@ -33,6 +33,8 @@ Item {
     property Flickable flickable: null
     property real _displayHeight: menuColumn.implicitHeight + Theme.paddingLarge * 2
     property Item _highlightedItem: null
+    // Pulled fully open and released: the menu stays open and its items are tapped
+    property bool _open: false
 
     z: 200
     width: flickable ? flickable.width : (parent ? parent.width : implicitWidth)
@@ -54,14 +56,15 @@ Item {
         if (!flickable) return
         var pull = -flickable.contentY
         var items = _menuItems()
-        if (!active || items.length === 0 || pull < Theme.itemSizeSmall * 0.5) {
+        if (!active || _open || items.length === 0 || pull < Theme.itemSizeSmall * 0.5) {
             _highlightedItem = null
             for (var j = 0; j < items.length; ++j)
                 if (items[j].hasOwnProperty("activeHighlight")) items[j].activeHighlight = false
             return
         }
         var yInMenu = pull - Theme.paddingLarge
-        var idx = Math.floor(yInMenu / Math.max(1, menuColumn.implicitHeight) * items.length)
+        // The menu sits above the content: pulling reveals the bottom item first
+        var idx = items.length - 1 - Math.floor(yInMenu / Math.max(1, menuColumn.implicitHeight) * items.length)
         if (idx < 0) idx = 0
         if (idx >= items.length) idx = items.length - 1
         _highlightedItem = items[idx]
@@ -69,11 +72,29 @@ Item {
             if (items[k].hasOwnProperty("activeHighlight")) items[k].activeHighlight = (items[k] === _highlightedItem)
     }
 
-    function _activate() {
-        if (_highlightedItem) {
-            if (_highlightedItem.delayedClick)
-                _highlightedItem.delayedClick()
+    function _release() {
+        if (active && -flickable.contentY >= height - Theme.paddingLarge) {
+            _open = true
+            flickable.topMargin = height
+            _updateHighlight()
+        } else if (active && -flickable.contentY > Theme.itemSizeSmall * 0.6) {
+            _activate()
+        } else {
+            active = false
+            _highlightedItem = null
+            _updateHighlight()
         }
+    }
+
+    function _itemClicked() {
+        if (_open)
+            hide()
+    }
+
+    function _activate() {
+        // Apps handle onClicked; MenuItem's own onClicked handler emits delayedClick
+        if (_highlightedItem)
+            _highlightedItem.clicked(null)
         active = false
         _highlightedItem = null
         _updateHighlight()
@@ -85,16 +106,14 @@ Item {
         function onDraggingChanged() {
             if (!flickable) return
             if (flickable.dragging) {
+                if (root._open) {
+                    root._open = false
+                    flickable.topMargin = 0
+                }
                 if (flickable.contentY < -Theme.itemSizeSmall * 0.5)
                     root.active = true
             } else {
-                if (root.active && -flickable.contentY > Theme.itemSizeSmall * 0.6)
-                    root._activate()
-                else {
-                    root.active = false
-                    root._highlightedItem = null
-                    root._updateHighlight()
-                }
+                root._release()
             }
         }
     }
@@ -142,11 +161,15 @@ Item {
     function show() {
         if (flickable) {
             active = true
+            _open = true
+            flickable.topMargin = height
             flickable.contentY = -height
         }
     }
     function hide() {
         active = false
+        _open = false
+        if (flickable) flickable.topMargin = 0
         _highlightedItem = null
         _updateHighlight()
         if (flickable) flickable.contentY = 0
