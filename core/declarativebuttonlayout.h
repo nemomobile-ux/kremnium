@@ -25,6 +25,8 @@ protected:
     void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
 private:
     void relayout();
+    void updateImplicitWidth();
+    QPointer<QQuickItem> m_parentItem;
     int m_preferredWidth = 0;
 };
 
