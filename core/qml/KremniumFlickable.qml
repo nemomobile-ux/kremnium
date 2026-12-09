@@ -37,10 +37,11 @@ Flickable {
     Item {
         id: contentColumn
         width: flick.contentWidth > 0 ? flick.contentWidth : flick.width
-        height: childrenRect.height
+        // The flickable height, like the Silica contentItem, so a child can fill it; the content may be taller.
+        height: flick.height
     }
     contentWidth: width
-    contentHeight: contentColumn.height
+    contentHeight: contentColumn.childrenRect.height
 
     function _attachPullDownMenu(menu) {
         if (!menu) return
