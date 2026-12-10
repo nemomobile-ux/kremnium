@@ -61,8 +61,8 @@ Item {
         anchors.fill = parent
     }
 
-    width: 540
-    height: 960
+    width: Qt.application.screens.length > 0 ? Qt.application.screens[0].width : 540
+    height: Qt.application.screens.length > 0 ? Qt.application.screens[0].height : 960
 
     property bool _screenSync: {
         if (Screen && Screen._overrideWidth !== undefined) {
