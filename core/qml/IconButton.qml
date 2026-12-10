@@ -20,14 +20,21 @@
 // NOT IMPLEMENTED!!!
 
 import QtQuick
-import QtQuick.Controls.Basic
+import Sailfish.Silica 1.0
 
-import Nemo
-import Nemo.Controls
+MouseArea {
+    id: root
+    property alias icon: iconImage
+    property bool down: pressed && containsMouse
+    property bool highlighted: down
 
-MouseArea{
-    property alias icon: iconButton
-    NemoIcon {
-        id: iconButton
+    implicitWidth: Math.max(Theme.itemSizeSmall, iconImage.width)
+    implicitHeight: Math.max(Theme.itemSizeSmall, iconImage.height)
+
+    Icon {
+        id: iconImage
+        anchors.centerIn: parent
+        highlighted: root.highlighted
+        opacity: root.enabled ? 1.0 : Theme.opacityLow
     }
 }
