@@ -11,3 +11,4 @@ if(QMLTESTRUNNER)
     # The Quick Controls style of the Nemo session (lipstick starts apps with it).
     set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
 endif()
+add_subdirectory(flickable)
