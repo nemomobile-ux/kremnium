@@ -48,6 +48,7 @@ set(QML
     qml/CoverPage.qml
     qml/CoverPlaceholder.qml
     qml/DefaultCover.qml
+    qml/DetailItem.qml
     qml/Dialog.qml
     qml/DialogHeader.qml
     qml/ColorPickerPage.qml
@@ -96,6 +97,7 @@ set(QML
     qml/SecondaryButton.qml
     qml/SectionDivider.qml
     qml/SectionHeader.qml
+    qml/Separator.qml
     qml/KremniumFlickable.qml
     qml/SilicaGridView.qml
     qml/SilicaListView.qml
