@@ -17,7 +17,10 @@ Item {
     default property alias _content: contentItem.data
 
     z: 10
-    visible: open || height > 0 || width > 0
+    // A closed panel is hidden; an open one sits at the edge of its dock
+    visible: open
+    x: dock === Dock.Right && parent ? parent.width - width : 0
+    y: dock === Dock.Bottom && parent ? parent.height - height : 0
 
     Rectangle {
         id: bg
