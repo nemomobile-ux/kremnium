@@ -20,7 +20,7 @@
 // NOT IMPLEMENTED!!!
 
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 
 Item {
     id: root
