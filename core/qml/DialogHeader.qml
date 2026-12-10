@@ -6,11 +6,23 @@ Item {
     property alias title: titleLabel.text
     property alias acceptText: acceptLabel.text
     property alias cancelText: cancelLabel.text
-    property bool acceptTextEnabled: true
+    // The Dialog this header belongs to: as in Silica, a tap on the texts accepts or rejects it
+    property Item dialog: null
+    property bool acceptTextEnabled: dialog ? dialog.canAccept : true
     property string defaultAcceptText
     property string defaultCancelText
     signal accept()
     signal cancel()
+
+    function _findDialog() {
+        for (var item = parent; item; item = item.parent) {
+            if (item.canAccept !== undefined && typeof item.accept === "function" && typeof item.reject === "function")
+                return item
+        }
+        return null
+    }
+    Component.onCompleted: if (!dialog) dialog = _findDialog()
+    onParentChanged: if (!dialog) dialog = _findDialog()
 
     implicitHeight: Theme.itemSizeLarge
     width: parent ? parent.width : implicitWidth
@@ -21,7 +33,11 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: cancelLabel.implicitWidth + Theme.horizontalPageMargin*2
         height: parent.height
-        onClicked: root.cancel()
+        onClicked: {
+            root.cancel()
+            if (root.dialog)
+                root.dialog.reject()
+        }
         Label {
             id: cancelLabel
             anchors.centerIn: parent
@@ -41,7 +57,11 @@ Item {
         width: acceptLabel.implicitWidth + Theme.horizontalPageMargin*2
         height: parent.height
         enabled: root.acceptTextEnabled
-        onClicked: root.accept()
+        onClicked: {
+            root.accept()
+            if (root.dialog)
+                root.dialog.accept()
+        }
         Label {
             id: acceptLabel
             anchors.centerIn: parent
