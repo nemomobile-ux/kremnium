@@ -56,6 +56,7 @@ MouseArea {
         width: parent.width - Theme.horizontalPageMargin * 2
         horizontalAlignment: Text.AlignHCenter
         color: root.color
+        font.pixelSize: Theme.fontSizeMedium
         elide: Text.ElideRight
     }
 }

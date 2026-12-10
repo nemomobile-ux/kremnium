@@ -33,7 +33,8 @@ BackgroundItem {
     implicitWidth: parent ? parent.width : Screen.width
     implicitHeight: contentHeight
     width: parent ? parent.width : implicitWidth
-    height: contentHeight
+    // An open context menu is shown below the item and pushes the following items down, as in Silica
+    height: contentHeight + (contextMenu && contextMenu.visible ? contextMenu.height : 0)
 
     property bool _remorseActive: false
 
@@ -64,7 +65,10 @@ BackgroundItem {
 
     function _openMenu() {
         if (!menu || contextMenu) return
-        contextMenu = menu.createObject(listItem, { "item": listItem })
+        contextMenu = menu.createObject(listItem, {
+            "item": listItem,
+            "y": Qt.binding(function() { return listItem.contentHeight })
+        })
         if (contextMenu) {
             try { if (contextMenu.closed) contextMenu.closed.connect(function() { contextMenu = null }) } catch(e) {}
             try { if (contextMenu.open) contextMenu.open(listItem); else contextMenu.visible = true } catch(e) { contextMenu.visible = true }
