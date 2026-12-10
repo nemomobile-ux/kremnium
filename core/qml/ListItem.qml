@@ -29,6 +29,8 @@ BackgroundItem {
     property bool highlighted: down || menuOpen
     property var contextMenu: null
     property Item _menuItem: contextMenu
+    property alias contentItem: contentItem
+    default property alias _content: contentItem.data
 
     implicitWidth: parent ? parent.width : Screen.width
     implicitHeight: contentHeight
@@ -37,6 +39,13 @@ BackgroundItem {
     height: contentHeight + (contextMenu && contextMenu.visible ? contextMenu.height : 0)
 
     property bool _remorseActive: false
+
+    // The children of the item stay in the contentHeight row above an open context menu
+    Item {
+        id: contentItem
+        width: listItem.width
+        height: listItem.contentHeight
+    }
 
     function animateRemoval(callback) {
         _remorseActive = true
