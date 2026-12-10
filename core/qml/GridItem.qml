@@ -19,8 +19,9 @@ MouseArea {
 
     default property alias _content: contentItem.data
 
-    implicitWidth: Theme.itemSizeExtraLarge
-    implicitHeight: Theme.itemSizeExtraLarge
+    // As in Silica, a grid delegate fills its cell.
+    implicitWidth: GridView.view ? GridView.view.cellWidth : Theme.itemSizeExtraLarge
+    implicitHeight: GridView.view ? GridView.view.cellHeight : Theme.itemSizeExtraLarge
 
     property bool _remorseActive: false
 
