@@ -78,7 +78,7 @@ Item {
 
         // The label, the value and the description fit in the item
         function test_heightFitsText() {
-            var column = selectedComboBox.children[1]
+            var column = selectedComboBox.children[2]
             verify(column.height > 0)
             verify(selectedComboBox.height >= column.y + column.height)
         }
