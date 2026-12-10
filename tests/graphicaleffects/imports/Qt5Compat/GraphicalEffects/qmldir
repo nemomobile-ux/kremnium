@@ -1,0 +1,5 @@
+module Qt5Compat.GraphicalEffects
+DropShadow 1.0 DropShadow.qml
+DropShadow 6.0 DropShadow.qml
+RadialGradient 1.0 RadialGradient.qml
+RadialGradient 6.0 RadialGradient.qml
