@@ -21,6 +21,13 @@ target_compile_definitions(kremnium-calculator PRIVATE
     KREMNIUM_CALC_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
 )
 
+file(GLOB_RECURSE calculator_qml RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+    main.qml calculator/*.qml Sailfish/Calculator/*.qml Sailfish/Calculator/qmldir)
+qt_add_resources(kremnium-calculator "kremnium-calculator"
+    PREFIX "/kremnium-calculator"
+    FILES ${calculator_qml}
+)
+
 target_link_libraries(kremnium-calculator
     Qt6::Core
     Qt6::Gui
