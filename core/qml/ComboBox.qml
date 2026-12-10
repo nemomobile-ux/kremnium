@@ -14,26 +14,61 @@ BackgroundItem {
 
     signal activated(int index)
 
-    implicitHeight: Theme.itemSizeSmall
+    implicitHeight: Math.max(Theme.itemSizeSmall, textColumn.height + Theme.paddingSmall * 2) + menuHolder.height
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
 
-    Rectangle { anchors.fill: parent; color: Theme.highlightBackgroundColor; opacity: 0.1; radius: 4 }
-
     Column {
+        id: textColumn
+        y: (Math.max(Theme.itemSizeSmall, height + Theme.paddingSmall * 2) - height) / 2
         anchors.left: parent.left
         anchors.leftMargin: Theme.horizontalPageMargin
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.horizontalPageMargin
         spacing: 2
-        Label { id: labelLabel; text: root.label; color: Theme.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
-        Label { id: valueLabel; text: root.value; color: Theme.primaryColor }
-        Label { text: root.description; visible: text.length>0; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
+        // As in Silica: "Label  value" on one row, the value goes to the next row when both don't fit
+        Flow {
+            width: parent.width
+            spacing: Theme.paddingMedium
+            Label {
+                id: labelLabel
+                text: root.label
+                width: Math.min(implicitWidth, parent.width)
+                wrapMode: Text.Wrap
+                color: Theme.primaryColor
+            }
+            Label {
+                id: valueLabel
+                text: root.value
+                width: Math.min(implicitWidth, parent.width)
+                wrapMode: Text.Wrap
+                color: Theme.highlightColor
+            }
+        }
+        Label {
+            text: root.description
+            visible: text.length > 0
+            width: parent.width
+            wrapMode: Text.Wrap
+            color: Theme.secondaryColor
+            font.pixelSize: Theme.fontSizeExtraSmall
+        }
+    }
+
+    // The open menu is shown below the value and pushes the following items down
+    Item {
+        id: menuHolder
+        anchors.bottom: parent.bottom
+        width: parent.width
+        height: root._menuItem && root._menuItem.visible ? root._menuItem.height : 0
     }
 
     property Item _menuItem: null
+    property var _connectedMenu: null
 
     function _menuItems() {
         if (!_menuItem) return []
+        if (_menuItem.menuItems !== undefined) return _menuItem.menuItems
         // our ContextMenu stores items in _content/menuColumn
         try { if (_menuItem._content && _menuItem._content.children) return _menuItem._content.children } catch(e) {}
         try { if (_menuItem.children && _menuItem.children.length > 0) return _menuItem.children } catch(e) {}
@@ -66,7 +101,8 @@ BackgroundItem {
     }
 
     function _handleMenuChanged() {
-        if (!menu) return
+        if (!menu || menu === _connectedMenu) return
+        _connectedMenu = menu
         if (menu.createObject) {
             var m = menu.createObject(root)
             _connectMenu(m)
@@ -81,13 +117,13 @@ BackgroundItem {
 
     onClicked: {
         if (root._menuItem) {
+            root._menuItem.parent = menuHolder
             try { if (root._menuItem.open) root._menuItem.open(root); else root._menuItem.visible = true } catch(e) { root._menuItem.visible = true }
-            root._menuItem.z = 1000
-            root._menuItem.width = root.width
         }
     }
 
     Component.onCompleted: {
         if (menu) _handleMenuChanged()
+        _syncFromIndex()
     }
 }
