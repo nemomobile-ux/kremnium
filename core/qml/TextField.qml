@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import Nemo.Controls 2.0 as Nemo
 
 Item {
     id: root
@@ -73,6 +74,8 @@ Item {
             anchors.rightMargin: root.textRightMargin
             text: root.label
             visible: !labelLoader.item && !root.labelComponent && root.label.length > 0 && (root.labelVisible !== 0 && root.labelVisible !== false)
+            // An empty field shows the label as its placeholder
+            opacity: input.text.length > 0 || root.placeholderText.length > 0 ? 1 : 0
             color: Theme.secondaryHighlightColor
             font.pixelSize: Theme.fontSizeExtraSmall
             elide: Text.ElideRight
@@ -120,12 +123,15 @@ Item {
         implicitHeight: input.implicitHeight
         height: implicitHeight
 
-        TextInput {
+        // Nemo's text field: placeholder, underline, edit menu and selection handles
+        Nemo.TextField {
             id: input
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             color: root.color
+            placeholderText: root.placeholderText.length > 0 ? root.placeholderText : root.label
+            placeholderTextColor: root.placeholderColor
             font.pixelSize: Theme.fontSizeMedium
             echoMode: root.echoMode
             inputMethodHints: root.inputMethodHints

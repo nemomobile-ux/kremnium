@@ -1,10 +1,11 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import Nemo.Controls 2.0 as Nemo
 
 Item {
     id: root
     property alias text: input.text
-    property string placeholderText
+    property string placeholderText: qsTr("Search")
     property alias label: labelText.text
     property bool canHide: true
     property bool focusOutBehavior: true
@@ -14,24 +15,21 @@ Item {
 
     function forceActiveFocus() { input.forceActiveFocus() }
     onActiveFocusChanged: if (activeFocus) input.forceActiveFocus()
-    implicitHeight: Theme.itemSizeSmall
+    implicitHeight: Math.max(Theme.itemSizeSmall, input.implicitHeight)
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
 
-    TextInput {
+    Nemo.TextField {
         id: input
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
         anchors.leftMargin: root.textLeftMargin
         anchors.rightMargin: root.textRightMargin
-        verticalAlignment: Text.AlignVCenter
+        anchors.verticalCenter: parent.verticalCenter
         color: Theme.primaryColor
-    }
-    Label {
-        anchors.fill: input
-        verticalAlignment: Text.AlignVCenter
-        text: root.placeholderText
-        color: Theme.secondaryColor
-        visible: input.text.length === 0 && !input.activeFocus
+        placeholderText: root.placeholderText
+        placeholderTextColor: Theme.secondaryColor
+        font.pixelSize: Theme.fontSizeMedium
     }
     Label { id: labelText; visible: false }
 }
