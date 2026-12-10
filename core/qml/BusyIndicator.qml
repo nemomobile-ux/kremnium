@@ -20,13 +20,29 @@
 // NOT IMPLEMENTED!!!
 
 import QtQuick
-import QtQuick.Controls.Basic
-
-import Nemo
 import Nemo.Controls
+import Sailfish.Silica 1.0
 
-Spinner{
+// Nemo's Spinner shows while it is enabled and has no size of its own
+Spinner {
     id: busyIndicator
-    property var size
-    property bool running: busyIndicator.enabled
+    property int size: BusyIndicatorSize.Medium
+    property bool running: false
+
+    enabled: running
+    implicitWidth: {
+        switch (size) {
+        case BusyIndicatorSize.ExtraSmall:
+            return Theme.iconSizeExtraSmall
+        case BusyIndicatorSize.Small:
+            return Theme.iconSizeSmall
+        case BusyIndicatorSize.Large:
+            return Theme.iconSizeLarge
+        case BusyIndicatorSize.ExtraLarge:
+            return Theme.iconSizeExtraLarge
+        default:
+            return Theme.iconSizeMedium
+        }
+    }
+    implicitHeight: implicitWidth
 }

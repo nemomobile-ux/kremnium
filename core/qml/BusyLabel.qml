@@ -20,5 +20,6 @@ Item {
         anchors.topMargin: Theme.paddingMedium
         anchors.horizontalCenter: parent.horizontalCenter
         color: Theme.secondaryHighlightColor
+        visible: root.running
     }
 }
