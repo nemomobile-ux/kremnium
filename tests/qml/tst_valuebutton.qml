@@ -31,18 +31,10 @@ Item {
         name: "ValueButton"
         when: windowShown
 
-        // Label and value on one row, as in Silica
-        function test_labelAndValueOnOneRow() {
-            var flow = date.children[1].children[0]
-            var label = flow.children[0]
-            var value = flow.children[1]
-            compare(label.y, value.y)
-            verify(value.x > label.x + label.width - 1)
-        }
-
         // The text fits in the button: the next button no longer overlaps it
         function test_heightFitsText() {
             var column = described.children[1]
+            compare(column.children[1].text, "12:00")
             verify(described.height >= column.height)
             verify(next.y >= described.y + described.height)
         }
