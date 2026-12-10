@@ -27,6 +27,8 @@ Item {
                 }
             }
             Label {
+                objectName: "label"
+                anchors.verticalCenter: parent.verticalCenter
                 text: "Item " + index
             }
         }
@@ -48,6 +50,9 @@ Item {
             compare(menu.y, closedHeight)
             tryVerify(function() { return item.height >= closedHeight + menu.height && menu.height > 0 })
             tryVerify(function() { return next.y >= item.y + item.height })
+            // The label stays centred in the item row, above the menu
+            var label = findChild(item, "label")
+            verify(label.mapToItem(item, 0, label.height).y <= closedHeight)
 
             var first = menu.menuItems[0]
             compare(first.children[1].font.pixelSize, Theme.fontSizeMedium)
