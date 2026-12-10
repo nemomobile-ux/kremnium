@@ -7,9 +7,11 @@ BackgroundItem {
     property string value
     property string description
     property alias valueColor: valueLabel.color
-    implicitHeight: Theme.itemSizeSmall
+    // As high as its text: the next item covered the value and the description
+    implicitHeight: Math.max(Theme.itemSizeSmall, textColumn.height + Theme.paddingSmall * 2)
     width: parent ? parent.width : implicitWidth
     Column {
+        id: textColumn
         anchors.left: parent.left
         anchors.leftMargin: Theme.horizontalPageMargin
         anchors.right: parent.right
