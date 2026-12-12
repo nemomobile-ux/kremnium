@@ -181,6 +181,71 @@ Item {
         property Item previousPage: depth > 1 ? null : null
         property Item nextPage: _attachedPage ? null : null
 
+        // Back gesture, from the swipe handler of Page: the current page follows the finger and the previous page
+        // shows under it, as in Nemo's ApplicationWindow. On release the page goes back or slides back in.
+        property Item _backPage: null
+        property Item _backPreviousPage: null
+        property real _backDistance: 0
+        property bool _backPopOnFinish: false
+
+        function _backGestureMove(distance) {
+            if (!_backPage) {
+                if (stackView.depth < 2 || stackView.busy || backGestureAnimation.running)
+                    return
+                _backPage = stackView.currentItem
+                _backPreviousPage = stackView.get(stackView.depth - 2, StackView.ForceLoad)
+                _backPreviousPage.visible = true
+            }
+            _backDistance = Math.max(0, Math.min(distance, stackView.width))
+        }
+        function _backGestureEnd(velocity) {
+            if (!_backPage)
+                return
+            var threshold = Theme.itemSizeLarge > 0 ? Theme.itemSizeLarge : 64
+            if (_backDistance >= threshold)
+                _backPopOnFinish = velocity > -stackView.width
+            else
+                _backPopOnFinish = velocity > stackView.width
+            backGestureAnimation.to = _backPopOnFinish ? stackView.width : 0
+            backGestureAnimation.start()
+        }
+        on_BackDistanceChanged: {
+            if (_backPage) {
+                _backPage.x = _backDistance
+                _backPreviousPage.x = (_backDistance - stackView.width) / 3
+            }
+        }
+
+        NumberAnimation {
+            id: backGestureAnimation
+            target: pageStackItem
+            property: "_backDistance"
+            duration: 200
+            easing.type: Easing.OutCubic
+
+            onStopped: {
+                var page = pageStackItem._backPage
+                var previousPage = pageStackItem._backPreviousPage
+                pageStackItem._backPage = null
+                pageStackItem._backDistance = 0
+                if (pageStackItem._backPopOnFinish)
+                    stackView.pop(StackView.Immediate)
+                else
+                    previousPage.visible = false
+                page.x = 0
+                previousPage.x = 0
+            }
+        }
+
+        // The moving page gets the window background, so the previous page doesn't show through it
+        Rectangle {
+            parent: pageStackItem._backPage
+            visible: parent !== null
+            z: -1
+            anchors.fill: parent
+            color: Theme.backgroundColor
+        }
+
         function completeAnimation() { }
         function _emitPageStackBusyChanged() { }
 
@@ -196,37 +261,6 @@ Item {
         Item {
             id: content
             anchors.fill: stackView
-        }
-
-        // Basic edge-swipe back navigation (Silica-like)
-        MouseArea {
-            id: backSwipeArea
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            width: Theme.horizontalPageMargin > 0 ? Theme.horizontalPageMargin : 24
-            z: 1000
-            enabled: stackView.depth > 1 && (!(stackView.currentItem && stackView.currentItem.backNavigation === false))
-            preventStealing: false
-            propagateComposedEvents: true
-
-            property real _startX: 0
-            property bool _tracking: false
-
-            onPressed: function(mouse) {
-                _startX = mouse.x
-                _tracking = true
-            }
-            onPositionChanged: function(mouse) {
-                if (!_tracking) return
-                var dx = mouse.x - _startX
-                if (dx > (Theme.itemSizeLarge > 0 ? Theme.itemSizeLarge : 64)) {
-                    _tracking = false
-                    pageStackItem.navigateBack()
-                }
-            }
-            onReleased: _tracking = false
-            onCanceled: _tracking = false
         }
     }
 

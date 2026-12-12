@@ -9,6 +9,7 @@ Page {
     property var acceptDestinationProperties
     property int acceptDestinationInstance
     property bool acceptPending: false
+    _backSwipeEnabled: false
     signal accepted()
     signal rejected()
     signal canceled()
