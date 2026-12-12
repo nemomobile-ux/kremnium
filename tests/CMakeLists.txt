@@ -9,7 +9,7 @@ if(QMLTESTRUNNER)
     add_test(NAME tst_qml
         COMMAND ${QMLTESTRUNNER} -import ${CMAKE_BINARY_DIR} -input ${CMAKE_CURRENT_SOURCE_DIR}/qml)
     # The Quick Controls style of the Nemo session (lipstick starts apps with it).
-    set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
+    set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo;M_THEME_DIR=${CMAKE_CURRENT_SOURCE_DIR}/qml/data/themes")
 endif()
 add_subdirectory(flickable)
 add_subdirectory(components)

@@ -140,7 +140,7 @@ void QQuickKremniumControlsExtensionPlugin::initializeEngine(QQmlEngine *engine,
     QQmlContext* context = engine->rootContext();
     context->setContextProperty("Theme", theme);
     context->setContextProperty("palette", theme);
-    engine->addImageProvider(QStringLiteral("theme"), new ThemeImageProvider());
+    engine->addImageProvider(QStringLiteral("theme"), new ThemeImageProvider(theme));
 
     // placeholder so name exists early; replaced with real Silica ApplicationWindow when found
     context->setContextProperty("applicationWindow", QVariant::fromValue<QObject*>(nullptr));

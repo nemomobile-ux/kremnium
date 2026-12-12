@@ -1,6 +1,7 @@
 SET(SOURCES
     plugin.cpp
     kremniumtheme.cpp
+    themeimageprovider.cpp
     declarativepagestatus.cpp
     declarativewindow.cpp
     declarativetruncationmode.cpp
