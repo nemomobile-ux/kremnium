@@ -28,7 +28,9 @@ NemoPage {
     id: page
 
     readonly property double backGestureThreshold: Theme.itemSizeLarge > 0 ? Theme.itemSizeLarge : 64
-    property int status: StackView.status
+    // StackView numbers its states Inactive, Deactivating, Activating, Active; PageStatus (Silica) numbers them
+    // Inactive, Activating, Active, Deactivating (0-3)
+    property int status: [0, 3, 1, 2][StackView.status]
     property var headerTools
     property bool isPortrait: width <= height
     property bool isLandscape: !isPortrait
