@@ -33,6 +33,11 @@ Item {
         name: "PushUpMenu"
         when: windowShown
 
+        function cleanup() {
+            pushUpMenu.hide()
+            root.itemClicks = 0
+        }
+
         function test_attachesToFlickable() {
             compare(flickable.pushUpMenu, pushUpMenu)
             compare(pushUpMenu.flickable, flickable)
@@ -51,6 +56,23 @@ Item {
             pushUpMenu.active = true
             pushUpMenu._highlightedItem = menuItem
             pushUpMenu._activate()
+            compare(root.itemClicks, 1)
+            verify(!pushUpMenu.active)
+        }
+
+        function test_dragRunsItem() {
+            // A finger starts on the content and pushes up past the item; releasing runs it
+            var x = flickable.width / 2
+            var y = flickable.height - 100
+            var steps = 20
+            var distance = pushUpMenu.height + 200
+            mousePress(flickable, x, y)
+            for (var i = 1; i <= steps; ++i) {
+                mouseMove(flickable, x, y - distance * i / steps)
+                wait(20)
+            }
+            verify(pushUpMenu.active)
+            mouseRelease(flickable, x, y - distance)
             compare(root.itemClicks, 1)
             verify(!pushUpMenu.active)
         }

@@ -102,7 +102,12 @@ Item {
 
     Connections {
         target: flickable
-        function onContentYChanged() { root._updateHighlight() }
+        function onContentYChanged() {
+            // A drag starts on the content: the menu becomes active once the pull passes the threshold
+            if (flickable.dragging && !root.active && flickable.contentY < -Theme.itemSizeSmall * 0.5)
+                root.active = true
+            root._updateHighlight()
+        }
         function onDraggingChanged() {
             if (!flickable) return
             if (flickable.dragging) {
