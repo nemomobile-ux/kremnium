@@ -41,6 +41,7 @@ NemoPage {
     property bool highContrast: false
     property var mainPage
     property color backgroundColor: "transparent"
+    property bool _backSwipeEnabled: true
 
     property var pageStack: {
         var w = page.Window.window
@@ -85,5 +86,34 @@ NemoPage {
         id: content
         anchors.fill: parent
         clip: true
+    }
+
+    // As in Silica, a swipe to the right anywhere on the page goes back. A handler of the page: it takes over only
+    // after a horizontal move, so taps and vertical flicks still reach the content. In a Silica ApplicationWindow the
+    // page follows the finger (_backGestureMove of its page stack, the parent of the StackView); elsewhere it goes
+    // back on release past the threshold.
+    DragHandler {
+        id: backSwipeHandler
+        property real distance: 0
+        readonly property Item stack: page.StackView.view ? page.StackView.view.parent : null
+        target: null
+        yAxis.enabled: false
+        enabled: page._backSwipeEnabled && page.backNavigation
+        onActiveTranslationChanged: {
+            if (!active)
+                return
+            distance = activeTranslation.x
+            if (stack && stack._backGestureMove)
+                stack._backGestureMove(distance)
+        }
+        onActiveChanged: {
+            if (active)
+                return
+            if (stack && stack._backGestureEnd)
+                stack._backGestureEnd(centroid.velocity.x)
+            else if (distance > page.backGestureThreshold && page.pageStack && page.pageStack.depth > 1)
+                page.pageStack.navigateBack()
+            distance = 0
+        }
     }
 }
