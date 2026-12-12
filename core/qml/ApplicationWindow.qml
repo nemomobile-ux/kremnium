@@ -123,7 +123,21 @@ Item {
             return obj
         }
 
+        // A page that fails to load is not pushed: StackView would keep an empty entry and the page below it visible
+        function _loadable(page) {
+            var component = page
+            if (page && page.createObject === undefined && !(page instanceof Item))
+                component = Qt.createComponent(page)
+            if (component && component.status === Component.Error) {
+                console.warn(component.errorString())
+                return false
+            }
+            return true
+        }
+
         function push(page, properties, operation) {
+            if (!_loadable(page))
+                return null
             var item = stackView.push(page, properties === undefined ? {} : properties, operation)
             pageStackItem.currentPage = stackView.currentItem
             return item
@@ -134,6 +148,8 @@ Item {
             return item
         }
         function replace(page, properties, operation) {
+            if (!_loadable(page))
+                return null
             var item = stackView.replace(page, properties === undefined ? {} : properties, operation)
             pageStackItem.currentPage = stackView.currentItem
             return item
