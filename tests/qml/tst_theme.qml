@@ -28,5 +28,12 @@ Item {
             compare(header.height, Theme.itemSizeLarge)
             compare(menuItem.color, Theme.primaryColor)
         }
+
+        // The matches keep their own text and case, in the highlight color (the gallery search showed "An\\0orra")
+        function test_highlightText() {
+            compare(Theme.highlightText("Andorra", "d", "#ff0000"), "An<font color='#ffff0000'>d</font>orra")
+            compare(Theme.highlightText("Dominica", "d", "#ff0000"), "<font color='#ffff0000'>D</font>ominica")
+            compare(Theme.highlightText("Andorra", "", "#ff0000"), "Andorra")
+        }
     }
 }
