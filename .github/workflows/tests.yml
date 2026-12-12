@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  tests:
+    uses: nemomobile-ux/.github/.github/workflows/build-test.yml@v2
+    with:
+      package: kremnium
+      # The package build does not build the tests: it does not need Qt Test or Qt Quick Test.
+      # tst_qml needs qmltestrunner and the QtTest QML module; without qmltestrunner CMake skips the test silently.
+      extra-packages: qt6-test-devel qt6-quicktest-devel qt6-declarative-tools qt6-declarative-imports
+      plain: |
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+        cmake --build build
+        QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+      asan: |
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address -fno-omit-frame-pointer"
+        cmake --build build
+        # qmltestrunner is not built with ASan but loads the ASan-built plugin: the runtime must come first.
+        export LD_PRELOAD=/usr/lib64/libasan.so.8 ASAN_OPTIONS=detect_leaks=0
+        QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+      valgrind: |
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+        cmake --build build
+        # valgrind cannot check the code of the QML JIT: run the QML engine's interpreter.
+        export QV4_FORCE_INTERPRETER=1
+        # valgrind writes its report into a log file per test: print them when a test fails.
+        QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -T memcheck \
+            --overwrite MemoryCheckCommand=/usr/bin/valgrind \
+            --overwrite "MemoryCheckCommandOptions=--error-exitcode=99 --leak-check=no" \
+            --overwrite MemoryCheckSuppressionFile="$PWD/tests/valgrind.supp" \
+            || { cat build/Testing/Temporary/MemoryChecker.*.log; exit 1; }
