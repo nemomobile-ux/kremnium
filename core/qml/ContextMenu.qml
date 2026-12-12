@@ -36,7 +36,8 @@ Item {
     z: 1000
     width: parent ? parent.width : implicitWidth
     implicitHeight: menuColumn.implicitHeight + Theme.paddingSmall * 2
-    height: implicitHeight
+    // A closed menu takes no space, so an item that grows by the menu height shrinks back
+    height: visible ? implicitHeight : 0
 
     Rectangle { anchors.fill: parent; color: Theme.highlightDimmerColor; opacity: 0.95 }
 
@@ -49,9 +50,23 @@ Item {
         spacing: 0
     }
 
+    // As in Silica, open(item) moves the menu into the item, below its content (the item grows by the menu height),
+    // unless the menu is already inside the item (ListItem, GridItem, ComboBox place their own menu)
     function open(item) {
         _parentItem = item || parent
+        if (item && !_isInside(item)) {
+            var bottom = item.height
+            parent = item
+            y = bottom
+        }
         visible = true
+    }
+    function _isInside(item) {
+        for (var p = parent; p; p = p.parent) {
+            if (p === item)
+                return true
+        }
+        return false
     }
     function close() {
         visible = false
