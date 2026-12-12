@@ -459,9 +459,9 @@ QString KremniumTheme::highlightText(const QString &text, const QVariant &patter
         return text.toHtmlEscaped();
     QString escaped = text.toHtmlEscaped();
     QString patEsc = QRegularExpression::escape(pat);
-    QRegularExpression re(patEsc, QRegularExpression::CaseInsensitiveOption);
+    QRegularExpression re(QStringLiteral("(%1)").arg(patEsc), QRegularExpression::CaseInsensitiveOption);
     QColor c = color.value<QColor>();
     if (!c.isValid() && color.canConvert<QString>()) c = QColor(color.toString());
     QString col = c.isValid() ? c.name(QColor::HexArgb) : QStringLiteral("#ffffff");
-    return QString(escaped).replace(re, QStringLiteral("<font color='%1'>\\0</font>").arg(col));
+    return QString(escaped).replace(re, QStringLiteral("<font color='%1'>\\1</font>").arg(col));
 }
