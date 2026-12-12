@@ -69,6 +69,23 @@ Item {
             compare(flickable.topMargin, 0)
         }
 
+        function test_fullDragStaysOpen() {
+            // A finger starts on the content (contentY 0) and pulls past the whole menu
+            var x = flickable.width / 2
+            var y = 100
+            var steps = 20
+            var distance = pullDownMenu.height * 2 + 100
+            mousePress(flickable, x, y)
+            for (var i = 1; i <= steps; ++i) {
+                mouseMove(flickable, x, y + distance * i / steps)
+                wait(20)
+            }
+            verify(pullDownMenu.active)
+            mouseRelease(flickable, x, y + distance)
+            verify(pullDownMenu._open)
+            compare(root.topClicks + root.bottomClicks, 0)
+        }
+
         function test_releaseOverItemEmitsClicked() {
             // Apps react to onClicked (and some to onDelayedClick) of the item chosen by releasing the pull
             pullDownMenu.active = true
