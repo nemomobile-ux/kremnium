@@ -49,6 +49,8 @@ set(QML
     qml/CoverPlaceholder.qml
     qml/DefaultCover.qml
     qml/DetailItem.qml
+    qml/DatePicker.qml
+    qml/DatePickerDialog.qml
     qml/Dialog.qml
     qml/DialogHeader.qml
     qml/ColorPickerPage.qml
