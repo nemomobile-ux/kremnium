@@ -13,6 +13,7 @@ Flickable {
     property alias currentIndex: gridView.currentIndex
     property alias currentItem: gridView.currentItem
     property bool quickScroll: false
+    property alias quickScrollEnabled: root.quickScroll
     property Item pullDownMenu
     property Item pushUpMenu
 

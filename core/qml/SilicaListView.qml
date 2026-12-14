@@ -35,7 +35,7 @@ Flickable {
 
     property bool quickScroll: false
     property bool quickScrollAnimating: false
-    property real quickScrollEnabled: quickScroll
+    property alias quickScrollEnabled: root.quickScroll
     property Item pullDownMenu
     property Item pushUpMenu
     property QtObject _scrollAnimation

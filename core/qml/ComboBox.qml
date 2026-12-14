@@ -9,6 +9,7 @@ BackgroundItem {
     property int currentIndex: -1
     property var currentItem: null
     property var menu: null
+    property real leftMargin: Theme.horizontalPageMargin
     property alias labelColor: labelLabel.color
     property alias valueColor: valueLabel.color
 
@@ -24,7 +25,7 @@ BackgroundItem {
         id: textColumn
         y: (Math.max(Theme.itemSizeSmall, height + Theme.paddingSmall * 2) - height) / 2
         anchors.left: parent.left
-        anchors.leftMargin: Theme.horizontalPageMargin
+        anchors.leftMargin: root.leftMargin
         spacing: 2
         Label { id: labelLabel; text: root.label; color: Theme.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
         Label { id: valueLabel; text: root.value; color: Theme.primaryColor }

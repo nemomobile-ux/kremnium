@@ -23,8 +23,8 @@ import Sailfish.Silica 1.0
 BackgroundItem {
     id: listItem
 
-    property real contentHeight: Theme.itemSizeSmall
     property Component menu
+    property bool showMenuOnPressAndHold: true
     property bool menuOpen: contextMenu !== null && (contextMenu.active || contextMenu.visible)
     property bool highlighted: down || menuOpen
     property var contextMenu: null
@@ -85,6 +85,7 @@ BackgroundItem {
     }
 
     onPressAndHold: {
-        _openMenu()
+        if (showMenuOnPressAndHold)
+            _openMenu()
     }
 }
