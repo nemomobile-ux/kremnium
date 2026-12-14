@@ -11,8 +11,11 @@ MouseArea {
     property bool _pressEffectDelay: false
     property var _feedbackEffect
 
+    property real contentWidth: width
+    property real contentHeight: Theme.itemSizeSmall
+
     implicitWidth: Theme.itemSizeExtraLarge
-    implicitHeight: Theme.itemSizeSmall
+    implicitHeight: contentHeight
 
     Rectangle {
         anchors.fill: parent
