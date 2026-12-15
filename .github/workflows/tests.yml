@@ -27,8 +27,8 @@ jobs:
       valgrind: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
         cmake --build build
-        # valgrind cannot check the code of the QML JIT: run the QML engine's interpreter.
-        export QV4_FORCE_INTERPRETER=1
+        # valgrind cannot check code generated at run time: run the interpreters of the QML engine and QRegularExpression.
+        export QV4_FORCE_INTERPRETER=1 QT_ENABLE_REGEXP_JIT=0
         # valgrind writes its report into a log file per test: print them when a test fails.
         QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -T memcheck \
             --overwrite MemoryCheckCommand=/usr/bin/valgrind \
