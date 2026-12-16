@@ -46,7 +46,6 @@ set(QML
     qml/CoverAction.qml
     qml/CoverActionList.qml
     qml/CoverBackground.qml
-    qml/CoverPage.qml
     qml/CoverPlaceholder.qml
     qml/DefaultCover.qml
     qml/DetailItem.qml
