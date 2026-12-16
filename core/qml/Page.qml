@@ -32,7 +32,7 @@ NemoPage {
     // Inactive, Activating, Active, Deactivating (0-3)
     property int status: [0, 3, 1, 2][StackView.status]
     property var headerTools
-    property bool isPortrait: width <= height
+    property bool isPortrait: width <= height || height <= 0
     property bool isLandscape: !isPortrait
     property int orientation: isPortrait ? Qt.PortraitOrientation : Qt.LandscapeOrientation
     property int allowedOrientations: Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedPortraitOrientation | Qt.InvertedLandscapeOrientation

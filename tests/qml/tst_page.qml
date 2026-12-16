@@ -23,5 +23,18 @@ Item {
             verify(page)
             wait(0)
         }
+
+        // The width arrives before the height. An app that anchors an item only in landscape kept that position.
+        function test_notLandscapeWithoutHeight() {
+            var page = createTemporaryObject(pageComponent, root, { width: 0, height: 0 })
+            verify(page)
+            page.width = 480
+            verify(page.isPortrait)
+            page.height = 800
+            verify(page.isPortrait)
+            page.width = 800
+            page.height = 480
+            verify(page.isLandscape)
+        }
     }
 }
