@@ -142,7 +142,8 @@ Item {
             tryCompare(page, "x", 0)
             compare(window.pageStack.depth, 2)
             compare(window.pageStack.currentPage, page)
-            verify(!previous.visible)
+            // Hidden when the animation ends, which can be after x has reached 0
+            tryCompare(previous, "visible", false)
         }
 
         // A slow drag past the threshold goes back on release
