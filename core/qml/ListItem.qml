@@ -23,7 +23,8 @@ import Sailfish.Silica 1.0
 BackgroundItem {
     id: listItem
 
-    property Component menu
+    // A Component, or a ContextMenu item, as in Silica
+    property var menu
     property bool showMenuOnPressAndHold: true
     property bool menuOpen: contextMenu !== null && (contextMenu.active || contextMenu.visible)
     property bool highlighted: down || menuOpen
@@ -74,10 +75,17 @@ BackgroundItem {
 
     function _openMenu() {
         if (!menu || contextMenu) return
-        contextMenu = menu.createObject(listItem, {
-            "item": listItem,
-            "y": Qt.binding(function() { return listItem.contentHeight })
-        })
+        if (menu.createObject !== undefined) {
+            contextMenu = menu.createObject(listItem, {
+                "item": listItem,
+                "y": Qt.binding(function() { return listItem.contentHeight })
+            })
+        } else {
+            // An item made by the app: shown below the content row like a created one, and kept after it closes
+            contextMenu = menu
+            contextMenu.parent = listItem
+            contextMenu.y = Qt.binding(function() { return listItem.contentHeight })
+        }
         if (contextMenu) {
             try { if (contextMenu.closed) contextMenu.closed.connect(function() { contextMenu = null }) } catch(e) {}
             try { if (contextMenu.open) contextMenu.open(listItem); else contextMenu.visible = true } catch(e) { contextMenu.visible = true }
