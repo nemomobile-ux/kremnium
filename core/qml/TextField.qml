@@ -135,7 +135,12 @@ Item {
             font.pixelSize: Theme.fontSizeMedium
             echoMode: root.echoMode
             inputMethodHints: root.inputMethodHints
-            onAccepted: root.accepted()
+            onAccepted: {
+                root.accepted()
+                // As in Silica, the Return key of a hardware keyboard acts as the enter key of the virtual keyboard
+                if (root.EnterKey.enabled)
+                    root.EnterKey.clicked()
+            }
         }
     }
 
