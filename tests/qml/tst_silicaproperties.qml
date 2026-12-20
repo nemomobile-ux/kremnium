@@ -2,7 +2,7 @@ import QtQuick
 import QtTest
 import Sailfish.Silica
 
-// Silica properties that Sailfish OS apps set (Wordle, Counter, FoilAuth)
+// Silica properties that Sailfish OS apps set (Wordle, Counter, FoilAuth, Tooter)
 Item {
     id: root
     width: 480
@@ -50,6 +50,10 @@ Item {
     InteractionHintLabel {
         id: hint
         radius: 12
+    }
+    HoldInteractionHint {
+        id: holdHint
+        running: false
     }
 
     SilicaFlickable {
@@ -112,6 +116,14 @@ Item {
 
         function test_interactionHintLabelRadius() {
             compare(hint.radius, 12)
+        }
+
+        // Tooter starts a HoldInteractionHint on its navigation panel; kremnium shows no hint animation yet
+        function test_holdInteractionHint() {
+            holdHint.start()
+            compare(holdHint.running, true)
+            holdHint.stop()
+            compare(holdHint.running, false)
         }
 
         // quickScrollEnabled is the old name of quickScroll; both are bool
