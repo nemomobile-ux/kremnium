@@ -104,6 +104,7 @@ set(QML
     qml/SilicaGridView.qml
     qml/SilicaListView.qml
     qml/Slider.qml
+    qml/SlideshowView.qml
     qml/Switch.qml
     qml/TapInteractionHint.qml
     qml/TextArea.qml
