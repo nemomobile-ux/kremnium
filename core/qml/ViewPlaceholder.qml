@@ -34,6 +34,16 @@ Item {
     visible: enabled
     anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
     width: parent ? parent.width - Theme.horizontalPageMargin*2 : implicitWidth
+    // As in Silica, in the vertical centre of the view. Items declared in a ListView or a Flickable go into its
+    // contentItem, so the view is the parent of the parent.
+    readonly property Item _view: _flickable ? _flickable
+                                             : (parent && parent.parent && parent.parent.contentItem === parent
+                                                ? parent.parent : null)
+    y: {
+        if (_view && parent === _view.contentItem)
+            return _view.originY + (_view.height - height) / 2 + verticalOffset
+        return parent ? (parent.height - height) / 2 + verticalOffset : 0
+    }
     implicitHeight: column.implicitHeight
     height: implicitHeight
 
