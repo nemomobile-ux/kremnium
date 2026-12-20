@@ -22,6 +22,9 @@ Item {
     property bool down: slider.pressed
     property bool highlighted: down
     property bool animateValue: false
+    // Space between the edges of the item and the ends of the slider bar, as in Silica
+    property real leftMargin: 0
+    property real rightMargin: 0
     property color valueTextColor: (Theme && Theme.secondaryHighlightColor) ? Theme.secondaryHighlightColor : "#b0ffffff"
     property color labelColor: (Theme && Theme.highlightColor) ? Theme.highlightColor : "#ffffff"
 
@@ -30,7 +33,9 @@ Item {
     NemoControls.Slider {
         id: slider
         anchors.left: parent.left
+        anchors.leftMargin: sliderItem.leftMargin
         anchors.right: parent.right
+        anchors.rightMargin: sliderItem.rightMargin
         anchors.top: parent.top
         opacity: sliderItem.handleVisible ? 1.0 : 0.5
         from: sliderItem.minimumValue
