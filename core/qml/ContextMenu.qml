@@ -29,6 +29,8 @@ Item {
     property bool active: visible
     property Item _parentItem
     property bool _closeOnOutsideClick: true
+    // As in Silica, a menu without content does not open; apps set it, for example when a Repeater has no items
+    property bool hasContent: true
     signal closed()
     signal activated(int index)
 
@@ -53,6 +55,8 @@ Item {
     // As in Silica, open(item) moves the menu into the item, below its content (the item grows by the menu height),
     // unless the menu is already inside the item (ListItem, GridItem, ComboBox place their own menu)
     function open(item) {
+        if (!hasContent)
+            return
         _parentItem = item || parent
         if (item && !_isInside(item)) {
             var bottom = item.height

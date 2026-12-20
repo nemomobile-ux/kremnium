@@ -92,8 +92,27 @@ BackgroundItem {
         }
     }
 
+    // Silica API: opens the context menu, sets the given properties on it and returns it
+    function openMenu(properties) {
+        // A menu that did not open, because it had no content, is kept: open it again
+        if (contextMenu && !contextMenu.visible)
+            contextMenu.open(listItem)
+        else
+            _openMenu()
+        if (contextMenu && properties) {
+            for (var name in properties)
+                contextMenu[name] = properties[name]
+        }
+        return contextMenu
+    }
+
+    function closeMenu() {
+        if (contextMenu)
+            contextMenu.close()
+    }
+
     onPressAndHold: {
         if (showMenuOnPressAndHold)
-            _openMenu()
+            openMenu()
     }
 }
