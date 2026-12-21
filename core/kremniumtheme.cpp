@@ -422,6 +422,16 @@ KremniumTheme::ColorScheme KremniumTheme::colorScheme() const
     return m_colorScheme;
 }
 
+int KremniumTheme::lightOnDark() const
+{
+    return LightOnDark;
+}
+
+int KremniumTheme::darkOnLight() const
+{
+    return DarkOnLight;
+}
+
 float KremniumTheme::flickDeceleration() const
 {
     return m_flickDeceleration;

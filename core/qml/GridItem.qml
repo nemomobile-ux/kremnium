@@ -5,8 +5,18 @@ MouseArea {
     id: root
 
     property bool highlighted: pressed && containsMouse
-    // Silica's palette (Theme): the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
-    override property QtObject palette: Theme
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {
+        parentPalette: {
+            for (let item = root.parent; item; item = item.parent) {
+                if (item.palette && item.palette._silicaPalette) {
+                    return item.palette
+                }
+            }
+            return null
+        }
+    }
     property bool down: pressed && containsMouse
     property bool menuOpen: contextMenu !== null && contextMenu.active
     property color highlightedColor: Theme.rgba(Theme.highlightBackgroundColor, Theme.highlightBackgroundOpacity)

@@ -104,6 +104,10 @@ class KremniumTheme : public QObject {
     Q_PROPERTY(QColor darkSecondaryColor READ darkSecondaryColor NOTIFY themeChanged FINAL)
 //OTHER
     Q_PROPERTY(ColorScheme colorScheme READ colorScheme NOTIFY themeChanged FINAL)
+    // Theme is a context property, not a type, so QML cannot read the enum values from it: as in Silica,
+    // Theme.LightOnDark and Theme.DarkOnLight are properties.
+    Q_PROPERTY(int LightOnDark READ lightOnDark CONSTANT)
+    Q_PROPERTY(int DarkOnLight READ darkOnLight CONSTANT)
     Q_PROPERTY(float flickDeceleration READ flickDeceleration NOTIFY themeChanged FINAL)
     Q_PROPERTY(float maximumFlickVelocity READ maximumFlickVelocity NOTIFY themeChanged FINAL)
     Q_PROPERTY(QUrl backgroundImage READ backgroundImage NOTIFY themeChanged FINAL)
@@ -119,6 +123,7 @@ public:
         LightOnDark,
         DarkOnLight
     };
+    Q_ENUM(ColorScheme)
 
     Q_INVOKABLE QColor rgba(QColor color, float opacity);
 
@@ -188,6 +193,8 @@ public:
     QColor secondaryHighlightColor() const;
     QColor _coverOverlayColor() const;
     KremniumTheme::ColorScheme colorScheme() const;
+    int lightOnDark() const;
+    int darkOnLight() const;
     float flickDeceleration() const;
     float maximumFlickVelocity() const;
     QUrl backgroundImage() const;

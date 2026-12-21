@@ -23,9 +23,23 @@ import QtQuick.Window
 
 import Nemo
 import Nemo.Controls
+import Sailfish.Silica 1.0 as Silica
 
 NemoPage {
     id: page
+
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Silica.Palette palette: Silica.Palette {
+        parentPalette: {
+            for (let item = page.parent; item; item = item.parent) {
+                if (item.palette && item.palette._silicaPalette) {
+                    return item.palette
+                }
+            }
+            return null
+        }
+    }
 
     readonly property double backGestureThreshold: Theme.itemSizeLarge > 0 ? Theme.itemSizeLarge : 64
     // StackView numbers its states Inactive, Deactivating, Activating, Active; PageStatus (Silica) numbers them

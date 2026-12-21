@@ -1,6 +1,7 @@
 SET(SOURCES
     plugin.cpp
     kremniumtheme.cpp
+    kremniumpalette.cpp
     themeimageprovider.cpp
     declarativepagestatus.cpp
     declarativewindow.cpp
@@ -13,6 +14,7 @@ SET(SOURCES
 SET(HEADERS
     plugin.h
     kremniumtheme.h
+    kremniumpalette.h
     declarativepagestatus.h
     declarativetruncationmode.h
     declarativepagestackaction.h

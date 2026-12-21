@@ -28,6 +28,23 @@ Item {
         }
     }
 
+    // As in the palette page of the component gallery: a page changes its palette, the items inside follow
+    SilicaItem {
+        id: outer
+        Column {
+            Label { id: innerLabel }
+            SilicaItem {
+                id: inner
+                Label { id: innerMostLabel }
+            }
+        }
+    }
+
+    Page {
+        id: page
+        Label { id: pageLabel }
+    }
+
     // As in harbour-fahrplan2 GradientBackground: a GradientStop has no palette, the root SilicaItem gives it
     Component {
         id: gradientComponent
@@ -65,6 +82,37 @@ Item {
             verify(Qt.colorEqual(buttonLabel.color, Theme.highlightColor), "label in the highlight color")
             verify(!fixedLabel.highlighted, "a highlighted set by the app stays")
             button.highlighted = Qt.binding(function() { return button.down })
+        }
+
+        function test_paletteInherited() {
+            outer.palette.highlightColor = "#ff0000"
+            verify(Qt.colorEqual(innerLabel.palette.highlightColor, "#ff0000"), "child")
+            verify(Qt.colorEqual(innerMostLabel.palette.highlightColor, "#ff0000"), "grandchild")
+            inner.palette.highlightColor = "#00ff00"
+            verify(Qt.colorEqual(innerMostLabel.palette.highlightColor, "#00ff00"), "nearest palette wins")
+            verify(Qt.colorEqual(innerLabel.palette.highlightColor, "#ff0000"), "sibling keeps the outer color")
+            inner.palette.highlightColor = undefined
+            verify(Qt.colorEqual(innerMostLabel.palette.highlightColor, "#ff0000"), "reset: from the outer again")
+            outer.palette.highlightColor = undefined
+            verify(Qt.colorEqual(innerMostLabel.palette.highlightColor, Theme.highlightColor), "reset: theme")
+        }
+
+        function test_pagePalette() {
+            verify(page.palette._silicaPalette, "a page has a Silica palette")
+            page.palette.primaryColor = "#123456"
+            verify(Qt.colorEqual(pageLabel.color, "#123456"), "a label on the page uses the page palette")
+            page.palette.primaryColor = undefined
+            verify(Qt.colorEqual(pageLabel.color, Theme.primaryColor), "reset")
+        }
+
+        function test_colorScheme() {
+            compare(outer.palette.colorScheme, Theme.colorScheme)
+            outer.palette.colorScheme = Theme.DarkOnLight
+            compare(innerMostLabel.palette.colorScheme, Theme.DarkOnLight)
+            verify(Qt.colorEqual(innerMostLabel.palette.primaryColor, Theme.darkPrimaryColor), "dark text")
+            verify(Qt.colorEqual(innerMostLabel.color, Theme.darkPrimaryColor), "the label draws dark text")
+            outer.palette.colorScheme = undefined
+            verify(Qt.colorEqual(innerMostLabel.palette.primaryColor, Theme.primaryColor), "reset")
         }
 
         function test_silicaItem() {
