@@ -251,7 +251,6 @@ private:
     float m_opacityFaint;
     float m_opacityLow;
     float m_opacityHigh;
-    QColor m_secondaryHighlightColor;
     QColor m__coverOverlayColor;
     ColorScheme m_colorScheme;
     float m_flickDeceleration;
