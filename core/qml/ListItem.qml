@@ -27,7 +27,7 @@ BackgroundItem {
     property var menu
     property bool showMenuOnPressAndHold: true
     property bool menuOpen: contextMenu !== null && (contextMenu.active || contextMenu.visible)
-    property bool highlighted: down || menuOpen
+    highlighted: down || menuOpen
     property var contextMenu: null
     property Item _menuItem: contextMenu
     property alias contentItem: contentItem
