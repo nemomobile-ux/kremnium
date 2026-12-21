@@ -16,6 +16,8 @@ MouseArea {
 
     property real contentWidth: width
     property real contentHeight: Theme.itemSizeSmall
+    // As in Silica: apps size the item by contentItem.height. ListItem sets its own content item.
+    property Item contentItem: _contentItem
 
     implicitWidth: Theme.itemSizeExtraLarge
     implicitHeight: contentHeight
@@ -23,5 +25,11 @@ MouseArea {
     Rectangle {
         anchors.fill: parent
         color: root._backgroundColor
+    }
+
+    Item {
+        id: _contentItem
+        width: root.contentWidth
+        height: root.contentHeight
     }
 }

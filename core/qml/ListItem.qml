@@ -30,7 +30,7 @@ BackgroundItem {
     highlighted: down || menuOpen
     property var contextMenu: null
     property Item _menuItem: contextMenu
-    property alias contentItem: contentItem
+    contentItem: contentItem
     default property alias _content: contentItem.data
 
     implicitWidth: parent ? parent.width : Screen.width

@@ -33,7 +33,12 @@ Item {
 
         // The text fits in the button: the next button no longer overlaps it
         function test_heightFitsText() {
-            var column = described.children[1]
+            var column = null
+            for (var i = 0; i < described.children.length; i++) {
+                if (described.children[i] instanceof Column) {
+                    column = described.children[i]
+                }
+            }
             compare(column.children[1].text, "12:00")
             verify(described.height >= column.height)
             verify(next.y >= described.y + described.height)

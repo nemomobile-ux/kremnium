@@ -31,6 +31,13 @@ Item {
             id: listItem
             width: parent.width
         }
+        // As in harbour-fahrplan2 MainPage: a ValueButton as high as its content item
+        ValueButton {
+            id: valueButton
+            label: "Departure Station"
+            value: "please select"
+            height: contentItem.height
+        }
     }
 
     function background(item) {
@@ -77,6 +84,16 @@ Item {
             verify(Qt.colorEqual(shownColor(tile), "blue"), "own color while not highlighted")
             tile.highlighted = true
             verify(Qt.colorEqual(shownColor(tile), tile.highlightedColor), "press color while highlighted")
+        }
+
+        function test_contentItem() {
+            verify(plain.contentItem, "BackgroundItem has a content item")
+            compare(plain.contentItem.height, plain.contentHeight)
+            compare(plain.contentItem.width, plain.width)
+            compare(listItem.contentItem.height, listItem.contentHeight, "ListItem keeps its own content item")
+            verify(valueButton.height >= Theme.itemSizeSmall, "ValueButton at least itemSizeSmall")
+            verify(valueButton.height < root.height / 2, "ValueButton as high as its text, not the window: "
+                   + valueButton.height)
         }
 
         function test_listItemHighlighted() {
