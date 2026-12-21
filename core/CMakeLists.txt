@@ -105,6 +105,7 @@ set(QML
     qml/Separator.qml
     qml/KremniumFlickable.qml
     qml/SilicaGridView.qml
+    qml/SilicaItem.qml
     qml/SilicaListView.qml
     qml/Slider.qml
     qml/SlideshowView.qml

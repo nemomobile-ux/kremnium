@@ -9,6 +9,8 @@ Item {
 
     property url source
     property bool highlighted: false
+    // Silica's palette (Theme): the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    override property QtObject palette: Theme
     property color color: "transparent"
     property color highlightColor: Theme.highlightColor
 

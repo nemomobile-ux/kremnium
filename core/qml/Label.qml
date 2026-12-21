@@ -39,6 +39,8 @@ Text {
     id: root
 
     property bool highlighted: false
+    // Silica's palette (Theme): the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    override property QtObject palette: Theme
     property int truncationMode
     property bool _fadeText: width > 0 && truncationMode == TruncationMode.Fade && lineCount == 1 && contentWidth > Math.ceil(width)
     property bool _elideText: (truncationMode == TruncationMode.Elide) || (truncationMode == TruncationMode.Fade && lineCount > 1)

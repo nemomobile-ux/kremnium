@@ -5,6 +5,8 @@ MouseArea {
     id: root
 
     property bool highlighted: pressed && containsMouse
+    // Silica's palette (Theme): the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    override property QtObject palette: Theme
     property bool down: pressed && containsMouse
     property color highlightedColor: Theme.rgba(Theme.highlightBackgroundColor, Theme.highlightBackgroundOpacity)
     // As in Silica: _showPress is true while the press is shown, _backgroundColor is the color drawn behind the
