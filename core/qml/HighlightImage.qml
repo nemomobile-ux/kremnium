@@ -8,7 +8,15 @@ Item {
     id: root
 
     property url source
-    property bool highlighted: false
+    // As in Silica: highlighted follows the nearest ancestor that has one, e.g. the pressed BackgroundItem around it
+    property bool highlighted: {
+        for (let item = parent; item; item = item.parent) {
+            if (item.highlighted !== undefined) {
+                return item.highlighted
+            }
+        }
+        return false
+    }
     // Silica's palette (Theme): the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
     override property QtObject palette: Theme
     property color color: "transparent"

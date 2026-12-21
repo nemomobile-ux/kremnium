@@ -17,6 +17,17 @@ Item {
     IconButton { id: iconButton; property color seen: palette.secondaryColor }
     GridItem { id: gridItem; property color seen: palette.secondaryColor }
 
+    // As in harbour-fahrplan2 ModePicker: the icon and the text of a button follow its highlighted state
+    BackgroundItem {
+        id: button
+        Column {
+            HighlightImage { id: buttonImage; color: highlighted ? palette.secondaryHighlightColor : palette.secondaryColor }
+            Label { id: buttonLabel }
+            Icon { id: buttonIcon }
+            Label { id: fixedLabel; highlighted: false }
+        }
+    }
+
     // As in harbour-fahrplan2 GradientBackground: a GradientStop has no palette, the root SilicaItem gives it
     Component {
         id: gradientComponent
@@ -43,6 +54,17 @@ Item {
             verify(Qt.colorEqual(listItem.seen, Theme.secondaryColor), "ListItem")
             verify(Qt.colorEqual(iconButton.seen, Theme.secondaryColor), "IconButton")
             verify(Qt.colorEqual(gridItem.seen, Theme.secondaryColor), "GridItem")
+        }
+
+        function test_highlightedFollowsParent() {
+            verify(!buttonImage.highlighted && !buttonLabel.highlighted && !buttonIcon.highlighted, "not pressed")
+            verify(Qt.colorEqual(buttonImage.color, Theme.secondaryColor), "image in the secondary color")
+            button.highlighted = true
+            verify(buttonImage.highlighted && buttonLabel.highlighted && buttonIcon.highlighted, "highlighted button")
+            verify(Qt.colorEqual(buttonImage.color, Theme.secondaryHighlightColor), "image in the highlight color")
+            verify(Qt.colorEqual(buttonLabel.color, Theme.highlightColor), "label in the highlight color")
+            verify(!fixedLabel.highlighted, "a highlighted set by the app stays")
+            button.highlighted = Qt.binding(function() { return button.down })
         }
 
         function test_silicaItem() {
