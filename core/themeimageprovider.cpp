@@ -171,7 +171,8 @@ QPixmap ThemeImageProvider::requestPixmap(const QString& id, QSize* size, const 
     }
 
     QImage image;
-    QString file = findFile(name);
+    // An absolute path or a resource (":/...") is a file to color, as HighlightImage asks for it
+    QString file = name.startsWith('/') || name.startsWith(':') ? name : findFile(name);
     if (!file.isEmpty())
         image.load(file);
     if (image.isNull()) {
