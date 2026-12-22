@@ -23,6 +23,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QQmlParserStatus>
+#include <QtQml/qqmlregistration.h>
 
 class KremniumTheme;
 class QQuickItem;
@@ -33,6 +34,7 @@ class QQuickItem;
 // The palette of an item (its QObject parent) finds the parent palette itself, also after the item moves.
 class KremniumPalette : public QObject, public QQmlParserStatus {
     Q_OBJECT
+    QML_NAMED_ELEMENT(Palette)
     Q_INTERFACES(QQmlParserStatus)
     Q_PROPERTY(KremniumPalette* parentPalette READ parentPalette WRITE setParentPalette NOTIFY parentPaletteChanged)
     Q_PROPERTY(bool _silicaPalette READ isSilicaPalette CONSTANT)

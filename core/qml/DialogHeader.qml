@@ -3,6 +3,9 @@ import Sailfish.Silica 1.0
 
 Item {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property alias title: titleLabel.text
     property alias acceptText: acceptLabel.text
     property alias cancelText: cancelLabel.text
@@ -42,13 +45,13 @@ Item {
             id: cancelLabel
             anchors.centerIn: parent
             text: qsTr("Cancel")
-            color: Theme.secondaryHighlightColor
+            color: root.palette.secondaryHighlightColor
         }
     }
     Label {
         id: titleLabel
         anchors.centerIn: parent
-        color: Theme.highlightColor
+        color: root.palette.highlightColor
         font.pixelSize: Theme.fontSizeLarge
     }
     MouseArea {
@@ -66,7 +69,7 @@ Item {
             id: acceptLabel
             anchors.centerIn: parent
             text: qsTr("Accept")
-            color: root.acceptTextEnabled ? Theme.highlightColor : Theme.secondaryColor
+            color: root.acceptTextEnabled ? root.palette.highlightColor : root.palette.secondaryColor
         }
     }
 }

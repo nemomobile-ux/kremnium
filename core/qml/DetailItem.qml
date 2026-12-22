@@ -41,6 +41,9 @@ import Sailfish.Silica 1.0
 
 Item {
     id: detailItem
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
 
     width: parent.width
     height: Math.max(labelText.y*2 + labelText.height, valueText.y + valueText.height + Theme.paddingSmall)
@@ -72,7 +75,7 @@ Item {
             rightMargin: _center ? Theme.paddingSmall : detailItem.rightMargin
         }
         horizontalAlignment: _center ? Text.AlignRight : Text.AlignLeft
-        color: Theme.secondaryHighlightColor
+        color: detailItem.palette.secondaryHighlightColor
         font.pixelSize: Theme.fontSizeSmall
         textFormat: Text.PlainText
         wrapMode: Text.Wrap
@@ -94,7 +97,7 @@ Item {
             rightMargin: detailItem.rightMargin
         }
         horizontalAlignment: Text.AlignLeft
-        color: Theme.highlightColor
+        color: detailItem.palette.highlightColor
         font.pixelSize: Theme.fontSizeSmall
         textFormat: Text.PlainText
         wrapMode: Text.Wrap

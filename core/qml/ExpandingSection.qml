@@ -2,6 +2,9 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 Column {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property string title
     property bool expanded: false
     property alias button: headerItem
@@ -15,7 +18,7 @@ Column {
         width: parent.width
         height: Theme.itemSizeSmall
         onClicked: root.expanded = !root.expanded
-        Label { anchors.left: parent.left; anchors.leftMargin: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: root.title; color: Theme.highlightColor }
+        Label { anchors.left: parent.left; anchors.leftMargin: Theme.horizontalPageMargin; anchors.verticalCenter: parent.verticalCenter; text: root.title; color: root.palette.highlightColor }
     }
     Item {
         id: body

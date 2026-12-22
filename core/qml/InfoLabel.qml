@@ -4,6 +4,6 @@ import Sailfish.Silica 1.0
 Label {
     horizontalAlignment: Text.AlignHCenter
     wrapMode: Text.Wrap
-    color: Theme.highlightColor
+    color: palette.highlightColor
     font.pixelSize: Theme.fontSizeLarge
 }

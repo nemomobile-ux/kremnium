@@ -21,7 +21,7 @@ Item {
     // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
     override property Palette palette: Palette {}
     property color color: "transparent"
-    property color highlightColor: Theme.highlightColor
+    property color highlightColor: root.palette.highlightColor
 
     property alias status: image.status
     property alias progress: image.progress

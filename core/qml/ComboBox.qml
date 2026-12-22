@@ -19,7 +19,7 @@ BackgroundItem {
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
 
-    Rectangle { anchors.fill: parent; color: Theme.highlightBackgroundColor; opacity: 0.1; radius: 4 }
+    Rectangle { anchors.fill: parent; color: root.palette.highlightBackgroundColor; opacity: 0.1; radius: 4 }
 
     Column {
         id: textColumn
@@ -27,9 +27,9 @@ BackgroundItem {
         anchors.left: parent.left
         anchors.leftMargin: root.leftMargin
         spacing: 2
-        Label { id: labelLabel; text: root.label; color: Theme.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
-        Label { id: valueLabel; text: root.value; color: Theme.primaryColor }
-        Label { text: root.description; visible: text.length>0; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
+        Label { id: labelLabel; text: root.label; color: root.palette.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
+        Label { id: valueLabel; text: root.value; color: root.palette.primaryColor }
+        Label { text: root.description; visible: text.length>0; color: root.palette.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
     }
 
     // The open menu is shown below the value and pushes the following items down

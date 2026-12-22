@@ -50,6 +50,26 @@ Item {
         Label {}
     }
 
+    // As on the palette page of the component gallery: the controls on a page draw with the page palette
+    Page {
+        id: controlsPage
+        Column {
+            PageHeader { id: pageHeader; title: "Header" }
+            SectionHeader { id: sectionHeader; text: "Section" }
+            Button { id: textButton; text: "Button" }
+            ComboBox { id: comboBox; label: "Combo" }
+            ValueButton { id: valueButton; label: "Value"; value: "Text" }
+            TextSwitch { id: textSwitch; text: "Switch" }
+            Switch { id: iconSwitch; checked: true }
+            TextField { id: textField }
+            Slider { id: slider; label: "Slider"; width: 300 }
+            ProgressCircle { id: progressCircle }
+            Icon { id: plainIcon }
+            InfoLabel { id: infoLabel; text: "Info" }
+            MenuItem { id: menuItem; text: "Menu" }
+        }
+    }
+
     // As in harbour-fahrplan2 GradientBackground: a GradientStop has no palette, the root SilicaItem gives it
     Component {
         id: gradientComponent
@@ -177,6 +197,52 @@ Item {
             label.parent = root
             verify(Qt.colorEqual(label.color, Theme.primaryColor), "outside again")
             outer.palette.primaryColor = undefined
+        }
+
+        function findText(item, text) {
+            for (let i = 0; i < item.children.length; i++) {
+                const child = item.children[i]
+                if (child.text === text) {
+                    return child
+                }
+                const found = findText(child, text)
+                if (found) {
+                    return found
+                }
+            }
+            return null
+        }
+
+        function test_controlsFollowPagePalette() {
+            controlsPage.palette.primaryColor = "#123456"
+            controlsPage.palette.highlightColor = "#e60003"
+            const highlight = controlsPage.palette.highlightColor
+            const secondaryHighlight = controlsPage.palette.secondaryHighlightColor
+            verify(Qt.colorEqual(findText(pageHeader, "Header").color, highlight), "PageHeader")
+            verify(Qt.colorEqual(sectionHeader.color, highlight), "SectionHeader")
+            verify(Qt.colorEqual(findText(textButton, "Button").color, "#123456"), "Button")
+            verify(Qt.colorEqual(findText(comboBox, "Combo").color, secondaryHighlight), "ComboBox label")
+            verify(Qt.colorEqual(findText(valueButton, "Text").color, "#123456"), "ValueButton value")
+            verify(Qt.colorEqual(findText(textSwitch, "Switch").color, "#123456"), "TextSwitch")
+            verify(Qt.colorEqual(iconSwitch.children[0].color, highlight), "Switch")
+            verify(Qt.colorEqual(textField.color, "#123456"), "TextField")
+            verify(Qt.colorEqual(slider.labelColor, highlight), "Slider")
+            verify(Qt.colorEqual(progressCircle.progressColor, highlight), "ProgressCircle")
+            verify(Qt.colorEqual(plainIcon.color, "#123456"), "Icon")
+            verify(Qt.colorEqual(infoLabel.color, highlight), "InfoLabel")
+            verify(Qt.colorEqual(menuItem.color, "#123456"), "MenuItem")
+            controlsPage.palette.primaryColor = undefined
+            controlsPage.palette.highlightColor = undefined
+            verify(Qt.colorEqual(textField.color, Theme.primaryColor), "reset")
+        }
+
+        // As in Silica: the header of a page with a light color scheme is light
+        function test_pageHeaderColorScheme() {
+            controlsPage.palette.colorScheme = Theme.DarkOnLight
+            verify(Qt.colorEqual(pageHeader.color, Theme.lightPrimaryColor), "light header")
+            verify(Qt.colorEqual(findText(textButton, "Button").color, Theme.darkPrimaryColor), "dark button text")
+            controlsPage.palette.colorScheme = undefined
+            verify(Qt.colorEqual(pageHeader.color, Theme.overlayBackgroundColor), "reset")
         }
 
         function test_silicaItem() {

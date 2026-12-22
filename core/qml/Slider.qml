@@ -6,6 +6,9 @@ import Sailfish.Silica 1.0
 
 Item {
     id: sliderItem
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
 
     implicitHeight: slider.implicitHeight + (sliderlabel.visible ? sliderlabel.implicitHeight : 0) + (valueLabel.visible ? valueLabel.implicitHeight : 0)
     height: implicitHeight
@@ -25,8 +28,8 @@ Item {
     // Space between the edges of the item and the ends of the slider bar, as in Silica
     property real leftMargin: 0
     property real rightMargin: 0
-    property color valueTextColor: (Theme && Theme.secondaryHighlightColor) ? Theme.secondaryHighlightColor : "#b0ffffff"
-    property color labelColor: (Theme && Theme.highlightColor) ? Theme.highlightColor : "#ffffff"
+    property color valueTextColor: sliderItem.palette.secondaryHighlightColor
+    property color labelColor: sliderItem.palette.highlightColor
 
     signal clicked()
 

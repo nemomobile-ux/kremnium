@@ -21,9 +21,13 @@
 
 import QtQuick
 import QtQuick.Controls.Basic
+import Sailfish.Silica 1.0 as Silica
 
 Item {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Silica.Palette palette: Silica.Palette {}
     property string text
     property string hintText
     property bool enabled: true
@@ -55,7 +59,7 @@ Item {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            color: Theme.highlightColor
+            color: root.palette.highlightColor
             font.pixelSize: Theme.fontSizeExtraLarge
             text: root.text
             visible: text.length > 0
@@ -64,7 +68,7 @@ Item {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            color: Theme.secondaryHighlightColor
+            color: root.palette.secondaryHighlightColor
             font.pixelSize: Theme.fontSizeSmall
             text: root.hintText
             visible: text.length > 0
