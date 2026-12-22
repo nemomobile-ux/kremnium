@@ -7,19 +7,29 @@ MouseArea {
     property bool highlighted: pressed && containsMouse
     property bool down: pressed && containsMouse
     property color highlightedColor: Theme.rgba(Theme.highlightBackgroundColor, Theme.highlightBackgroundOpacity)
-    property bool _showPress: true
+    // As in Silica: _showPress is true while the press is shown, _backgroundColor is the color drawn behind the
+    // content. An item can set either one, e.g. _backgroundColor: "transparent" or a color of its own.
+    property bool _showPress: highlighted
+    property color _backgroundColor: _showPress ? highlightedColor : "transparent"
     property bool _pressEffectDelay: false
     property var _feedbackEffect
 
     property real contentWidth: width
     property real contentHeight: Theme.itemSizeSmall
+    // As in Silica: apps size the item by contentItem.height. ListItem sets its own content item.
+    property Item contentItem: _contentItem
 
     implicitWidth: Theme.itemSizeExtraLarge
     implicitHeight: contentHeight
 
     Rectangle {
         anchors.fill: parent
-        visible: root.highlighted && root._showPress
-        color: root.highlightedColor
+        color: root._backgroundColor
+    }
+
+    Item {
+        id: _contentItem
+        width: root.contentWidth
+        height: root.contentHeight
     }
 }
