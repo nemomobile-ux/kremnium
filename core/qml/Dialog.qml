@@ -9,6 +9,7 @@ Page {
     property var acceptDestinationProperties
     property var acceptDestinationInstance: null
     property bool acceptPending: false
+    property bool _openedEmitted: false
     _backSwipeEnabled: false
     signal accepted()
     signal rejected()
@@ -17,6 +18,15 @@ Page {
     signal done()
     signal acceptBlocked()
     signal opened()
+
+    // As in Silica, opened() comes once when the dialog is shown, before the user sees it; apps fill their fields in
+    // onOpened (harbour-ostos ItemEditPage). A page without a transition goes to Active directly.
+    onStatusChanged: {
+        if ((status === PageStatus.Activating || status === PageStatus.Active) && !_openedEmitted) {
+            _openedEmitted = true
+            opened()
+        }
+    }
 
     function open(accept) { if (accept) accept(); }
     function accept() {
