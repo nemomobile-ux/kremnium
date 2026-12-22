@@ -18,7 +18,6 @@
  */
 
 #include "plugin.h"
-#include "kremniumpalette.h"
 #include "declarativepagestatus.h"
 #include "declarativepagestackaction.h"
 #include "declarativedock.h"
@@ -49,6 +48,8 @@
 #include <QCoreApplication>
 #include <QEvent>
 #include <QPointer>
+
+#include "kremniumpalette.h"
 
 void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
 {
