@@ -83,6 +83,41 @@ QColor KremniumTheme::rgba(QColor color, float opacity)
     return color;
 }
 
+// The theme's highlight color stays as it is: the Nemo themes are light on dark and their accent colors are light
+// enough. On a light background the color gets darker, so that text in it can be read.
+QColor KremniumTheme::highlightFromColor(const QColor& color, int scheme) const
+{
+    QColor c = color.toRgb();
+    c.setAlphaF(1.0f);
+    float lightness = c.lightnessF();
+    if ((scheme == DarkOnLight && lightness > 0.35f) || (scheme != DarkOnLight && lightness < 0.35f)) {
+        c = QColor::fromHslF(c.hslHueF(), c.hslSaturationF(), 0.35f).toRgb();
+    }
+    return c;
+}
+
+QColor KremniumTheme::secondaryHighlightFromColor(const QColor& color, int scheme) const
+{
+    QColor c = highlightFromColor(color, scheme);
+    c.setAlpha(0xb0);
+    return c;
+}
+
+QColor KremniumTheme::highlightBackgroundFromColor(const QColor& color, int scheme) const
+{
+    QColor c = highlightFromColor(color, scheme);
+    c.setAlphaF(m_highlightBackgroundOpacity);
+    return c;
+}
+
+// A darker shade of the color on a dark background, a lighter one on a light background
+QColor KremniumTheme::highlightDimmerFromColor(const QColor& color, int scheme) const
+{
+    QColor c = color.toHsl();
+    c.setHslF(c.hslHueF(), c.hslSaturationF(), scheme == DarkOnLight ? 0.9f : 0.15f, 1.0f);
+    return c.toRgb();
+}
+
 float KremniumTheme::pixelRatio() const
 {
     // Like the theme sizes: the fine tuning divided by the device pixel ratio of the output scale

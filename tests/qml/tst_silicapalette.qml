@@ -45,6 +45,11 @@ Item {
         Label { id: pageLabel }
     }
 
+    Component {
+        id: labelComponent
+        Label {}
+    }
+
     // As in harbour-fahrplan2 GradientBackground: a GradientStop has no palette, the root SilicaItem gives it
     Component {
         id: gradientComponent
@@ -113,6 +118,65 @@ Item {
             verify(Qt.colorEqual(innerMostLabel.color, Theme.darkPrimaryColor), "the label draws dark text")
             outer.palette.colorScheme = undefined
             verify(Qt.colorEqual(innerMostLabel.palette.primaryColor, Theme.primaryColor), "reset")
+        }
+
+        // As in Silica: the theme colors are the colors derived from Theme.highlightColor for the theme's scheme
+        function test_themeColorsFromColor() {
+            const scheme = Theme.colorScheme
+            verify(Qt.colorEqual(Theme.highlightFromColor(Theme.highlightColor, scheme), Theme.highlightColor))
+            verify(Qt.colorEqual(Theme.secondaryHighlightFromColor(Theme.highlightColor, scheme),
+                                 Theme.secondaryHighlightColor))
+            verify(Qt.colorEqual(Theme.highlightBackgroundFromColor(Theme.highlightColor, scheme),
+                                 Theme.highlightBackgroundColor))
+            const dark = Theme.highlightFromColor(Theme.highlightColor, Theme.DarkOnLight)
+            verify(dark.hslLightness < Theme.highlightColor.hslLightness, "darker on a light background")
+            verify(Qt.colorEqual(Theme.highlightFromColor(dark, Theme.DarkOnLight), dark), "a dark color stays")
+            verify(Theme.highlightDimmerFromColor("#e60003", Theme.LightOnDark).hslLightness < 0.2, "dimmer: dark")
+            verify(Theme.highlightDimmerFromColor("#e60003", Theme.DarkOnLight).hslLightness > 0.8, "dimmer: light")
+        }
+
+        // As in Silica: setting highlightColor changes the default of the other highlight colors
+        function test_colorsDerivedFromHighlight() {
+            const scheme = Theme.colorScheme
+            outer.palette.highlightColor = "#e60003"
+            const palette = innerMostLabel.palette
+            verify(Qt.colorEqual(palette.secondaryHighlightColor, Theme.secondaryHighlightFromColor("#e60003", scheme)))
+            verify(Qt.colorEqual(palette.highlightBackgroundColor,
+                                 Theme.highlightBackgroundFromColor("#e60003", scheme)))
+            verify(Qt.colorEqual(palette.highlightDimmerColor, Theme.highlightDimmerFromColor("#e60003", scheme)))
+            inner.palette.secondaryHighlightColor = "#00ff00"
+            verify(Qt.colorEqual(palette.secondaryHighlightColor, "#00ff00"), "a color set by the app wins")
+            inner.palette.secondaryHighlightColor = undefined
+            outer.palette.highlightColor = undefined
+            verify(Qt.colorEqual(palette.secondaryHighlightColor, Theme.secondaryHighlightColor), "reset")
+            verify(Qt.colorEqual(palette.highlightDimmerColor, Theme.highlightDimmerColor), "reset")
+        }
+
+        // As in Silica: setting colorScheme changes the default of every color
+        function test_colorsDerivedFromColorScheme() {
+            outer.palette.colorScheme = Theme.DarkOnLight
+            const palette = innerMostLabel.palette
+            verify(Qt.colorEqual(palette.highlightColor, Theme.highlightFromColor(Theme.highlightColor, Theme.DarkOnLight)))
+            verify(Qt.colorEqual(palette.secondaryHighlightColor,
+                                 Theme.secondaryHighlightFromColor(Theme.highlightColor, Theme.DarkOnLight)))
+            verify(Qt.colorEqual(palette.highlightDimmerColor,
+                                 Theme.highlightDimmerFromColor(Theme.highlightColor, Theme.DarkOnLight)))
+            verify(Qt.colorEqual(palette.overlayBackgroundColor, Theme.lightPrimaryColor), "light overlay")
+            outer.palette.colorScheme = undefined
+            verify(Qt.colorEqual(palette.highlightColor, Theme.highlightColor), "reset")
+            verify(Qt.colorEqual(palette.overlayBackgroundColor, Theme.overlayBackgroundColor), "reset")
+        }
+
+        // A Repeater or an app moves items: the palette follows the new parent
+        function test_reparented() {
+            const label = createTemporaryObject(labelComponent, root)
+            outer.palette.primaryColor = "#123456"
+            verify(Qt.colorEqual(label.color, Theme.primaryColor), "outside")
+            label.parent = inner
+            verify(Qt.colorEqual(label.color, "#123456"), "inside the outer item")
+            label.parent = root
+            verify(Qt.colorEqual(label.color, Theme.primaryColor), "outside again")
+            outer.palette.primaryColor = undefined
         }
 
         function test_silicaItem() {

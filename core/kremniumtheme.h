@@ -126,6 +126,11 @@ public:
     Q_ENUM(ColorScheme)
 
     Q_INVOKABLE QColor rgba(QColor color, float opacity);
+    // As in Silica: the colors of a palette derived from a reference color for a color scheme
+    Q_INVOKABLE QColor highlightFromColor(const QColor& color, int scheme) const;
+    Q_INVOKABLE QColor secondaryHighlightFromColor(const QColor& color, int scheme) const;
+    Q_INVOKABLE QColor highlightBackgroundFromColor(const QColor& color, int scheme) const;
+    Q_INVOKABLE QColor highlightDimmerFromColor(const QColor& color, int scheme) const;
 
     float pixelRatio() const;
     Q_INVOKABLE QString highlightText(const QString &text, const QVariant &pattern, const QVariant &color) const;

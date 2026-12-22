@@ -18,6 +18,9 @@
 #include "kremniumpalette.h"
 #include "kremniumtheme.h"
 
+#include <QMetaProperty>
+#include <QQuickItem>
+
 static QPointer<KremniumTheme> s_theme;
 
 KremniumPalette::KremniumPalette(QObject* parent)
@@ -58,6 +61,58 @@ void KremniumPalette::setParentPalette(KremniumPalette* palette)
 bool KremniumPalette::isSilicaPalette() const
 {
     return true;
+}
+
+void KremniumPalette::classBegin()
+{
+}
+
+void KremniumPalette::componentComplete()
+{
+    m_item = qobject_cast<QQuickItem*>(parent());
+    if (m_item) {
+        findParentPalette();
+    }
+}
+
+// The Silica palette of an item, or nullptr. Only a Silica item declares a palette property of its own: reading the
+// palette of any other item would make Qt create a QQuickPalette for it.
+static KremniumPalette* silicaPalette(QQuickItem* item)
+{
+    const QMetaObject* metaObject = item->metaObject();
+    int index = metaObject->indexOfProperty("palette");
+    if (index < 0 || index == QQuickItem::staticMetaObject.indexOfProperty("palette")) {
+        return nullptr;
+    }
+    return qobject_cast<KremniumPalette*>(metaObject->property(index).read(item).value<QObject*>());
+}
+
+void KremniumPalette::findParentPalette()
+{
+    for (const QMetaObject::Connection& connection : std::as_const(m_ancestorConnections)) {
+        disconnect(connection);
+    }
+    m_ancestorConnections.clear();
+
+    KremniumPalette* found = nullptr;
+    for (QQuickItem* item = m_item; item; item = item->parentItem()) {
+        // A new parent of the item or of an ancestor below the parent palette can bring another palette
+        m_ancestorConnections.append(
+            connect(item, &QQuickItem::parentChanged, this, &KremniumPalette::findParentPalette));
+        if (item != m_item) {
+            found = silicaPalette(item);
+            if (found) {
+                break;
+            }
+        }
+    }
+    setParentPalette(found);
+}
+
+// As in Silica: with its own highlight color or color scheme, a palette derives the other highlight colors from them
+bool KremniumPalette::derivesHighlightColors() const
+{
+    return s_theme && (m_highlightColor.isValid() || m_colorScheme >= 0);
 }
 
 int KremniumPalette::colorScheme() const
@@ -155,13 +210,17 @@ QColor KremniumPalette::highlightColor() const
     if (m_highlightColor.isValid()) {
         return m_highlightColor;
     }
+    QColor color;
     if (m_parentPalette) {
-        return m_parentPalette->highlightColor();
+        color = m_parentPalette->highlightColor();
+    } else if (s_theme) {
+        color = s_theme->highlightColor();
     }
-    if (s_theme) {
-        return s_theme->highlightColor();
+    // A palette with its own color scheme has the highlight color of that scheme
+    if (m_colorScheme >= 0 && s_theme) {
+        color = s_theme->highlightFromColor(color, m_colorScheme);
     }
-    return QColor();
+    return color;
 }
 
 void KremniumPalette::setHighlightColor(const QColor& color)
@@ -178,6 +237,9 @@ QColor KremniumPalette::secondaryHighlightColor() const
 {
     if (m_secondaryHighlightColor.isValid()) {
         return m_secondaryHighlightColor;
+    }
+    if (derivesHighlightColors()) {
+        return s_theme->secondaryHighlightFromColor(highlightColor(), colorScheme());
     }
     if (m_parentPalette) {
         return m_parentPalette->secondaryHighlightColor();
@@ -203,6 +265,9 @@ QColor KremniumPalette::highlightBackgroundColor() const
     if (m_highlightBackgroundColor.isValid()) {
         return m_highlightBackgroundColor;
     }
+    if (derivesHighlightColors()) {
+        return s_theme->highlightBackgroundFromColor(highlightColor(), colorScheme());
+    }
     if (m_parentPalette) {
         return m_parentPalette->highlightBackgroundColor();
     }
@@ -227,6 +292,9 @@ QColor KremniumPalette::highlightDimmerColor() const
     if (m_highlightDimmerColor.isValid()) {
         return m_highlightDimmerColor;
     }
+    if (derivesHighlightColors()) {
+        return s_theme->highlightDimmerFromColor(highlightColor(), colorScheme());
+    }
     if (m_parentPalette) {
         return m_parentPalette->highlightDimmerColor();
     }
@@ -250,6 +318,13 @@ QColor KremniumPalette::overlayBackgroundColor() const
 {
     if (m_overlayBackgroundColor.isValid()) {
         return m_overlayBackgroundColor;
+    }
+    // A palette with its own color scheme has the background of that scheme behind its text
+    if (m_colorScheme >= 0 && s_theme) {
+        if (m_colorScheme == KremniumTheme::DarkOnLight) {
+            return s_theme->lightPrimaryColor();
+        }
+        return s_theme->darkPrimaryColor();
     }
     if (m_parentPalette) {
         return m_parentPalette->overlayBackgroundColor();
