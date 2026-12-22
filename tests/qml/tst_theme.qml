@@ -29,6 +29,12 @@ Item {
             compare(menuItem.color, Theme.primaryColor)
         }
 
+        // Sailfish apps size their own items with N * Theme.pixelRatio. With an output scale of 2 (ctest runs this
+        // also with QT_SCALE_FACTOR=2) the item has the same size in physical pixels as without the scale.
+        function test_pixelRatioFollowsOutputScale() {
+            compare(Theme.pixelRatio * Screen.devicePixelRatio, 1)
+        }
+
         // The matches keep their own text and case, in the highlight color (the gallery search showed "An\\0orra")
         function test_highlightText() {
             compare(Theme.highlightText("Andorra", "d", "#ff0000"), "An<font color='#ffff0000'>d</font>orra")
