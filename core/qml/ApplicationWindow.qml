@@ -194,8 +194,15 @@ Item {
         function navigateBack(operation) {
             return pop(undefined, operation)
         }
-        property Item previousPage: depth > 1 ? null : null
-        property Item nextPage: _attachedPage ? null : null
+        // As in Silica: the page below and above PAGE, by default the current page
+        function previousPage(page) {
+            var index = page ? page.StackView.index : stackView.depth - 1
+            return index > 0 ? stackView.get(index - 1, StackView.DontLoad) : null
+        }
+        function nextPage(page) {
+            var index = page ? page.StackView.index : stackView.depth - 1
+            return index >= 0 && index + 1 < stackView.depth ? stackView.get(index + 1, StackView.DontLoad) : null
+        }
 
         // Back gesture, from the swipe handler of Page: the current page follows the finger and the previous page
         // shows under it, as in Nemo's ApplicationWindow. On release the page goes back or slides back in.
