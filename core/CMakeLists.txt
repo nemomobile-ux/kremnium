@@ -51,6 +51,7 @@ set(QML
     qml/DetailItem.qml
     qml/DatePicker.qml
     qml/DatePickerDialog.qml
+    qml/DateTime.qml
     qml/Dialog.qml
     qml/DialogHeader.qml
     qml/ColorPickerPage.qml
@@ -113,6 +114,8 @@ set(QML
     qml/TextEditorLabel.qml
     qml/TextField.qml
     qml/TextSwitch.qml
+    qml/TimePicker.qml
+    qml/TimePickerDialog.qml
     qml/TouchInteractionHint.qml
     qml/ValueButton.qml
     qml/VerticalScrollDecorator.qml
