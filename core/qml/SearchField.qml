@@ -2,7 +2,8 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Nemo.Controls 2.0 as Nemo
 
-Item {
+// A focus scope, as in Silica: the field has activeFocus while its input is edited
+FocusScope {
     id: root
     property alias text: input.text
     property string placeholderText: qsTr("Search")
@@ -21,6 +22,7 @@ Item {
 
     Nemo.TextField {
         id: input
+        focus: true
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: root.textLeftMargin
