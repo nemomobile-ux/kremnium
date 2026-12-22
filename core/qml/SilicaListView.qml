@@ -45,6 +45,9 @@ Flickable {
 
     contentWidth: width
     contentHeight: listView.contentHeight
+    // As a ListView, flick only along the orientation, also when an app sets a contentWidth wider than the view
+    // (a Dialog swipe or a horizontal move must not scroll the list sideways)
+    flickableDirection: orientation === ListView.Horizontal ? Flickable.HorizontalFlick : Flickable.VerticalFlick
 
     Item {
         id: listViewContainer
