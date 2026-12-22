@@ -100,12 +100,12 @@ NemoPage {
         readonly property Item stack: page.StackView.view ? page.StackView.view.parent : null
         target: null
         yAxis.enabled: false
-        enabled: page._backSwipeEnabled && page.backNavigation
+        enabled: page._backSwipeEnabled && (page.backNavigation || page.forwardNavigation)
         onActiveTranslationChanged: {
             if (!active)
                 return
             distance = activeTranslation.x
-            if (stack && stack._backGestureMove)
+            if (page.backNavigation && stack && stack._backGestureMove)
                 stack._backGestureMove(distance)
         }
         onActiveChanged: {
@@ -113,8 +113,16 @@ NemoPage {
                 return
             if (stack && stack._backGestureEnd)
                 stack._backGestureEnd(centroid.velocity.x)
-            else if (distance > page.backGestureThreshold && page.pageStack && page.pageStack.depth > 1)
+            else if (page.backNavigation && distance > page.backGestureThreshold && page.pageStack
+                     && page.pageStack.depth > 1)
                 page.pageStack.navigateBack()
+            // As in Silica, a swipe to the left goes to the page attached with pushAttached
+            if (page.forwardNavigation && distance < -page.backGestureThreshold) {
+                if (stack && stack.navigateForward)
+                    stack.navigateForward()
+                else if (page.pageStack)
+                    page.pageStack.navigateForward()
+            }
             distance = 0
         }
     }
