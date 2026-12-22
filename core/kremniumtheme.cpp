@@ -86,7 +86,8 @@ QColor KremniumTheme::rgba(QColor color, float opacity)
 
 float KremniumTheme::pixelRatio() const
 {
-    return m_theme->dpScaleFactor();
+    // Like the theme sizes: the fine tuning divided by the device pixel ratio of the output scale
+    return m_theme->dp(1);
 }
 
 QString KremniumTheme::fontFamilyHeading() const
