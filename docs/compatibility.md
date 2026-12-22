@@ -100,8 +100,8 @@ Baseline source: device `defaultuser@192.168.0.64` `/usr/lib/qt5/qml/Sailfish/Si
 - [ ] `TextEditorLabel`
 - [ ] `TextField`
 - [ ] `TextSwitch`
-- [ ] `TimePicker`
-- [ ] `TimePickerDialog`
+- [x] `TimePicker`
+- [x] `TimePickerDialog`
 - [ ] `TouchInteractionHint`
 - [ ] `ValueButton`
 
