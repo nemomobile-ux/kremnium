@@ -49,6 +49,8 @@ Item {
             compare(menu, item.menu)
             compare(menu.parent, item)
             compare(menu.y, closedHeight)
+            // The view moves the next item below the grown one at the next polish; until then that item covers the menu
+            tryCompare(list.itemAtIndex(2), "y", item.y + item.height)
             mouseClick(menu.menuItems[0])
             compare(root.clicked, 1)
             tryCompare(item, "height", closedHeight)
