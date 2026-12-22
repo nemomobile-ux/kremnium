@@ -28,7 +28,8 @@ Rectangle {
     property alias description: descriptionLabel.text
     property alias extraContent: extraContentItem.children
 
-    implicitHeight: Theme.itemSizeLarge
+    // As in Silica, a title of more lines makes the header higher
+    implicitHeight: Math.max(Theme.itemSizeLarge, labelText.height + 2 * Theme.paddingSmall)
     height: implicitHeight
     width: parent ? parent.width : implicitWidth
     clip: true
