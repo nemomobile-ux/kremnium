@@ -44,6 +44,13 @@ NemoPage {
     property var mainPage
     property color backgroundColor: "transparent"
     property bool _backSwipeEnabled: true
+    // The last page stack the page was on. In Silica pageStack stays valid in a page that was taken off the stack,
+    // e.g. pageStack.clear() followed by pageStack.push() in one handler (harbour-ostos ItemEditPage).
+    property var _lastPageStack: null
+    onPageStackChanged: {
+        if (pageStack)
+            _lastPageStack = pageStack
+    }
 
     property var pageStack: {
         var w = page.Window.window
@@ -58,7 +65,7 @@ NemoPage {
             }
         }
         var s = app ? app.pageStack : (StackView.view ? StackView.view : null)
-        if (!s) return null
+        if (!s) return _lastPageStack
         if (s.currentPage) return s
         // fallback proxy during initialization
         return {
