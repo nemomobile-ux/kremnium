@@ -25,6 +25,30 @@ Item {
             enabled: false
             icon.source: "image://theme/icon-m-pause"
         }
+        Icon {
+            id: plainIcon
+            source: "data/highlightimage/black.png"
+            width: 32
+            height: 32
+        }
+        Icon {
+            id: coloredIcon
+            source: "data/highlightimage/black.png"
+            width: 32
+            height: 32
+            color: "#ff0000"
+            highlightColor: "#00ff00"
+        }
+    }
+
+    // Below the row, which is wider than the window
+    IconButton {
+        id: fileButton
+        y: 200
+        // IconButton.qml is in qrc: the path is resolved here
+        icon.source: Qt.resolvedUrl("data/highlightimage/black.png")
+        icon.width: 32
+        icon.height: 32
     }
 
     SignalSpy {
@@ -51,6 +75,48 @@ Item {
             verify(button.height >= Theme.iconSizeLarge)
             verify(disabledButton.width >= Theme.itemSizeSmall)
             verify(disabledButton.icon.opacity < 1)
+        }
+
+        function isColor(actual, expected) {
+            return Math.abs(actual.r - expected.r) < 0.1 && Math.abs(actual.g - expected.g) < 0.1
+                   && Math.abs(actual.b - expected.b) < 0.1
+        }
+
+        function compareColor(actual, expected, message) {
+            verify(isColor(actual, expected), message + ": " + actual + " is not " + expected)
+        }
+
+        // As in Silica, an icon is drawn in its color, by default primaryColor, and in highlightColor while
+        // highlighted, whatever the color of the file is
+        function test_color() {
+            tryCompare(plainIcon, "status", Image.Ready)
+            tryCompare(coloredIcon, "status", Image.Ready)
+            waitForRendering(root)
+            compareColor(grabImage(plainIcon).pixel(16, 16), Theme.primaryColor, "an icon without a color")
+            compareColor(grabImage(coloredIcon).pixel(16, 16), Qt.rgba(1, 0, 0, 1), "an icon with a color")
+            plainIcon.highlighted = true
+            coloredIcon.highlighted = true
+            waitForRendering(root)
+            compareColor(grabImage(plainIcon).pixel(16, 16), Theme.highlightColor, "a highlighted icon without a color")
+            compareColor(grabImage(coloredIcon).pixel(16, 16), Qt.rgba(0, 1, 0, 1), "a highlighted icon")
+            plainIcon.highlighted = false
+            coloredIcon.highlighted = false
+        }
+
+        // The icon of a pressed IconButton is drawn in highlightColor
+        function test_iconButtonPressed() {
+            // The middle of the button; a grab of the icon item alone kept showing the old image
+            function middle() {
+                return grabImage(fileButton).pixel(fileButton.width / 2, fileButton.height / 2)
+            }
+
+            tryCompare(fileButton.icon, "status", Image.Ready)
+            waitForRendering(root)
+            compareColor(middle(), Theme.primaryColor, "not pressed")
+            mousePress(fileButton)
+            // The tinted image loads asynchronously
+            tryVerify(function() { return isColor(middle(), Theme.highlightColor) }, 5000, "pressed")
+            mouseRelease(fileButton)
         }
 
         function test_iconButtonClick() {
