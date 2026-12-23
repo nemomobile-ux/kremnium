@@ -31,6 +31,14 @@ Item {
             height: 32
             color: "#ff0000"
         }
+        HighlightImage {
+            id: queryImage
+            // Tooter writes its icons as "../../images/icon-m-bookmark.svg?"
+            source: "data/highlightimage/black.png?"
+            width: 32
+            height: 32
+            color: "#ff0000"
+        }
     }
 
     TestCase {
@@ -60,6 +68,13 @@ Item {
             compareColor(pixel(whiteImage, 16, 16), Qt.rgba(1, 0, 0, 1), "a white image takes the color")
             // grabImage shows the window behind transparent pixels: the corner looks as the corner of the plain image
             compareColor(pixel(blackImage, 1, 1), pixel(plainImage, 1, 1), "the transparent part is not colored")
+        }
+
+        // A query in a file URL is not part of the file name
+        function test_fileUrlWithQuery() {
+            tryCompare(queryImage, "status", Image.Ready)
+            waitForRendering(root)
+            compareColor(pixel(queryImage, 16, 16), Qt.rgba(1, 0, 0, 1), "an image with a query takes the color")
         }
 
         function test_highlighted() {

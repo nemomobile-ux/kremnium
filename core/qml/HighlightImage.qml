@@ -36,10 +36,11 @@ Item {
         var text = String(url)
         if (text.indexOf("image://theme/") === 0)
             return text.substring(14).split("?")[0]
+        // A query is not part of the file name (Tooter: "icon-m-bookmark.svg?")
         if (text.indexOf("file://") === 0)
-            return decodeURIComponent(text.substring(7))
+            return decodeURIComponent(text.substring(7).split("?")[0])
         if (text.indexOf("qrc:") === 0)
-            return ":" + text.substring(4)
+            return ":" + text.substring(4).split("?")[0]
         return ""
     }
 
