@@ -137,6 +137,14 @@ FocusScope {
             font.pixelSize: Theme.fontSizeMedium
             echoMode: root.echoMode
             inputMethodHints: root.inputMethodHints
+            // Maliit reads the enter key of the focused editor here (MInputContext::updateInputMethodExtensions)
+            property var __inputMethodExtensions: ({
+                "enterKeyIconSource": root.EnterKey.iconSource,
+                "enterKeyText": root.EnterKey.text,
+                "enterKeyEnabled": root.EnterKey.enabled,
+                "enterKeyHighlighted": root.EnterKey.highlighted
+            })
+            on__InputMethodExtensionsChanged: if (input.activeFocus) Qt.inputMethod.update(Qt.ImPlatformData)
             onAccepted: {
                 root.accepted()
                 // As in Silica, the Return key of a hardware keyboard acts as the enter key of the virtual keyboard
