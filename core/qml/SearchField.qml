@@ -23,6 +23,11 @@ FocusScope {
     Nemo.TextField {
         id: input
         focus: true
+        // As in TextField: the Return key acts as the enter key of the virtual keyboard
+        onAccepted: {
+            if (root.EnterKey.enabled)
+                root.EnterKey.clicked()
+        }
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: root.textLeftMargin
