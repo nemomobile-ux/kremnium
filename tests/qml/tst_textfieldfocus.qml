@@ -43,5 +43,12 @@ Item {
             mouseClick(data.field, data.field.width / 2, data.field.height / 2)
             tryVerify(function() { return data.field.activeFocus }, 1000, "a tap in the field")
         }
+
+        // The editor of an empty TextArea is higher than its line of text: a tap below the line focuses it too
+        function test_tapBelowTextAreaLine() {
+            other.forceActiveFocus()
+            mouseClick(textArea, textArea.width / 2, textArea.height - Theme.paddingMedium - 2)
+            tryVerify(function() { return textArea.activeFocus }, 1000, "a tap below the line")
+        }
     }
 }
