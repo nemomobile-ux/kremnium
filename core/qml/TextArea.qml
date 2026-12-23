@@ -124,6 +124,8 @@ FocusScope {
             anchors.left: parent.left
             anchors.right: parent.right
             width: parent.width
+            // The whole editor area takes the tap, not only the lines of text
+            height: Math.max(implicitHeight, parent.height)
             color: root.color
             font.pixelSize: Theme.fontSizeMedium
             wrapMode: TextEdit.Wrap
