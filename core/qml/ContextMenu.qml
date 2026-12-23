@@ -26,6 +26,8 @@ Item {
     id: root
     default property alias _content: menuColumn.data
     property alias menuItems: menuColumn.children
+    // As in Silica, children are the menu items: apps search them for the current item of a ComboBox
+    property alias children: menuColumn.children
     property bool active: visible
     property Item _parentItem
     property bool _closeOnOutsideClick: true
@@ -79,17 +81,33 @@ Item {
     function show(item) { open(item) }
     function hide() { close() }
 
-    // detect clicks on menu items to emit activated
-    Component.onCompleted: {
-        for (var i = 0; i < menuColumn.children.length; ++i) {
-            (function(idx, child) {
-                if (child && child.clicked !== undefined) {
-                    var orig = child.clicked
-                    child.clicked.connect(function() { root.activated(idx); root.close() })
-                } else if (child && child.delayedClick !== undefined) {
-                    child.delayedClick.connect(function() { root.activated(idx); root.close() })
+    // Detect clicks on menu items to emit activated. A Repeater adds its items later: connect them when they come.
+    // The index is looked up at the click, as items come and go.
+    property var _connectedItems: []
+    function _connectItems() {
+        for (let i = 0; i < menuColumn.children.length; ++i) {
+            const child = menuColumn.children[i]
+            if (!child || _connectedItems.indexOf(child) >= 0)
+                continue
+            _connectedItems.push(child)
+            const clicked = function() {
+                let index = -1
+                for (let j = 0; j < menuColumn.children.length; ++j) {
+                    if (menuColumn.children[j] === child)
+                        index = j
                 }
-            })(i, menuColumn.children[i])
+                root.activated(index)
+                root.close()
+            }
+            if (child.clicked !== undefined)
+                child.clicked.connect(clicked)
+            else if (child.delayedClick !== undefined)
+                child.delayedClick.connect(clicked)
         }
     }
+    Connections {
+        target: menuColumn
+        function onChildrenChanged() { root._connectItems() }
+    }
+    Component.onCompleted: _connectItems()
 }

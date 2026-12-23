@@ -4,9 +4,10 @@ import Sailfish.Silica 1.0
 BackgroundItem {
     id: root
     property string label
-    property string value
+    // As in Silica, the text of the current item, unless the app binds its own value
+    property string value: currentItem ? currentItem.text : ""
     property string description
-    property int currentIndex: -1
+    property int currentIndex: 0
     property var currentItem: null
     property var menu: null
     property real leftMargin: Theme.horizontalPageMargin
@@ -42,39 +43,62 @@ BackgroundItem {
 
     property Item _menuItem: null
     property var _connectedMenu: null
+    property bool _updating: false
 
+    // The MenuItems of the menu, without other children such as a Repeater
     function _menuItems() {
-        if (!_menuItem) return []
-        if (_menuItem.menuItems !== undefined) return _menuItem.menuItems
-        // our ContextMenu stores items in _content/menuColumn
-        try { if (_menuItem._content && _menuItem._content.children) return _menuItem._content.children } catch(e) {}
-        try { if (_menuItem.children && _menuItem.children.length > 0) return _menuItem.children } catch(e) {}
-        return []
+        var items = []
+        var children = _menuItem && _menuItem.menuItems !== undefined ? _menuItem.menuItems : []
+        for (let i = 0; i < children.length; ++i) {
+            if (children[i] && children[i].delayedClick !== undefined)
+                items.push(children[i])
+        }
+        return items
     }
 
+    // Assigns only what changed: an assignment would remove the app's binding of currentIndex
+    function _setCurrent(index, item) {
+        _updating = true
+        if (currentIndex !== index)
+            currentIndex = index
+        if (currentItem !== item)
+            currentItem = item
+        _updating = false
+    }
+
+    // As in Silica, currentIndex and currentItem follow each other. An index outside the menu, or a null or
+    // disabled item, clears the selection: currentIndex -1 and currentItem null.
     function _syncFromIndex() {
+        if (_updating || !_menuItem)
+            return
         var items = _menuItems()
-        if (currentIndex >= 0 && currentIndex < items.length) {
-            root.currentItem = items[currentIndex]
-            if (items[currentIndex] && items[currentIndex].text !== undefined)
-                root.value = items[currentIndex].text
-        } else if (currentIndex < 0) {
-            root.currentItem = null
-        }
+        if (currentIndex >= 0 && currentIndex < items.length)
+            _setCurrent(currentIndex, items[currentIndex])
+        else
+            _setCurrent(-1, null)
+    }
+
+    function _syncFromItem() {
+        if (_updating || !_menuItem)
+            return
+        var index = _menuItems().indexOf(currentItem)
+        if (index >= 0 && currentItem.enabled)
+            _setCurrent(index, currentItem)
+        else
+            _setCurrent(-1, null)
     }
 
     function _connectMenu(m) {
         if (!m) return
         _menuItem = m
-        // keep declared parent for inline menu instances to preserve scope/placement expectations
         try {
-            if (m.activated) m.activated.connect(function(idx) { root.currentIndex = idx; root.activated(idx); root._syncFromIndex() })
+            if (m.activated) m.activated.connect(function(idx) { root.currentItem = m.menuItems[idx]; root.activated(root.currentIndex) })
         } catch(e) {}
-        // initialize
-        if (root.currentIndex < 0) {
-            root.currentIndex = 0
-        }
-        _syncFromIndex()
+        // Apps set currentIndex or currentItem before the menu is connected; currentItem takes precedence
+        if (currentItem)
+            _syncFromItem()
+        else
+            _syncFromIndex()
     }
 
     function _handleMenuChanged() {
@@ -91,6 +115,7 @@ BackgroundItem {
     onMenuChanged: _handleMenuChanged()
 
     onCurrentIndexChanged: _syncFromIndex()
+    onCurrentItemChanged: _syncFromItem()
 
     onClicked: {
         if (root._menuItem) {
@@ -101,6 +126,5 @@ BackgroundItem {
 
     Component.onCompleted: {
         if (menu) _handleMenuChanged()
-        _syncFromIndex()
     }
 }
