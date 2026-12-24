@@ -133,6 +133,14 @@ FocusScope {
             font.pixelSize: Theme.fontSizeMedium
             wrapMode: TextEdit.Wrap
             selectByMouse: true
+            // Maliit reads the enter key of the focused editor here (MInputContext::updateInputMethodExtensions)
+            property var __inputMethodExtensions: ({
+                "enterKeyIconSource": root.EnterKey.iconSource,
+                "enterKeyText": root.EnterKey.text,
+                "enterKeyEnabled": root.EnterKey.enabled,
+                "enterKeyHighlighted": root.EnterKey.highlighted
+            })
+            on__InputMethodExtensionsChanged: if (input.activeFocus) Qt.inputMethod.update(Qt.ImPlatformData)
         }
 
         Label {
