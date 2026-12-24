@@ -23,6 +23,11 @@ Item {
             EnterKey.enabled: false
             EnterKey.onClicked: root.clicks++
         }
+        SearchField {
+            id: searchField
+            EnterKey.enabled: text.length > 2
+            EnterKey.onClicked: root.clicks++
+        }
     }
 
     TestCase {
@@ -40,6 +45,18 @@ Item {
             compare(root.clicks, 1)
             keyClick(Qt.Key_Enter)
             compare(root.clicks, 2)
+        }
+
+        // harbour-sailhub and harbour-tidalplayer search from EnterKey.onClicked of a SearchField
+        function test_searchFieldReturn() {
+            searchField.text = "ne"
+            searchField.forceActiveFocus()
+            keyClick(Qt.Key_Return)
+            compare(root.clicks, 0)
+
+            searchField.text = "nemo"
+            keyClick(Qt.Key_Return)
+            compare(root.clicks, 1)
         }
 
         function test_disabledEnterKey() {
