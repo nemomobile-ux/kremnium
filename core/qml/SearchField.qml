@@ -5,6 +5,9 @@ import Nemo.Controls 2.0 as Nemo
 // A focus scope, as in Silica: the field has activeFocus while its input is edited
 FocusScope {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property alias text: input.text
     property string placeholderText: qsTr("Search")
     property alias label: labelText.text
@@ -28,9 +31,9 @@ FocusScope {
         anchors.leftMargin: root.textLeftMargin
         anchors.rightMargin: root.textRightMargin
         anchors.verticalCenter: parent.verticalCenter
-        color: Theme.primaryColor
+        color: root.palette.primaryColor
         placeholderText: root.placeholderText
-        placeholderTextColor: Theme.secondaryColor
+        placeholderTextColor: root.palette.secondaryColor
         font.pixelSize: Theme.fontSizeMedium
     }
     Label { id: labelText; visible: false }

@@ -42,8 +42,11 @@ import Sailfish.Silica 1.0
 // fading out to the other side (both sides for Qt.AlignHCenter).
 Item {
     id: separator
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
 
-    property color color: Theme.primaryColor
+    property color color: separator.palette.primaryColor
     property int horizontalAlignment: Qt.AlignLeft
 
     readonly property color _strongColor: Theme.rgba(color, Theme.opacityHigh)

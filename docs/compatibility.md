@@ -45,7 +45,7 @@ Baseline source: device `defaultuser@192.168.0.64` `/usr/lib/qt5/qml/Sailfish/Si
 - [ ] `BusyLabel`
 - [ ] `ColorPicker`
 - [ ] `ColorPickerDialog`
-- [ ] `ColorPickerPage`
+- [x] `ColorPickerPage`
 - [ ] `ColumnView`
 - [ ] `ComboBox`
 - [ ] `CoverPlaceholder`

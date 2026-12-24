@@ -5,6 +5,9 @@ import Nemo.Controls 2.0 as Nemo
 // A focus scope, as in Silica: the field has activeFocus while its input is edited
 FocusScope {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
 
     property alias text: input.text
     property string label
@@ -16,8 +19,8 @@ FocusScope {
     property int textRightMargin: Theme.horizontalPageMargin
     property int textTopMargin: Theme.paddingMedium
     property var labelVisible: 1.0
-    property color color: Theme.primaryColor
-    property color placeholderColor: Theme.secondaryColor
+    property color color: root.palette.primaryColor
+    property color placeholderColor: root.palette.secondaryColor
     property bool enableSoftwareInputPanel: true
     property var labelComponent
     property Item rightItem
@@ -77,7 +80,7 @@ FocusScope {
             visible: !labelLoader.item && !root.labelComponent && root.label.length > 0 && (root.labelVisible !== 0 && root.labelVisible !== false)
             // An empty field shows the label as its placeholder
             opacity: input.text.length > 0 || root.placeholderText.length > 0 ? 1 : 0
-            color: Theme.secondaryHighlightColor
+            color: root.palette.secondaryHighlightColor
             font.pixelSize: Theme.fontSizeExtraSmall
             elide: Text.ElideRight
         }
@@ -105,7 +108,7 @@ FocusScope {
         anchors.bottom: parent.bottom
         z: -2
         visible: !root.background
-        color: Theme.highlightBackgroundColor
+        color: root.palette.highlightBackgroundColor
         opacity: 0.1
         radius: 4
     }

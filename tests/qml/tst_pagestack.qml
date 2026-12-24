@@ -57,5 +57,22 @@ Item {
             window.pageStack.pop()
             tryCompare(window.pageStack, "depth", 1)
         }
+
+        // Silica apps push Silica pages by type name, e.g. harbour-fahrplan2 the date picker, the component gallery
+        // the color picker
+        function test_pushByTypeName() {
+            var dialog = window.pageStack.push("Sailfish.Silica.DatePickerDialog", { "date": new Date(2026, 11, 22) })
+            verify(dialog !== null, "pushed")
+            tryCompare(window.pageStack, "busy", false)
+            compare(window.pageStack.depth, 2)
+            compare(window.pageStack.currentPage, dialog)
+            compare(dialog.year, 2026)
+            var replaced = window.pageStack.replace("Sailfish.Silica.ColorPickerPage")
+            verify(replaced !== null, "replaced")
+            tryCompare(window.pageStack, "busy", false)
+            compare(window.pageStack.depth, 2)
+            window.pageStack.pop()
+            tryCompare(window.pageStack, "depth", 1)
+        }
     }
 }

@@ -5,7 +5,7 @@ Label {
     property bool visibleToMenu: true
     width: parent ? parent.width : implicitWidth
     horizontalAlignment: Text.AlignHCenter
-    color: Theme.secondaryHighlightColor
+    color: palette.secondaryHighlightColor
     font.pixelSize: Theme.fontSizeExtraSmall
     wrapMode: Text.Wrap
     padding: Theme.paddingSmall

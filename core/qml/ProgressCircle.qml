@@ -3,11 +3,14 @@ import Sailfish.Silica 1.0
 
 Item {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property real value: 0.0
     property real progressValue: value
     property bool indeterminate: false
-    property color progressColor: Theme.highlightColor
-    property color backgroundColor: Theme.secondaryColor
+    property color progressColor: root.palette.highlightColor
+    property color backgroundColor: root.palette.secondaryColor
     property real borderWidth: 4
     property string label
     property string valueText
@@ -34,6 +37,6 @@ Item {
         text: root.label.length > 0 ? root.label : root.valueText
         visible: text.length > 0
         font.pixelSize: Theme.fontSizeExtraSmall
-        color: Theme.primaryColor
+        color: root.palette.primaryColor
     }
 }

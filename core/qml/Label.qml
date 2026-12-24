@@ -38,7 +38,18 @@ import Sailfish.Silica 1.0
 Text {
     id: root
 
-    property bool highlighted: false
+    // As in Silica: highlighted follows the nearest ancestor that has one, e.g. the pressed BackgroundItem around it
+    property bool highlighted: {
+        for (let item = parent; item; item = item.parent) {
+            if (item.highlighted !== undefined) {
+                return item.highlighted
+            }
+        }
+        return false
+    }
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property int truncationMode
     property bool _fadeText: width > 0 && truncationMode == TruncationMode.Fade && lineCount == 1 && contentWidth > Math.ceil(width)
     property bool _elideText: (truncationMode == TruncationMode.Elide) || (truncationMode == TruncationMode.Fade && lineCount > 1)
@@ -48,7 +59,7 @@ Text {
                                                                                                          : Text.ElideMiddle))
                       : Text.ElideNone
 
-    color: highlighted ? Theme.highlightColor : Theme.primaryColor
+    color: highlighted ? palette.highlightColor : palette.primaryColor
     font.pixelSize: Theme.fontSizeMedium
     //textFormat: _defaultLabelFormat
 

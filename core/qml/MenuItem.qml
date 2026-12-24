@@ -21,9 +21,13 @@
 
 import QtQuick
 import QtQuick.Controls.Basic
+import Sailfish.Silica 1.0 as Silica
 
 MouseArea {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Silica.Palette palette: Silica.Palette {}
     width: parent ? parent.width : implicitWidth
     implicitHeight: Theme.itemSizeSmall
     height: implicitHeight
@@ -33,7 +37,7 @@ MouseArea {
     property bool down: pressed && containsMouse
     property bool highlighted: down || activeHighlight
     property bool activeHighlight: false
-    property color color: root.enabled ? (highlighted ? Theme.highlightColor : Theme.primaryColor) : Theme.secondaryColor
+    property color color: root.enabled ? (highlighted ? root.palette.highlightColor : root.palette.primaryColor) : root.palette.secondaryColor
 
     signal delayedClick()
 
@@ -46,7 +50,7 @@ MouseArea {
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.highlightBackgroundColor
+        color: root.palette.highlightBackgroundColor
         opacity: root.highlighted ? 0.3 : 0.0
     }
 

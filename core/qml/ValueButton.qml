@@ -17,8 +17,8 @@ BackgroundItem {
         anchors.right: parent.right
         anchors.rightMargin: Theme.horizontalPageMargin
         anchors.verticalCenter: parent.verticalCenter
-        Label { text: root.label; color: Theme.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall; width: parent.width }
-        Label { id: valueLabel; text: root.value; color: Theme.primaryColor; width: parent.width }
-        Label { text: root.description; visible: text.length>0; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; width: parent.width; wrapMode: Text.Wrap }
+        Label { text: root.label; color: root.palette.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall; width: parent.width }
+        Label { id: valueLabel; text: root.value; color: root.palette.primaryColor; width: parent.width }
+        Label { text: root.description; visible: text.length>0; color: root.palette.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; width: parent.width; wrapMode: Text.Wrap }
     }
 }

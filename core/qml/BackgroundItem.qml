@@ -1,12 +1,15 @@
-import QtQuick 2.0
+import QtQuick
 import Sailfish.Silica 1.0
 
 MouseArea {
     id: root
 
     property bool highlighted: pressed && containsMouse
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property bool down: pressed && containsMouse
-    property color highlightedColor: Theme.rgba(Theme.highlightBackgroundColor, Theme.highlightBackgroundOpacity)
+    property color highlightedColor: Theme.rgba(root.palette.highlightBackgroundColor, Theme.highlightBackgroundOpacity)
     // As in Silica: _showPress is true while the press is shown, _backgroundColor is the color drawn behind the
     // content. An item can set either one, e.g. _backgroundColor: "transparent" or a color of its own.
     property bool _showPress: highlighted

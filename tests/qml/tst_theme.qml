@@ -35,6 +35,18 @@ Item {
             compare(Theme.pixelRatio * Screen.devicePixelRatio, 1)
         }
 
+        // As in Silica: secondary colors are the text and the highlight color, dimmed (fillDarkColor was too dark)
+        function test_secondaryColors() {
+            compare(Theme.secondaryColor.r, Theme.primaryColor.r)
+            compare(Theme.secondaryColor.g, Theme.primaryColor.g)
+            compare(Theme.secondaryColor.b, Theme.primaryColor.b)
+            verify(Theme.secondaryColor.a > 0.5 && Theme.secondaryColor.a < 1, "dimmed")
+            compare(Theme.secondaryHighlightColor.r, Theme.highlightColor.r)
+            compare(Theme.secondaryHighlightColor.g, Theme.highlightColor.g)
+            compare(Theme.secondaryHighlightColor.b, Theme.highlightColor.b)
+            verify(Theme.secondaryHighlightColor.a > 0.5 && Theme.secondaryHighlightColor.a < 1, "dimmed")
+        }
+
         // The matches keep their own text and case, in the highlight color (the gallery search showed "An\\0orra")
         function test_highlightText() {
             compare(Theme.highlightText("Andorra", "d", "#ff0000"), "An<font color='#ffff0000'>d</font>orra")

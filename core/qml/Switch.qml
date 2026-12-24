@@ -1,8 +1,11 @@
-import QtQuick 2.0
+import QtQuick
 import Sailfish.Silica 1.0
 
 MouseArea {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property bool checked: false
     property bool automaticCheck: true
     property bool down: pressed && containsMouse
@@ -20,7 +23,7 @@ MouseArea {
     Rectangle {
         anchors.fill: parent
         radius: height/2
-        color: root.checked ? Theme.highlightColor : Theme.secondaryColor
+        color: root.checked ? root.palette.highlightColor : root.palette.secondaryColor
         opacity: root.checked ? 0.8 : 0.4
     }
     Rectangle {

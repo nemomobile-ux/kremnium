@@ -71,7 +71,6 @@ KremniumTheme::KremniumTheme(QObject* parent)
     m_lightSecondaryColor = QColor(QStringLiteral("#b0ffffff"));
     m_darkPrimaryColor = QColor(QStringLiteral("#ff000000"));
     m_darkSecondaryColor = QColor(QStringLiteral("#b0000000"));
-    m_secondaryHighlightColor = QColor(QStringLiteral("#80ffffff"));
     m__coverOverlayColor = QColor(QStringLiteral("#33000000"));
     m_colorScheme = LightOnDark;
     m__webviewCustomLayoutWidthScalingFactor = 1.0f;
@@ -82,6 +81,41 @@ QColor KremniumTheme::rgba(QColor color, float opacity)
 {
     color.setAlphaF(qBound(0.0f, opacity, 1.0f));
     return color;
+}
+
+// The theme's highlight color stays as it is: the Nemo themes are light on dark and their accent colors are light
+// enough. On a light background the color gets darker, so that text in it can be read.
+QColor KremniumTheme::highlightFromColor(const QColor& color, int scheme) const
+{
+    QColor c = color.toRgb();
+    c.setAlphaF(1.0f);
+    float lightness = c.lightnessF();
+    if ((scheme == DarkOnLight && lightness > 0.35f) || (scheme != DarkOnLight && lightness < 0.35f)) {
+        c = QColor::fromHslF(c.hslHueF(), c.hslSaturationF(), 0.35f).toRgb();
+    }
+    return c;
+}
+
+QColor KremniumTheme::secondaryHighlightFromColor(const QColor& color, int scheme) const
+{
+    QColor c = highlightFromColor(color, scheme);
+    c.setAlpha(0xb0);
+    return c;
+}
+
+QColor KremniumTheme::highlightBackgroundFromColor(const QColor& color, int scheme) const
+{
+    QColor c = highlightFromColor(color, scheme);
+    c.setAlphaF(m_highlightBackgroundOpacity);
+    return c;
+}
+
+// A darker shade of the color on a dark background, a lighter one on a light background
+QColor KremniumTheme::highlightDimmerFromColor(const QColor& color, int scheme) const
+{
+    QColor c = color.toHsl();
+    c.setHslF(c.hslHueF(), c.hslSaturationF(), scheme == DarkOnLight ? 0.9f : 0.15f, 1.0f);
+    return c.toRgb();
 }
 
 float KremniumTheme::pixelRatio() const
@@ -333,10 +367,12 @@ QColor KremniumTheme::primaryColor() const
     return c.isValid() ? c : QColor(QStringLiteral("#ffffffff"));
 }
 
+// As in Silica: the text color, dimmed. fillDarkColor of the Nemo theme is a background color, too dark for text.
 QColor KremniumTheme::secondaryColor() const
 {
-    QColor c = m_theme->fillDarkColor();
-    return c.isValid() ? c : QColor(QStringLiteral("#b0ffffff"));
+    QColor c = primaryColor();
+    c.setAlpha(0xb0);
+    return c;
 }
 
 QColor KremniumTheme::overlayBackgroundColor() const
@@ -403,9 +439,12 @@ float KremniumTheme::opacityHigh() const
     return m_opacityHigh;
 }
 
+// As in Silica: the highlight color, dimmed
 QColor KremniumTheme::secondaryHighlightColor() const
 {
-    return m_secondaryHighlightColor;
+    QColor c = highlightColor();
+    c.setAlpha(0xb0);
+    return c;
 }
 
 QColor KremniumTheme::_coverOverlayColor() const
@@ -416,6 +455,16 @@ QColor KremniumTheme::_coverOverlayColor() const
 KremniumTheme::ColorScheme KremniumTheme::colorScheme() const
 {
     return m_colorScheme;
+}
+
+int KremniumTheme::lightOnDark() const
+{
+    return LightOnDark;
+}
+
+int KremniumTheme::darkOnLight() const
+{
+    return DarkOnLight;
 }
 
 float KremniumTheme::flickDeceleration() const

@@ -49,6 +49,8 @@
 #include <QEvent>
 #include <QPointer>
 
+#include "kremniumpalette.h"
+
 void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
 {
     Q_ASSERT(uri == QLatin1String("Sailfish.Silica"));
@@ -67,6 +69,7 @@ void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
     qmlRegisterUncreatableType<EnterKey>(uri, 1, 0, "EnterKey", "EnterKey is an attached property");
     qmlRegisterType<DeclarativeButtonLayout>(uri, 1, 0, "ButtonLayout");
     qmlRegisterType<DeclarativeRegExpValidator>(uri, 1, 0, "RegExpValidator");
+    qmlRegisterType<KremniumPalette>(uri, 1, 0, "Palette");
     qmlRegisterType<DeclarativeNotice>(uri, 1, 0, "Notice");
 
     qmlRegisterType<DeclarativeWindow>(uri, 1, 0, "KremniumWindow");
@@ -140,6 +143,7 @@ void QQuickKremniumControlsExtensionPlugin::initializeEngine(QQmlEngine *engine,
     QQmlContext* context = engine->rootContext();
     context->setContextProperty("Theme", theme);
     context->setContextProperty("palette", theme);
+    KremniumPalette::setTheme(theme);
     engine->addImageProvider(QStringLiteral("theme"), new ThemeImageProvider(theme));
 
     // placeholder so name exists early; replaced with real Silica ApplicationWindow when found

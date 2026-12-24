@@ -27,6 +27,9 @@ MouseArea {
     property alias icon: iconImage
     property bool down: pressed && containsMouse
     property bool highlighted: down
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
 
     implicitWidth: Math.max(Theme.itemSizeSmall, iconImage.width)
     implicitHeight: Math.max(Theme.itemSizeSmall, iconImage.height)

@@ -21,9 +21,13 @@
 
 import QtQuick
 import QtQuick.Controls.Basic
+import Sailfish.Silica 1.0 as Silica
 
 Rectangle {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Silica.Palette palette: Silica.Palette {}
     property alias title: labelText.text
     property alias description: descriptionLabel.text
     property alias extraContent: extraContentItem.children
@@ -34,7 +38,7 @@ Rectangle {
     width: parent ? parent.width : implicitWidth
     clip: true
 
-    color: Theme.overlayBackgroundColor
+    color: root.palette.overlayBackgroundColor
 
     Label {
         id: labelText
@@ -45,7 +49,7 @@ Rectangle {
         }
         width: parent.width - Theme.horizontalPageMargin * 2 - extraContentItem.width
         horizontalAlignment: Text.AlignRight
-        color: Theme.highlightColor
+        color: root.palette.highlightColor
         font.pixelSize: Theme.fontSizeLarge
         elide: Text.ElideRight
     }
@@ -58,7 +62,7 @@ Rectangle {
             top: labelText.bottom
         }
         visible: text.length > 0
-        color: Theme.secondaryHighlightColor
+        color: root.palette.secondaryHighlightColor
         font.pixelSize: Theme.fontSizeSmall
     }
 

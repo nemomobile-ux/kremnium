@@ -1,8 +1,11 @@
-import QtQuick 2.0
+import QtQuick
 import Sailfish.Silica 1.0
 
 MouseArea {
     id: root
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property alias text: label.text
     property alias description: desc.text
     property bool checked: false
@@ -33,7 +36,7 @@ MouseArea {
         width: Theme.iconSizeSmall
         height: width
         radius: 4
-        color: root.checked ? Theme.highlightColor : Theme.secondaryColor
+        color: root.checked ? root.palette.highlightColor : root.palette.secondaryColor
         opacity: 0.6
     }
 
@@ -49,7 +52,7 @@ MouseArea {
             id: label
             width: parent.width
             wrapMode: Text.Wrap
-            color: root.enabled ? Theme.primaryColor : Theme.secondaryColor
+            color: root.enabled ? root.palette.primaryColor : root.palette.secondaryColor
         }
         Label {
             id: desc
@@ -57,7 +60,7 @@ MouseArea {
             visible: text.length > 0
             wrapMode: Text.Wrap
             font.pixelSize: Theme.fontSizeExtraSmall
-            color: Theme.secondaryColor
+            color: root.palette.secondaryColor
         }
     }
 }
