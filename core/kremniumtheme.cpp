@@ -22,6 +22,8 @@
 #include "kremniumtheme.h"
 #include <QRegularExpression>
 
+static const float SilicaItemSizeMedium = 100.0f;
+
 KremniumTheme::KremniumTheme(QObject* parent)
     : QObject { parent }
     , m_theme(new Theme(this))
@@ -47,6 +49,7 @@ KremniumTheme::KremniumTheme(QObject* parent)
     m_minimumPressHighlightTime = 64;
     m_flickDeceleration = 1500.0f;
     m_maximumFlickVelocity = 2500.0f;
+    // Silica's icon sizes for its itemSizeMedium of 100; the getters scale them to the item sizes of the Nemo theme
     m_iconSizeExtraSmall = 24;
     m_iconSizeSmall = 32;
     m_iconSizeSmallPlus = 48;
@@ -236,37 +239,37 @@ float KremniumTheme::itemSizeHuge() const
 
 float KremniumTheme::iconSizeExtraSmall() const
 {
-    return m_iconSizeExtraSmall;
+    return m_iconSizeExtraSmall * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 float KremniumTheme::iconSizeSmall() const
 {
-    return m_iconSizeSmall;
+    return m_iconSizeSmall * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 float KremniumTheme::iconSizeSmallPlus() const
 {
-    return m_iconSizeSmallPlus;
+    return m_iconSizeSmallPlus * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 float KremniumTheme::iconSizeMedium() const
 {
-    return m_iconSizeMedium;
+    return m_iconSizeMedium * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 float KremniumTheme::iconSizeLarge() const
 {
-    return m_iconSizeLarge;
+    return m_iconSizeLarge * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 float KremniumTheme::iconSizeExtraLarge() const
 {
-    return m_iconSizeExtraLarge;
+    return m_iconSizeExtraLarge * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 float KremniumTheme::iconSizeLauncher() const
 {
-    return m_iconSizeLauncher;
+    return m_iconSizeLauncher * itemSizeMedium() / SilicaItemSizeMedium;
 }
 
 QStringList KremniumTheme::launcherIconDirectories() const

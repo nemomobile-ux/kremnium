@@ -17,6 +17,26 @@ Item {
         text: "Item"
     }
 
+    // As in ownKeepass: a medium icon in a row of itemSizeMedium
+    ListItem {
+        id: row
+        y: 200
+        contentHeight: Theme.itemSizeMedium
+        Icon {
+            id: rowIcon
+            anchors.centerIn: parent
+            source: "image://theme/icon-m-delete"
+            width: Theme.iconSizeMedium
+            height: Theme.iconSizeMedium
+        }
+    }
+
+    IconButton {
+        id: iconButton
+        y: 300
+        icon.source: "image://theme/icon-m-delete"
+    }
+
     TestCase {
         name: "Theme"
         when: windowShown
@@ -33,6 +53,15 @@ Item {
         // also with QT_SCALE_FACTOR=2) the item has the same size in physical pixels as without the scale.
         function test_pixelRatioFollowsOutputScale() {
             compare(Theme.pixelRatio * Screen.devicePixelRatio, 1)
+        }
+
+        // Silica's proportion of icons to items (64 : 100), at every output scale. The icon sizes were fixed:
+        // 64 logical pixels in rows of 32 at an output scale of 2.
+        function test_iconsFitItems() {
+            fuzzyCompare(Theme.iconSizeMedium / Theme.itemSizeMedium, 0.64, 0.001)
+            verify(rowIcon.height < row.height)
+            tryCompare(iconButton.icon, "width", Theme.iconSizeMedium)
+            verify(iconButton.icon.height < Theme.itemSizeMedium)
         }
 
         // As in Silica: secondary colors are the text and the highlight color, dimmed (fillDarkColor was too dark)
