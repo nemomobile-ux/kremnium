@@ -35,6 +35,7 @@ FocusScope {
     property alias font: input.font
     property alias readOnly: input.readOnly
     property alias validator: input.validator
+    property alias maximumLength: input.maximumLength
     property alias cursorPosition: input.cursorPosition
     property alias selectionStart: input.selectionStart
     property alias selectionEnd: input.selectionEnd

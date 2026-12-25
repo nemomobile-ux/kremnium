@@ -25,6 +25,11 @@ Item {
         SearchField {
             id: search
         }
+        // harbour-ownkeepass LockPage: one digit per field
+        PasswordField {
+            id: oneDigit
+            maximumLength: 1
+        }
     }
 
     TestCase {
@@ -63,6 +68,11 @@ Item {
             compare(search.text, "c")
             withPlaceholder.text = "a@b"
             compare(withPlaceholder._editor.text, "a@b")
+        }
+
+        function test_maximumLength() {
+            oneDigit.text = "12"
+            compare(oneDigit.text, "1")
         }
     }
 }
