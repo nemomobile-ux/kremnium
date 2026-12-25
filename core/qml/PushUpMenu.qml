@@ -51,7 +51,8 @@ Item {
         var items = []
         for (var i = 0; i < menuColumn.children.length; ++i) {
             var c = menuColumn.children[i]
-            if (c && c.visible && c.enabled !== false && c.height > 0 && c.hasOwnProperty("text"))
+            // Only items that can be clicked: not a MenuLabel
+            if (c && c.visible && c.enabled !== false && c.height > 0 && typeof c.clicked === "function")
                 items.push(c)
         }
         return items

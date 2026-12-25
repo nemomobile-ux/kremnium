@@ -46,7 +46,8 @@ Item {
         var items = []
         for (var i = 0; i < menuColumn.children.length; ++i) {
             var c = menuColumn.children[i]
-            if (c && c.visible && c.enabled !== false && c.height > 0 && c.hasOwnProperty("text"))
+            // Only items that can be clicked: not a MenuLabel
+            if (c && c.visible && c.enabled !== false && c.height > 0 && typeof c.clicked === "function")
                 items.push(c)
         }
         return items
@@ -62,12 +63,15 @@ Item {
                 if (items[j].hasOwnProperty("activeHighlight")) items[j].activeHighlight = false
             return
         }
-        var yInMenu = pull - Theme.paddingLarge
-        // The menu sits above the content: pulling reveals the bottom item first
-        var idx = items.length - 1 - Math.floor(yInMenu / Math.max(1, menuColumn.implicitHeight) * items.length)
-        if (idx < 0) idx = 0
-        if (idx >= items.length) idx = items.length - 1
-        _highlightedItem = items[idx]
+        // As in Silica, the item at the top edge of the shown part, once half of it is shown
+        var edge = height - pull + Theme.itemSizeSmall / 2 - menuColumn.y
+        _highlightedItem = items[items.length - 1]
+        for (var i = 0; i < items.length; ++i) {
+            if (items[i].y + items[i].height > edge) {
+                _highlightedItem = items[i]
+                break
+            }
+        }
         for (var k = 0; k < items.length; ++k)
             if (items[k].hasOwnProperty("activeHighlight")) items[k].activeHighlight = (items[k] === _highlightedItem)
     }
@@ -75,7 +79,6 @@ Item {
     function _release() {
         if (active && -flickable.contentY >= height - Theme.paddingLarge) {
             _open = true
-            flickable.topMargin = height
             _updateHighlight()
         } else if (active && -flickable.contentY > Theme.itemSizeSmall * 0.6) {
             _activate()
@@ -84,6 +87,32 @@ Item {
             _highlightedItem = null
             _updateHighlight()
         }
+        // After the flick that the release starts
+        Qt.callLater(_settle)
+    }
+
+    function _settle() {
+        if (!flickable || flickable.dragging)
+            return
+        flickable.cancelFlick()
+        if (_open)
+            flickable.contentY = -height
+        else if (!active)
+            flickable.returnToBounds()
+    }
+
+    // As in Silica, the active menu is part of the content: it follows the finger 1:1 and a long menu can be
+    // pulled out completely (Flickable halves a drag beyond its bounds)
+    Binding {
+        target: root.flickable
+        property: "topMargin"
+        value: root.height
+        when: root.active && root.flickable !== null
+    }
+
+    onActiveChanged: {
+        if (!active)
+            Qt.callLater(_settle)
     }
 
     function _itemClicked() {
@@ -111,10 +140,8 @@ Item {
         function onDraggingChanged() {
             if (!flickable) return
             if (flickable.dragging) {
-                if (root._open) {
-                    root._open = false
-                    flickable.topMargin = 0
-                }
+                // A drag on the open menu moves it like a pull: release over an item or push it back
+                root._open = false
                 if (flickable.contentY < -Theme.itemSizeSmall * 0.5)
                     root.active = true
             } else {
@@ -167,14 +194,12 @@ Item {
         if (flickable) {
             active = true
             _open = true
-            flickable.topMargin = height
             flickable.contentY = -height
         }
     }
     function hide() {
         active = false
         _open = false
-        if (flickable) flickable.topMargin = 0
         _highlightedItem = null
         _updateHighlight()
         if (flickable) flickable.contentY = 0
