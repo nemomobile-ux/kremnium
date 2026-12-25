@@ -11,6 +11,7 @@ Flickable {
     property alias currentItem: listView.currentItem
     property alias section: listView.section
     property alias header: listView.header
+    readonly property Item headerItem: listView.headerItem
     property alias footer: listView.footer
     property alias spacing: listView.spacing
     property alias orientation: listView.orientation
@@ -43,14 +44,24 @@ Flickable {
 
     default property alias _data: root.data
 
+    // As in Silica, the header is above the content origin: at the top contentY is minus the header height (apps
+    // move items with -contentY, e.g. harbour-ownkeepass headerBox)
+    readonly property real _headerHeight: headerItem ? headerItem.height : 0
+    on_HeaderHeightChanged: {
+        if (contentY <= 0 && !(pullDownMenu && pullDownMenu.active))
+            contentY = -_headerHeight
+    }
+    topMargin: _headerHeight
+
     contentWidth: width
-    contentHeight: listView.contentHeight
+    contentHeight: listView.contentHeight - _headerHeight
     // As a ListView, flick only along the orientation, also when an app sets a contentWidth wider than the view
     // (a Dialog swipe or a horizontal move must not scroll the list sideways)
     flickableDirection: orientation === ListView.Horizontal ? Flickable.HorizontalFlick : Flickable.VerticalFlick
 
     Item {
         id: listViewContainer
+        y: -root._headerHeight
         width: parent.width
         height: listView.contentHeight
 
@@ -67,7 +78,7 @@ Flickable {
         if (menu.parent !== root.contentItem)
             menu.parent = root.contentItem
         menu.width = Qt.binding(function() { return root.width })
-        menu.y = Qt.binding(function() { return -menu.height })
+        menu.y = Qt.binding(function() { return -root._headerHeight - menu.height })
         menu.z = 200
         if (menu.hasOwnProperty("flickable"))
             menu.flickable = root
@@ -81,6 +92,6 @@ Flickable {
     function positionViewAtEnd() { listView.positionViewAtEnd() }
     function indexAt(x, y) { return listView.indexAt(x - contentX, y - contentY) }
     function itemAt(x, y) { return listView.itemAt(x - contentX, y - contentY) }
-    function scrollToTop() { contentY = 0 }
+    function scrollToTop() { contentY = -_headerHeight }
     function scrollToBottom() { contentY = Math.max(0, contentHeight - height) }
 }

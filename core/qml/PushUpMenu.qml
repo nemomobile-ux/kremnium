@@ -36,7 +36,8 @@ Item {
 
     // Where the content ends in contentItem coordinates; the menu starts there.
     readonly property real _contentEnd: flickable
-                                        ? flickable.originY + Math.max(flickable.contentHeight, flickable.height)
+                                        ? flickable.originY + Math.max(flickable.contentHeight,
+                                                                       flickable.height - (flickable._headerHeight || 0))
                                         : 0
     // How far the content is pulled up beyond its end.
     readonly property real _pull: flickable ? flickable.contentY + flickable.height - _contentEnd : 0

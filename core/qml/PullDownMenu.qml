@@ -35,12 +35,14 @@ Item {
     property Item _highlightedItem: null
     // Pulled fully open and released: the menu stays open and its items are tapped
     property bool _open: false
+    // Where the content rests at the top: above 0 by the header of a SilicaListView
+    readonly property real _top: flickable && flickable._headerHeight ? -flickable._headerHeight : 0
 
     z: 200
     width: flickable ? flickable.width : (parent ? parent.width : implicitWidth)
     implicitHeight: _displayHeight
     height: implicitHeight
-    visible: flickable ? (active || flickable.dragging || flickable.contentY < -1) : true
+    visible: flickable ? (active || flickable.dragging || flickable.contentY < _top - 1) : true
 
     function _menuItems() {
         var items = []
@@ -55,7 +57,7 @@ Item {
 
     function _updateHighlight() {
         if (!flickable) return
-        var pull = -flickable.contentY
+        var pull = _top - flickable.contentY
         var items = _menuItems()
         if (!active || _open || items.length === 0 || pull < Theme.itemSizeSmall * 0.5) {
             _highlightedItem = null
@@ -77,10 +79,10 @@ Item {
     }
 
     function _release() {
-        if (active && -flickable.contentY >= height - Theme.paddingLarge) {
+        if (active && _top - flickable.contentY >= height - Theme.paddingLarge) {
             _open = true
             _updateHighlight()
-        } else if (active && -flickable.contentY > Theme.itemSizeSmall * 0.6) {
+        } else if (active && _top - flickable.contentY > Theme.itemSizeSmall * 0.6) {
             _activate()
         } else {
             active = false
@@ -96,7 +98,7 @@ Item {
             return
         flickable.cancelFlick()
         if (_open)
-            flickable.contentY = -height
+            flickable.contentY = _top - height
         else if (!active)
             flickable.returnToBounds()
     }
@@ -106,7 +108,7 @@ Item {
     Binding {
         target: root.flickable
         property: "topMargin"
-        value: root.height
+        value: root.height - root._top
         when: root.active && root.flickable !== null
     }
 
@@ -133,7 +135,7 @@ Item {
         target: flickable
         function onContentYChanged() {
             // A drag starts on the content: the menu becomes active once the pull passes the threshold
-            if (flickable.dragging && !root.active && flickable.contentY < -Theme.itemSizeSmall * 0.5)
+            if (flickable.dragging && !root.active && flickable.contentY < root._top - Theme.itemSizeSmall * 0.5)
                 root.active = true
             root._updateHighlight()
         }
@@ -142,7 +144,7 @@ Item {
             if (flickable.dragging) {
                 // A drag on the open menu moves it like a pull: release over an item or push it back
                 root._open = false
-                if (flickable.contentY < -Theme.itemSizeSmall * 0.5)
+                if (flickable.contentY < root._top - Theme.itemSizeSmall * 0.5)
                     root.active = true
             } else {
                 root._release()
@@ -170,7 +172,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.paddingSmall
-        visible: flickable && flickable.contentY < -2 && !active
+        visible: flickable && flickable.contentY < root._top - 2 && !active
         text: "↓"
         color: Theme.secondaryHighlightColor
         font.pixelSize: Theme.fontSizeSmall
@@ -194,7 +196,7 @@ Item {
         if (flickable) {
             active = true
             _open = true
-            flickable.contentY = -height
+            flickable.contentY = _top - height
         }
     }
     function hide() {
@@ -202,6 +204,6 @@ Item {
         _open = false
         _highlightedItem = null
         _updateHighlight()
-        if (flickable) flickable.contentY = 0
+        if (flickable) flickable.contentY = _top
     }
 }
