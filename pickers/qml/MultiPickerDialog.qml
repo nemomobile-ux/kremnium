@@ -20,6 +20,8 @@ Dialog {
     property var _maskedAcceptDestination
 
     property string _filterName
+    // Adds the filter "All files" after _filterName
+    property bool _allFiles: false
     property var _mimeTypes: []
     property url _folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
     property bool _asked: false
@@ -44,7 +46,8 @@ Dialog {
     onStatusChanged: {
         if (status === PageStatus.Active && !_asked) {
             _asked = true
-            _portal = chooser.open(title, _folder, _filterName, _mimeTypes, nameFilters, true)
+            _portal = chooser.open(title, _folder, _filterName, _mimeTypes, nameFilters, true,
+                                   _allFiles ? qsTr("All files") : "")
         }
     }
 

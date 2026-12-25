@@ -4,4 +4,5 @@
 PickerPage {
     title: qsTr("Select file")
     _filterName: qsTr("Files")
+    _allFiles: true
 }

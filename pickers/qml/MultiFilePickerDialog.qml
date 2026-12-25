@@ -4,4 +4,5 @@
 MultiPickerDialog {
     title: qsTr("Select files")
     _filterName: qsTr("Files")
+    _allFiles: true
 }

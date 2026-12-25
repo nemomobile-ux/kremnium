@@ -23,9 +23,9 @@ public:
 
     bool busy() const;
 
-    // False without a portal on the session bus; then nothing is sent
+    // False without a portal on the session bus; then nothing is sent. allFilesName: a second filter for all files
     Q_INVOKABLE bool open(const QString& title, const QUrl& folder, const QString& filterName,
-        const QStringList& mimeTypes, const QStringList& patterns, bool multiple);
+        const QStringList& mimeTypes, const QStringList& patterns, bool multiple, const QString& allFilesName);
     Q_INVOKABLE void close();
     // url, filePath, fileName, mimeType, fileSize and title of a local file, as in Sailfish.Pickers
     // File name patterns of MIME types; "image/*" stands for all image types

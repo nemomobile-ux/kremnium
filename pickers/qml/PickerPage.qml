@@ -19,6 +19,8 @@ Page {
     property var nameFilters: []
 
     property string _filterName
+    // Adds the filter "All files" after _filterName
+    property bool _allFiles: false
     property var _mimeTypes: []
     property url _folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
     property bool _asked: false
@@ -40,7 +42,8 @@ Page {
     onStatusChanged: {
         if (status === PageStatus.Active && !_asked) {
             _asked = true
-            _portal = chooser.open(title, _folder, _filterName, _mimeTypes, nameFilters, false)
+            _portal = chooser.open(title, _folder, _filterName, _mimeTypes, nameFilters, false,
+                                   _allFiles ? qsTr("All files") : "")
         }
     }
 

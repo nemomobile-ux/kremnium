@@ -87,7 +87,7 @@ bool PortalFileChooser::busy() const
 }
 
 bool PortalFileChooser::open(const QString& title, const QUrl& folder, const QString& filterName,
-    const QStringList& mimeTypes, const QStringList& patterns, bool multiple)
+    const QStringList& mimeTypes, const QStringList& patterns, bool multiple, const QString& allFilesName)
 {
     QDBusConnection bus = QDBusConnection::sessionBus();
     QDBusConnectionInterface* busInterface = bus.interface();
@@ -125,7 +125,11 @@ bool PortalFileChooser::open(const QString& title, const QUrl& folder, const QSt
         filter.rules.append({ 0, pattern });
     }
     if (!filter.rules.isEmpty()) {
-        options.insert(QStringLiteral("filters"), QVariant::fromValue(QList<PortalFilter> { filter }));
+        QList<PortalFilter> filters { filter };
+        if (!allFilesName.isEmpty()) {
+            filters.append(PortalFilter { allFilesName, { { 0, QStringLiteral("*") } } });
+        }
+        options.insert(QStringLiteral("filters"), QVariant::fromValue(filters));
     }
 
     QDBusMessage call = QDBusMessage::createMethodCall(PortalService, QStringLiteral("/org/freedesktop/portal/desktop"),

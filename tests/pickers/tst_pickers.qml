@@ -103,7 +103,7 @@ Item {
             fakePortal.response = 1
             window.pageStack.push(filePicker)
             tryCompare(fakePortal, "calls", 1)
-            compare(fakePortal.lastFilters, "Files:0:*.gpx")
+            compare(fakePortal.lastFilters, "Files:0:*.gpx;All files:0:*")
         }
 
         // As harbour-barcode: pushed by its type name, the result read from selectedContent
@@ -119,6 +119,7 @@ Item {
         function test_multiDialog() {
             fakePortal.uris = [fileUrl("a.png"), fileUrl("b.txt")]
             var dialog = window.pageStack.push("Sailfish.Pickers.MultiFilePickerDialog", {
+                nameFilters: ["*.png", "*.txt"],
                 acceptDestinationAction: PageStackAction.Pop,
                 _maskedAcceptDestination: window.pageStack.currentPage
             })
@@ -129,6 +130,7 @@ Item {
             })
             tryCompare(window.pageStack, "depth", 1)
             compare(fakePortal.lastMultiple, true)
+            compare(fakePortal.lastFilters, "Files:0:*.png,0:*.txt;All files:0:*")
             compare(files, ["a.png", "b.txt"])
         }
 
