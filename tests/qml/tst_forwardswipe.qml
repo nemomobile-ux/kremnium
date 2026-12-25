@@ -19,6 +19,23 @@ Item {
         Page { objectName: "attached" }
     }
 
+    Component {
+        id: noForwardPage
+        Page { forwardNavigation: false }
+    }
+
+    // harbour-foilnotes attaches its second page when the first one is active and cannot go forward yet
+    Component {
+        id: attachingPage
+        Page {
+            objectName: "attaching"
+            onStatusChanged: {
+                if (status === PageStatus.Active && !forwardNavigation)
+                    window.pageStack.pushAttached(attachedPage)
+            }
+        }
+    }
+
     ApplicationWindow {
         id: window
         anchors.fill: parent
@@ -29,8 +46,11 @@ Item {
         name: "ForwardSwipe"
         when: windowShown
 
+        function init() {
+            tryVerify(function() { return window.pageStack.currentPage !== null })
+        }
+
         function cleanup() {
-            window.pageStack.currentPage.forwardNavigation = true
             while (window.pageStack.depth > 1)
                 window.pageStack.pop(undefined, PageStackAction.Immediate)
             tryCompare(window.pageStack, "busy", false)
@@ -52,11 +72,42 @@ Item {
         }
 
         function test_forwardNavigationOff() {
-            window.pageStack.currentPage.forwardNavigation = false
+            window.pageStack.push(noForwardPage, {}, PageStackAction.Immediate)
             window.pageStack.pushAttached(attachedPage)
             mouseDrag(window, 360, 300, -250, 0)
             wait(100)
-            compare(window.pageStack.depth, 1)
+            compare(window.pageStack.depth, 2)
+        }
+
+        function test_forwardNavigationFollowsAttachedPage() {
+            var page = window.pageStack.currentPage
+            verify(!page.forwardNavigation)
+            window.pageStack.pushAttached(attachedPage)
+            verify(page.forwardNavigation)
+            window.pageStack.popAttached()
+            verify(!page.forwardNavigation)
+        }
+
+        function test_attachedPageStaysAfterBack() {
+            window.pageStack.pushAttached(attachedPage)
+            mouseDrag(window, 360, 300, -250, 0)
+            tryCompare(window.pageStack, "depth", 2)
+            window.pageStack.pop(undefined, PageStackAction.Immediate)
+            tryCompare(window.pageStack, "depth", 1)
+            // Not a double click
+            wait(500)
+            mouseDrag(window, 360, 300, -250, 0)
+            tryCompare(window.pageStack, "depth", 2)
+            compare(window.pageStack.currentPage.objectName, "attached")
+        }
+
+        function test_pageAttachesWhenActive() {
+            window.pageStack.push(attachingPage, {}, PageStackAction.Immediate)
+            tryCompare(window.pageStack, "busy", false)
+            tryVerify(function() { return window.pageStack.currentPage.forwardNavigation })
+            mouseDrag(window, 360, 300, -250, 0)
+            tryCompare(window.pageStack, "depth", 3)
+            compare(window.pageStack.currentPage.objectName, "attached")
         }
     }
 }

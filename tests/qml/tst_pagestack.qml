@@ -41,6 +41,18 @@ Item {
             tryCompare(window.pageStack, "depth", 1)
         }
 
+        // harbour-foilnotes PlaintextPage: isCurrentPage looks for the page with find()
+        function test_find() {
+            var first = window.pageStack.currentPage
+            var other = window.pageStack.push(otherPage)
+            tryCompare(window.pageStack, "busy", false)
+            compare(window.pageStack.find(function(page) { return page === first }), first)
+            compare(window.pageStack.find(function(page) { return true }), other, "from the top")
+            compare(window.pageStack.find(function(page) { return false }), null)
+            window.pageStack.pop()
+            tryCompare(window.pageStack, "depth", 1)
+        }
+
         function test_failedPushKeepsStack() {
             // A page that fails to load must not leave an empty entry: the next page would show the first one through it
             var first = window.pageStack.currentPage

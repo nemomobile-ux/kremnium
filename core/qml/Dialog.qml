@@ -11,6 +11,7 @@ Page {
     property bool acceptPending: false
     property bool _openedEmitted: false
     _backSwipeEnabled: false
+    forwardNavigation: true
     signal accepted()
     signal rejected()
     signal canceled()

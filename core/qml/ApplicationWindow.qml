@@ -223,24 +223,28 @@ Item {
         }
 
         property var _attachedPage: null
+        // As in Silica, the page is attached to the current page, and stays attached when the user goes back to it
+        property Item _attachedTo: null
         property var _currentContainer: ({ attachedContainer: null })
 
         function pushAttached(page, properties) {
             _attachedPage = page
+            _attachedTo = stackView.currentItem
             return page
         }
         function popAttached(page, operation) {
             _attachedPage = null
+            _attachedTo = null
             return null
         }
         function navigateForward(operation) {
-            // minimal: try to push attached page if present
-            if (_attachedPage) {
-                var p = _attachedPage
-                _attachedPage = null
-                return push(p, {}, operation)
-            }
+            if (_attachedPage && _attachedTo === stackView.currentItem)
+                return push(_attachedPage, {}, operation)
             return null
+        }
+        // As in Silica, the first page from the top for which func returns true
+        function find(func) {
+            return stackView.find(func)
         }
         function navigateBack(operation) {
             return pop(undefined, operation)
