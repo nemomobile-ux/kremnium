@@ -17,9 +17,9 @@
  * Boston, MA 02110-1301, USA.
  */
 
-import QtQuick 2.0
+import QtQuick
 import QtQuick.Controls.Basic
-import QtQuick.Window 2.0
+import QtQuick.Window
 
 import Nemo
 import Nemo.Controls
@@ -44,6 +44,46 @@ Item {
     property alias pageStack: pageStackItem
 
     property var _hostWindow: null
+
+    // As in Silica, the pages leave the space of the keyboard free; the keyboard rectangle is in window coordinates
+    property real _keyboardHeight: {
+        let rect = Qt.inputMethod.keyboardRectangle
+        if (!Qt.application.active || !Qt.inputMethod.visible || rect.height <= 0)
+            return 0
+        return Math.max(0, Math.min(height, height - rect.y))
+    }
+    on_KeyboardHeightChanged: Qt.callLater(_showActiveFocusItem)
+
+    // Scrolls the flickable around the focused item so that the item is not under the keyboard
+    function _showActiveFocusItem() {
+        let window = applicationWindow.Window.window
+        let item = window ? window.activeFocusItem : null
+        if (!item || _keyboardHeight <= 0)
+            return
+        let parentItem = item.parent
+        // SilicaListView scrolls a ListView that does not flick itself
+        while (parentItem && !(parentItem instanceof Flickable && parentItem.interactive))
+            parentItem = parentItem.parent
+        let flickable = parentItem as Flickable
+        if (!flickable)
+            return
+        let top = item.mapToItem(flickable.contentItem, 0, 0).y - Theme.itemSpacingMedium
+        let bottom = item.mapToItem(flickable.contentItem, 0, item.height).y + Theme.itemSpacingMedium
+        let contentY = flickable.contentY
+        if (bottom > contentY + flickable.height)
+            contentY = bottom - flickable.height
+        if (top < contentY)
+            contentY = top
+        let minContentY = flickable.originY - flickable.topMargin
+        let maxContentY = flickable.originY + flickable.contentHeight + flickable.bottomMargin - flickable.height
+        flickable.contentY = Math.max(minContentY, Math.min(contentY, maxContentY))
+    }
+    Connections {
+        target: applicationWindow.Window.window
+        function onActiveFocusItemChanged() {
+            Qt.callLater(applicationWindow._showActiveFocusItem)
+        }
+    }
 
     function activate() {
         var w = applicationWindow.Window.window
@@ -107,7 +147,10 @@ Item {
 
     Item {
         id: pageStackItem
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: parent.height - Math.max(applicationWindow.bottomMargin, applicationWindow._keyboardHeight)
 
         property alias depth: stackView.depth
         property Item currentPage: stackView.currentItem
