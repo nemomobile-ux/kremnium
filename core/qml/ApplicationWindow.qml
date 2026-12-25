@@ -125,8 +125,8 @@ Item {
 
         // As in Silica, a page can be given by its type name, e.g. "Sailfish.Silica.DatePickerDialog"
         function _page(page) {
-            var name = typeof page === "string" ? page.match(/^Sailfish\.Silica\.(\w+)$/) : null
-            return name ? Qt.createComponent("Sailfish.Silica", name[1]) : page
+            var name = typeof page === "string" ? page.match(/^(Sailfish\.(?:Silica|Pickers))\.(\w+)$/) : null
+            return name ? Qt.createComponent(name[1], name[2]) : page
         }
 
         // A page that fails to load is not pushed: StackView would keep an empty entry and the page below it visible

@@ -121,6 +121,8 @@ Baseline source: device `defaultuser@192.168.0.64` `/usr/lib/qt5/qml/Sailfish/Si
 - [ ] `Remorse` singleton API parity (device has singleton; Kremnium has popup/item components).
 - [ ] `Sailfish.Silica.private` / JS helpers (`CoverLoader.js`, `PageStack.js`, etc.) as required.
 - [ ] `Sailfish.WebView` API parity (`webview/`).
+- [x] `Sailfish.Pickers` (`pickers/`): Image, Music, Video, File and Content picker pages, Multi Image, Video and
+  File picker dialogs. The file chooser of the xdg desktop portal picks; without a portal a plain folder list.
 
 ## Notes
 - Status is by **name presence** only; present components likely need property/signal/behavior parity work.
