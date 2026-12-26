@@ -23,16 +23,12 @@ import Sailfish.Silica 1.0
 Rectangle {
     id: root
     anchors.fill: parent
-    color: Theme.highlightBackgroundColor
-    default property alias _content: contentItem.data
+    color: transparent ? "transparent" : Theme.highlightBackgroundColor
     property bool allowResize: false
     property int status: 0
+    // As in Silica, no background under the content (harbour-books)
+    property bool transparent: false
     property alias coverActionArea: _coverActionArea
-
-    Item {
-        id: contentItem
-        anchors.fill: parent
-    }
 
     Item {
         id: _coverActionArea

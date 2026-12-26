@@ -27,4 +27,18 @@ import Nemo.Controls
 
 ScrollDecorator{
     flickable: parent
+    // As in Silica, a decorator in the content of a SilicaFlickable decorates the flickable
+    // (SilicaFlickable puts its children into an item in the contentItem)
+    function _moveToFlickable() {
+        var content = parent
+        for (var i = 0; i < 2 && content && content.parent; i++) {
+            if (content.parent instanceof Flickable && content.parent.contentItem === content) {
+                parent = content.parent
+                return
+            }
+            content = content.parent
+        }
+    }
+    onParentChanged: _moveToFlickable()
+    Component.onCompleted: _moveToFlickable()
 }
