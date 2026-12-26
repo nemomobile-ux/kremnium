@@ -89,9 +89,10 @@ Item {
 
         function test_pageNavigationProperties() {
             verify(page.backNavigation)
-            verify(page.forwardNavigation)
-            page.forwardNavigation = false
+            // As in Silica, off without an attached page
             verify(!page.forwardNavigation)
+            page.forwardNavigation = true
+            verify(page.forwardNavigation)
         }
     }
 }

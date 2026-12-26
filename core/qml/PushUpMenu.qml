@@ -36,7 +36,8 @@ Item {
 
     // Where the content ends in contentItem coordinates; the menu starts there.
     readonly property real _contentEnd: flickable
-                                        ? flickable.originY + Math.max(flickable.contentHeight, flickable.height)
+                                        ? flickable.originY + Math.max(flickable.contentHeight,
+                                                                       flickable.height - (flickable._headerHeight || 0))
                                         : 0
     // How far the content is pulled up beyond its end.
     readonly property real _pull: flickable ? flickable.contentY + flickable.height - _contentEnd : 0
@@ -51,7 +52,8 @@ Item {
         var items = []
         for (var i = 0; i < menuColumn.children.length; ++i) {
             var c = menuColumn.children[i]
-            if (c && c.visible && c.enabled !== false && c.height > 0 && c.hasOwnProperty("text"))
+            // Only items that can be clicked: not a MenuLabel
+            if (c && c.visible && c.enabled !== false && c.height > 0 && typeof c.clicked === "function")
                 items.push(c)
         }
         return items

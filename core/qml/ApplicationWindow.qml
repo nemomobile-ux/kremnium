@@ -17,9 +17,9 @@
  * Boston, MA 02110-1301, USA.
  */
 
-import QtQuick 2.0
+import QtQuick
 import QtQuick.Controls.Basic
-import QtQuick.Window 2.0
+import QtQuick.Window
 
 import Nemo
 import Nemo.Controls
@@ -44,6 +44,46 @@ Item {
     property alias pageStack: pageStackItem
 
     property var _hostWindow: null
+
+    // As in Silica, the pages leave the space of the keyboard free; the keyboard rectangle is in window coordinates
+    property real _keyboardHeight: {
+        let rect = Qt.inputMethod.keyboardRectangle
+        if (!Qt.application.active || !Qt.inputMethod.visible || rect.height <= 0)
+            return 0
+        return Math.max(0, Math.min(height, height - rect.y))
+    }
+    on_KeyboardHeightChanged: Qt.callLater(_showActiveFocusItem)
+
+    // Scrolls the flickable around the focused item so that the item is not under the keyboard
+    function _showActiveFocusItem() {
+        let window = applicationWindow.Window.window
+        let item = window ? window.activeFocusItem : null
+        if (!item || _keyboardHeight <= 0)
+            return
+        let parentItem = item.parent
+        // SilicaListView scrolls a ListView that does not flick itself
+        while (parentItem && !(parentItem instanceof Flickable && parentItem.interactive))
+            parentItem = parentItem.parent
+        let flickable = parentItem as Flickable
+        if (!flickable)
+            return
+        let top = item.mapToItem(flickable.contentItem, 0, 0).y - Theme.itemSpacingMedium
+        let bottom = item.mapToItem(flickable.contentItem, 0, item.height).y + Theme.itemSpacingMedium
+        let contentY = flickable.contentY
+        if (bottom > contentY + flickable.height)
+            contentY = bottom - flickable.height
+        if (top < contentY)
+            contentY = top
+        let minContentY = flickable.originY - flickable.topMargin
+        let maxContentY = flickable.originY + flickable.contentHeight + flickable.bottomMargin - flickable.height
+        flickable.contentY = Math.max(minContentY, Math.min(contentY, maxContentY))
+    }
+    Connections {
+        target: applicationWindow.Window.window
+        function onActiveFocusItemChanged() {
+            Qt.callLater(applicationWindow._showActiveFocusItem)
+        }
+    }
 
     function activate() {
         var w = applicationWindow.Window.window
@@ -107,7 +147,10 @@ Item {
 
     Item {
         id: pageStackItem
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: parent.height - Math.max(applicationWindow.bottomMargin, applicationWindow._keyboardHeight)
 
         property alias depth: stackView.depth
         property Item currentPage: stackView.currentItem
@@ -180,24 +223,28 @@ Item {
         }
 
         property var _attachedPage: null
+        // As in Silica, the page is attached to the current page, and stays attached when the user goes back to it
+        property Item _attachedTo: null
         property var _currentContainer: ({ attachedContainer: null })
 
         function pushAttached(page, properties) {
             _attachedPage = page
+            _attachedTo = stackView.currentItem
             return page
         }
         function popAttached(page, operation) {
             _attachedPage = null
+            _attachedTo = null
             return null
         }
         function navigateForward(operation) {
-            // minimal: try to push attached page if present
-            if (_attachedPage) {
-                var p = _attachedPage
-                _attachedPage = null
-                return push(p, {}, operation)
-            }
+            if (_attachedPage && _attachedTo === stackView.currentItem)
+                return push(_attachedPage, {}, operation)
             return null
+        }
+        // As in Silica, the first page from the top for which func returns true
+        function find(func) {
+            return stackView.find(func)
         }
         function navigateBack(operation) {
             return pop(undefined, operation)

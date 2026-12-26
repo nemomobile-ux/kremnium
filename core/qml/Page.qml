@@ -44,7 +44,8 @@ NemoPage {
     property bool canNavigateForward: false
     property bool showNavigationIndicator: true
     property bool backNavigation: true
-    property bool forwardNavigation: true
+    // As in Silica, on when a page is attached to this page (pushAttached)
+    property bool forwardNavigation: StackView.view !== null && StackView.view.parent._attachedTo === page
     property bool highContrast: false
     property var mainPage
     property color backgroundColor: "transparent"
