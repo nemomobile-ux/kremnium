@@ -1,0 +1,2 @@
+module org.nemomobile.notifications
+import Nemo.Notifications auto
