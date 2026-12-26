@@ -133,7 +133,7 @@ public:
     Q_INVOKABLE QColor highlightDimmerFromColor(const QColor& color, int scheme) const;
 
     float pixelRatio() const;
-    Q_INVOKABLE QString highlightText(const QString &text, const QVariant &pattern, const QVariant &color) const;
+    Q_INVOKABLE QString highlightText(const QVariant& text, const QVariant& pattern, const QVariant& color) const;
     QString fontFamilyHeading() const;
     QString fontFamily() const;
     int fontSizeTiny() const;

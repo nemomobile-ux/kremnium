@@ -43,7 +43,8 @@ MouseArea {
         }
         Label {
             text: root.text
-            color: root.enabled ? root.palette.primaryColor : root.palette.secondaryColor
+            color: root.color
+            opacity: root.enabled ? 1.0 : Theme.opacityLow
             anchors.verticalCenter: parent.verticalCenter
             font.pixelSize: Theme.fontSizeMedium
         }
