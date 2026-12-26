@@ -12,7 +12,8 @@ jobs:
       package: kremnium
       # The package build does not build the tests: it does not need Qt Test or Qt Quick Test.
       # tst_qml needs qmltestrunner and the QtTest QML module; without qmltestrunner CMake skips the test silently.
-      extra-packages: qt6-test-devel qt6-quicktest-devel qt6-declarative-tools qt6-declarative-imports
+      # tst_pickers needs dbus-run-session for its private session bus.
+      extra-packages: qt6-test-devel qt6-quicktest-devel qt6-declarative-tools qt6-declarative-imports dbus-1-daemon
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
         cmake --build build
