@@ -27,7 +27,9 @@ Item {
     Component.onCompleted: if (!dialog) dialog = _findDialog()
     onParentChanged: if (!dialog) dialog = _findDialog()
 
-    implicitHeight: Theme.itemSizeLarge
+    // As in Silica, the space below the texts (harbour-books sets 0)
+    property real spacing: Theme.paddingLarge
+    implicitHeight: Theme.itemSizeLarge - Theme.paddingLarge + spacing
     width: parent ? parent.width : implicitWidth
     height: implicitHeight
 

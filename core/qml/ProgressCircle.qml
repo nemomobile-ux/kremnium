@@ -9,6 +9,8 @@ Item {
     property real value: 0.0
     property real progressValue: value
     property bool indeterminate: false
+    // As in Silica, swaps the progress and background colors (harbour-books)
+    property bool inAlternateCycle: false
     property color progressColor: root.palette.highlightColor
     property color backgroundColor: root.palette.secondaryColor
     property real borderWidth: 4
@@ -20,7 +22,7 @@ Item {
         anchors.fill: parent
         radius: width/2
         color: "transparent"
-        border.color: root.backgroundColor
+        border.color: root.inAlternateCycle ? root.progressColor : root.backgroundColor
         border.width: root.borderWidth
         opacity: 0.4
     }
@@ -29,7 +31,7 @@ Item {
         width: parent.width * Math.max(0, Math.min(1, root.indeterminate ? 0.5 : root.value))
         height: width
         radius: width/2
-        color: root.progressColor
+        color: root.inAlternateCycle ? root.backgroundColor : root.progressColor
         opacity: 0.6
     }
     Label {
