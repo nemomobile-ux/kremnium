@@ -41,11 +41,14 @@ NemoPage {
     property bool isLandscape: !isPortrait
     property int orientation: isPortrait ? Qt.PortraitOrientation : Qt.LandscapeOrientation
     property int allowedOrientations: Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedPortraitOrientation | Qt.InvertedLandscapeOrientation
-    property bool canNavigateForward: false
+    // As in Silica, the app can stop the swipe to the attached page (harbour-fahrplan2: until both stations are set)
+    property bool canNavigateForward: true
     property bool showNavigationIndicator: true
     property bool backNavigation: true
     // As in Silica, on when a page is attached to this page (pushAttached)
-    property bool forwardNavigation: StackView.view !== null && StackView.view.parent._attachedTo === page
+    property bool forwardNavigation: _hasAttachedPage
+    readonly property bool _hasAttachedPage: StackView.view !== null && StackView.view.parent._attachedTo === page
+    readonly property bool _canSwipeForward: forwardNavigation && canNavigateForward
     property bool highContrast: false
     property var mainPage
     property color backgroundColor: "transparent"
@@ -70,7 +73,10 @@ NemoPage {
                 }
             }
         }
-        var s = app ? app.pageStack : (StackView.view ? StackView.view : null)
+        // Before the window is set (an initial page that activates while the window loads), the page stack of a
+        // Silica ApplicationWindow is the parent of the StackView
+        var view = StackView.view
+        var s = app ? app.pageStack : (view && view.parent && view.parent.pushAttached ? view.parent : view)
         if (!s) return _lastPageStack
         if (s.currentPage) return s
         // fallback proxy during initialization
@@ -113,7 +119,18 @@ NemoPage {
         readonly property Item stack: page.StackView.view ? page.StackView.view.parent : null
         target: null
         yAxis.enabled: false
-        enabled: page._backSwipeEnabled && (page.backNavigation || page.forwardNavigation)
+        enabled: page._backSwipeEnabled && (page.backNavigation || page._canSwipeForward)
+        // As in Silica, content that scrolls sideways keeps the drag (harbour-sailmines board)
+        onGrabChanged: function(transition, point) {
+            if (transition !== PointerDevice.GrabPassive)
+                return
+            var position = page.mapFromItem(null, point.scenePosition.x, point.scenePosition.y)
+            if (page._sidewaysFlickableAt(position.x, position.y))
+                grabPermissions = PointerHandler.CanTakeOverFromHandlersOfSameType | PointerHandler.ApprovesTakeOverByAnything
+            else
+                grabPermissions = PointerHandler.CanTakeOverFromItems | PointerHandler.CanTakeOverFromHandlersOfDifferentType
+                                  | PointerHandler.ApprovesTakeOverByAnything
+        }
         onActiveTranslationChanged: {
             if (!active)
                 return
@@ -130,7 +147,7 @@ NemoPage {
                      && page.pageStack.depth > 1)
                 page.pageStack.navigateBack()
             // As in Silica, a swipe to the left goes to the page attached with pushAttached
-            if (page.forwardNavigation && distance < -page.backGestureThreshold) {
+            if (page._canSwipeForward && distance < -page.backGestureThreshold) {
                 if (stack && stack.navigateForward)
                     stack.navigateForward()
                 else if (page.pageStack)
@@ -138,5 +155,32 @@ NemoPage {
             }
             distance = 0
         }
+    }
+
+    function _sidewaysFlickableAt(x, y) {
+        var item = page.childAt(x, y)
+        var position = Qt.point(x, y)
+        while (item) {
+            if (item instanceof Flickable && item.interactive && item.flickableDirection !== Flickable.VerticalFlick
+                    && item.contentWidth > item.width)
+                return true
+            position = item.parent.mapToItem(item, position.x, position.y)
+            item = item.childAt(position.x, position.y)
+        }
+        return false
+    }
+
+    // As in Silica, a glow at the right edge tells that a swipe to the left goes to the attached page
+    Rectangle {
+        objectName: "forwardIndicator"
+        visible: page.showNavigationIndicator && page._hasAttachedPage && page._canSwipeForward
+        x: page.width - width / 2
+        // Theme is Nemo's here: itemHeightLarge and itemSpacingLarge are Silica's itemSizeLarge and paddingLarge
+        y: Math.round((Theme.itemHeightLarge - height) / 2)
+        z: 1000
+        width: Theme.itemSpacingLarge
+        height: width
+        radius: width / 2
+        color: page.palette.highlightColor
     }
 }

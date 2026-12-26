@@ -227,9 +227,11 @@ Item {
         property Item _attachedTo: null
         property var _currentContainer: ({ attachedContainer: null })
 
+        // The page on top of the stack: the current item is still the old page while a page activates after pop()
+        // and null while the initial page activates (harbour-fahrplan2 attaches in onStatusChanged)
         function pushAttached(page, properties) {
             _attachedPage = page
-            _attachedTo = stackView.currentItem
+            _attachedTo = stackView.depth > 0 ? stackView.get(stackView.depth - 1, StackView.DontLoad) : null
             return page
         }
         function popAttached(page, operation) {
