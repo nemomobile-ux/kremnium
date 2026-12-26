@@ -115,7 +115,8 @@ void tst_ApplicationWindow::landscapeScreen()
     QCOMPARE(pad->x(), 300.0);
 }
 
-// The app's Component.onCompleted runs before the initial page is created.
+// The app's Component.onCompleted runs before the initial page is created, and the page exists when setSource()
+// returns (harbour-sailconnect4).
 void tst_ApplicationWindow::appCompletedBeforeInitialPage()
 {
     QQuickView view;
@@ -126,8 +127,11 @@ void tst_ApplicationWindow::appCompletedBeforeInitialPage()
     QQuickItem* root = view.rootObject();
     QVERIFY(root);
 
-    QTRY_VERIFY(root->findChild<QQuickItem*>(QStringLiteral("initialPage")));
+    QVERIFY(root->findChild<QQuickItem*>(QStringLiteral("initialPage")));
     QVERIFY(root->property("startedBeforePage").toBool());
+    // harbour-heebo runs its game timer only while the app is active
+    QVERIFY(root->property("applicationActive").isValid());
+    QCOMPARE(root->property("applicationActive").toBool(), QGuiApplication::applicationState() == Qt::ApplicationActive);
 }
 
 QTEST_MAIN(tst_ApplicationWindow)

@@ -39,6 +39,7 @@ Item {
     property int _defaultLabelFormat: Text.AutoText
     property real bottomMargin: 0
     property alias contentItem: content
+    readonly property bool applicationActive: Qt.application.state === Qt.ApplicationActive
 
     // Silica-like page stack wrapper
     property alias pageStack: pageStackItem
@@ -124,10 +125,13 @@ Item {
             Screen._overrideWidth = width
             Screen._overrideHeight = height
         }
-        // After the app's own Component.onCompleted, which often opens the database the first page reads.
-        Qt.callLater(_pushInitialPage)
         // A QQuickView sets the parent only after creating the root object.
         Qt.callLater(_showInOwnWindow)
+    }
+
+    // Qt 6 completes it after the app's root and before setSource() returns
+    QtObject {
+        Component.onCompleted: applicationWindow._pushInitialPage()
     }
 
     Component {
