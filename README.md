@@ -6,6 +6,6 @@ Kremnium is migration and compatibility layer for building existing sailfish app
 
 https://github.com/sailfishos/libsailfishapp now built with Qt6
 
-# What work
+# What works
 
-nothing
+See `docs/compatibility.md`: what is done and what needs to be done.
