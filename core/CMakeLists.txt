@@ -70,6 +70,7 @@ set(QML
     qml/GlassItem.qml
     qml/GridItem.qml
     qml/HapticsEffect.qml
+    qml/HighlightBar.qml
     qml/HighlightImage.qml
     qml/HoldInteractionHint.qml
     qml/Icon.qml

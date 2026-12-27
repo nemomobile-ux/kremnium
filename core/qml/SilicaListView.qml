@@ -13,6 +13,7 @@ Flickable {
     property alias header: listView.header
     readonly property Item headerItem: listView.headerItem
     property alias footer: listView.footer
+    readonly property Item footerItem: listView.footerItem
     property alias spacing: listView.spacing
     property alias orientation: listView.orientation
     property alias snapMode: listView.snapMode
@@ -87,11 +88,29 @@ Flickable {
     onPullDownMenuChanged: _attachPullDownMenu(pullDownMenu)
     Component.onCompleted: if (pullDownMenu) _attachPullDownMenu(pullDownMenu)
 
-    function positionViewAtIndex(index, mode) { listView.positionViewAtIndex(index, mode) }
-    function positionViewAtBeginning() { listView.positionViewAtBeginning() }
-    function positionViewAtEnd() { listView.positionViewAtEnd() }
-    function indexAt(x, y) { return listView.indexAt(x - contentX, y - contentY) }
-    function itemAt(x, y) { return listView.itemAt(x - contentX, y - contentY) }
+    // The list shows all its items and this flickable scrolls it: x and y are in the content of this flickable, as
+    // in Silica. Typed, so that C++ can call them (harbour-books: positionViewAtIndex(int,int)).
+    function positionViewAtIndex(index: int, mode: int) {
+        let item = listView.itemAtIndex(index)
+        if (!item)
+            return
+        let top = contentY
+        if (mode === ListView.Beginning)
+            top = item.y
+        else if (mode === ListView.Center)
+            top = item.y + item.height / 2 - height / 2
+        else if (mode === ListView.End)
+            top = item.y + item.height - height
+        else if (item.y < contentY)
+            top = item.y
+        else if (item.y + item.height > contentY + height)
+            top = item.y + item.height - height
+        contentY = Math.max(-_headerHeight, Math.min(top, contentHeight - height))
+    }
+    function positionViewAtBeginning() { contentY = -_headerHeight }
+    function positionViewAtEnd() { contentY = Math.max(-_headerHeight, contentHeight - height) }
+    function indexAt(x: real, y: real): int { return listView.indexAt(x, y) }
+    function itemAt(x: real, y: real): Item { return listView.itemAt(x, y) }
     function scrollToTop() { contentY = -_headerHeight }
     function scrollToBottom() { contentY = Math.max(0, contentHeight - height) }
 }
