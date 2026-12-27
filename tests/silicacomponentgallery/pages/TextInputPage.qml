@@ -267,7 +267,7 @@ Page {
                             }
 
                             Behavior on color { ColorAnimation { duration: 200; easing.type: Easing.InOutQuad }}
-                            width: (parent.width - (repeater.count - 1) * spacing) / repeater.count
+                            width: (parent.width - (repeater.count - 1) * parent.spacing) / repeater.count
                             height: {
                                 if (active) {
                                     return parent.height

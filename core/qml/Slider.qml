@@ -31,7 +31,29 @@ Item {
     property color valueTextColor: sliderItem.palette.secondaryHighlightColor
     property color labelColor: sliderItem.palette.highlightColor
 
+    // As the MouseArea of Silica's Slider; a signal named pressed would clash with the property
+    readonly property bool pressed: slider.pressed
+    property real _pressValue: 0
+    property bool _canceled: false
+
     signal clicked()
+    signal released()
+    signal pressAndHold()
+
+    // As in Silica, ends the drag and restores the value from the press (harbour-barcode)
+    function cancel() {
+        if (!slider.pressed)
+            return
+        _canceled = true
+        holdTimer.stop()
+        value = _pressValue
+    }
+
+    Timer {
+        id: holdTimer
+        interval: Qt.styleHints.mousePressAndHoldInterval
+        onTriggered: sliderItem.pressAndHold()
+    }
 
     NemoControls.Slider {
         id: slider
@@ -46,7 +68,23 @@ Item {
         stepSize: sliderItem.stepSize
         value: sliderItem.value
         onValueChanged: {
+            if (sliderItem._canceled) {
+                value = sliderItem._pressValue
+                return
+            }
             if (sliderItem.value !== value) sliderItem.value = value
+        }
+        onPressedChanged: {
+            if (pressed) {
+                sliderItem._pressValue = sliderItem.value
+                sliderItem._canceled = false
+                holdTimer.start()
+                return
+            }
+            holdTimer.stop()
+            if (!sliderItem._canceled)
+                sliderItem.released()
+            sliderItem._canceled = false
         }
     }
 

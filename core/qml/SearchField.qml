@@ -13,6 +13,9 @@ FocusScope {
     property alias label: labelText.text
     property bool canHide: true
     property bool focusOutBehavior: true
+    property alias inputMethodHints: input.inputMethodHints
+    // As in TextField
+    property bool autoScrollEnabled: true
     property int textLeftMargin: Theme.horizontalPageMargin
     property int textRightMargin: Theme.horizontalPageMargin
     property int textMargin: Theme.horizontalPageMargin

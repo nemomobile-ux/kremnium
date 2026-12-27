@@ -22,7 +22,9 @@ FocusScope {
     property color color: root.palette.primaryColor
     property color placeholderColor: root.palette.secondaryColor
     property bool enableSoftwareInputPanel: true
-    property var labelComponent
+    property Component labelComponent
+    // Silica scrolls the flickable around the field to the cursor; here the window shows the focused field
+    property bool autoScrollEnabled: true
     property Item rightItem
     property Item leftItem
     property bool focusOutBehavior: false
@@ -83,14 +85,8 @@ FocusScope {
             id: labelLoader
             anchors.left: parent.left
             anchors.right: parent.right
-            sourceComponent: (root.labelComponent && typeof root.labelComponent === "object" && root.labelComponent.createObject !== undefined) ? root.labelComponent : null
+            sourceComponent: root.labelComponent
             onLoaded: if (item) { try { item.parent = labelArea } catch(e) {} }
-        }
-    }
-
-    onLabelComponentChanged: {
-        if (labelComponent && labelComponent.createObject === undefined) {
-            try { labelComponent.parent = labelArea } catch(e) {}
         }
     }
 
@@ -154,7 +150,6 @@ FocusScope {
 
     Component.onCompleted: {
         if (background) { try { if (background.parent !== root) background.parent = root; background.z = -1 } catch(e) {} }
-        if (labelComponent && labelComponent.createObject === undefined) { try { labelComponent.parent = labelArea } catch(e) {} }
     }
 
     function forceActiveFocus() { input.forceActiveFocus() }
