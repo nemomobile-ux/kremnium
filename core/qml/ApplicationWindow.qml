@@ -169,7 +169,26 @@ Item {
         // As in Silica, a page can be given by its type name, e.g. "Sailfish.Silica.DatePickerDialog"
         function _page(page) {
             var name = typeof page === "string" ? page.match(/^(Sailfish\.(?:Silica|Pickers))\.(\w+)$/) : null
-            return name ? Qt.createComponent(name[1], name[2]) : page
+            if (name)
+                return Qt.createComponent(name[1], name[2])
+            if (typeof page === "string" && !/^([a-zA-Z][a-zA-Z0-9+.-]*:|\/)/.test(page))
+                return _relativePage(page)
+            return page
+        }
+
+        // Silica resolves a relative URL against the caller's file: try the current page, then the app's main file
+        function _relativePage(page) {
+            var url = page
+            var bases = [stackView.currentItem, applicationWindow]
+            for (var i = 0; i < bases.length; i++) {
+                if (!bases[i])
+                    continue
+                url = Qt.resolvedUrl(page, bases[i])
+                var component = Qt.createComponent(url)
+                if (component.status !== Component.Error)
+                    return component
+            }
+            return url
         }
 
         // A page that fails to load is not pushed: StackView would keep an empty entry and the page below it visible
