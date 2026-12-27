@@ -28,6 +28,7 @@ SET(HEADERS
     silicaorientation.h
     silicacover.h
     silicaformat.h
+    silicastandardpaths.h
     silicabusyindicatorsize.h
     buttonlayoutattached.h
     enterkeyattached.h

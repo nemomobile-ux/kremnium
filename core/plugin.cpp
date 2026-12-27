@@ -50,6 +50,7 @@
 #include <QPointer>
 
 #include "kremniumpalette.h"
+#include "silicastandardpaths.h"
 
 void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
 {
@@ -78,6 +79,15 @@ void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
     });
     qmlRegisterSingletonType<SilicaFormat>(uri, 1, 0, "Format", [](QQmlEngine *engine, QJSEngine *) -> QObject * {
         return new SilicaFormat(engine);
+    });
+    qmlRegisterSingletonType<SilicaStandardPaths>(uri, 1, 0, "StandardPaths", [](QQmlEngine* engine, QJSEngine*) -> QObject* {
+        return new SilicaStandardPaths(engine);
+    });
+    // The Theme of the context property, also for JavaScript libraries (.import Sailfish.Silica 1.0 as Silica)
+    qmlRegisterSingletonType<KremniumTheme>(uri, 1, 0, "Theme", [](QQmlEngine* engine, QJSEngine*) -> QObject* {
+        QObject* theme = engine->rootContext()->contextProperty(QStringLiteral("Theme")).value<QObject*>();
+        QJSEngine::setObjectOwnership(theme, QJSEngine::CppOwnership);
+        return theme;
     });
 }
 
