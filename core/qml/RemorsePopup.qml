@@ -20,9 +20,38 @@
 // NOT IMPLEMENTED!!!
 
 import QtQuick
-import QtQuick.Controls.Basic
+import Sailfish.Silica 1.0
 
-Item{
+// As in Silica: a RemorseItem at the top of its parent, usually a page
+Item {
+    id: popup
+
+    property alias text: item.text
+    property alias cancelText: item.cancelText
+    readonly property bool pending: item.pending
+
     signal canceled
     signal triggered
+
+    anchors.left: parent ? parent.left : undefined
+    anchors.right: parent ? parent.right : undefined
+    height: Theme.itemSizeLarge
+    z: 1000
+    visible: item.pending
+
+    function execute(text, callback, timeout) {
+        item.execute(null, text, callback, timeout)
+    }
+    function cancel() {
+        item.cancel()
+    }
+    function trigger() {
+        item.trigger()
+    }
+
+    RemorseItem {
+        id: item
+        onCanceled: popup.canceled()
+        onTriggered: popup.triggered()
+    }
 }
