@@ -99,15 +99,10 @@ NemoPage {
         }
     }
 
-    default property alias __content: content.data
+    // Silica's private height of the screen in the page orientation (harbour-plotter, harbour-solver)
+    readonly property real _screenHeight: isPortrait ? Silica.Screen.height : Silica.Screen.width
 
     clip: true
-
-    Item {
-        id: content
-        anchors.fill: parent
-        clip: true
-    }
 
     // As in Silica, a swipe to the right anywhere on the page goes back. A handler of the page: it takes over only
     // after a horizontal move, so taps and vertical flicks still reach the content. In a Silica ApplicationWindow the
