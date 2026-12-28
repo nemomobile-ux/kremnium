@@ -47,7 +47,6 @@ pkg_check_modules(MLITE mlite6 REQUIRED IMPORTED_TARGET)
 
 add_subdirectory(core)
 add_subdirectory(graphicaleffects)
-add_subdirectory(legacy)
 add_subdirectory(pickers)
 if(TARGET Qt6::WebEngineQuick)
     add_subdirectory(webview)
