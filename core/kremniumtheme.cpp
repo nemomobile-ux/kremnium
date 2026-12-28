@@ -61,8 +61,9 @@ KremniumTheme::KremniumTheme(QObject* parent)
     m_buttonWidthSmall = 200;
     m_buttonWidthMedium = 300;
     m_buttonWidthLarge = 400;
-    m_coverSizeSmall = QSize(234, 234);
-    m_coverSizeLarge = QSize(204, 374);
+    // Silica's cover sizes for a pixel ratio of 1; the paddings and fonts of the content scale the same way
+    m_coverSizeSmall = QSize(148, 237);
+    m_coverSizeLarge = QSize(234, 374);
     m__homePageMargin = m_horizontalPageMargin;
     m_highlightDimmerColor = QColor(QStringLiteral("#000000"));
     m_secondaryColor = QColor(QStringLiteral("#b0ffffff"));
@@ -299,12 +300,12 @@ float KremniumTheme::buttonWidthLarge() const
 
 QSize KremniumTheme::coverSizeSmall() const
 {
-    return m_coverSizeSmall;
+    return (QSizeF(m_coverSizeSmall) * pixelRatio()).toSize();
 }
 
 QSize KremniumTheme::coverSizeLarge() const
 {
-    return m_coverSizeLarge;
+    return (QSizeF(m_coverSizeLarge) * pixelRatio()).toSize();
 }
 
 float KremniumTheme::paddingSmall() const
@@ -505,12 +506,13 @@ float KremniumTheme::_webviewCustomLayoutWidthScalingFactor() const
     return m__webviewCustomLayoutWidthScalingFactor;
 }
 
-QString KremniumTheme::highlightText(const QString &text, const QVariant &pattern, const QVariant &color) const
+QString KremniumTheme::highlightText(const QVariant& text, const QVariant& pattern, const QVariant& color) const
 {
+    // A delegate that is being removed has an undefined text: show nothing, not "undefined"
+    QString escaped = text.toString().toHtmlEscaped();
     QString pat = pattern.toString();
     if (pat.isEmpty())
-        return text.toHtmlEscaped();
-    QString escaped = text.toHtmlEscaped();
+        return escaped;
     QString patEsc = QRegularExpression::escape(pat);
     QRegularExpression re(QStringLiteral("(%1)").arg(patEsc), QRegularExpression::CaseInsensitiveOption);
     QColor c = color.value<QColor>();

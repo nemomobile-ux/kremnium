@@ -93,6 +93,7 @@ static const QHash<QString, QString> silicaToGlacier = {
     { "qr", "qrcode" },
     { "region", "globe" },
     { "reload", "refresh" },
+    { "remove", "minus" },
     { "reset", "undo" },
     { "right", "chevron-right" },
     { "scale", "expand" },
