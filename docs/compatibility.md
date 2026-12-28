@@ -179,7 +179,8 @@ Present = members and enum values found / all. Missing = the first public (non-`
   File picker dialogs. The file chooser of the xdg desktop portal picks; without a portal a plain folder list.
 - [~] `Sailfish.WebView` (`webview/`): `WebView` and `WebViewPage` over QtWebEngine; Gecko-only API (frame scripts,
   messages) missing; `WebViewFlickable`, `SilicaWebView` missing.
-- [x] Legacy URIs `org.nemomobile.notifications`, `org.nemomobile.configuration`.
+- Not provided: the deprecated `org.nemomobile.notifications` and `org.nemomobile.configuration` URIs. Apps import
+  `Nemo.Notifications` and `Nemo.Configuration`, the names in the Sailfish OS documentation.
 - [ ] `Sailfish.Share` (`ShareAction`).
 
 ## What needs to be done
