@@ -114,7 +114,8 @@ NemoPage {
         readonly property Item stack: page.StackView.view ? page.StackView.view.parent : null
         target: null
         yAxis.enabled: false
-        enabled: page._backSwipeEnabled && (page.backNavigation || page._canSwipeForward)
+        // As in Silica, the first page cannot go back: its content keeps sideways drags (harbour-papocchio)
+        enabled: page._backSwipeEnabled && ((page.backNavigation && page.StackView.index > 0) || page._canSwipeForward)
         // As in Silica, content that scrolls sideways keeps the drag (harbour-sailmines board)
         onGrabChanged: function(transition, point) {
             if (transition !== PointerDevice.GrabPassive)
