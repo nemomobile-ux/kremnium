@@ -29,6 +29,8 @@ Rectangle {
     // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
     override property Silica.Palette palette: Silica.Palette {}
     property alias title: labelText.text
+    // Not in the Silica documentation, but Silica apps set it (harbour-babbage)
+    property alias titleColor: labelText.color
     property alias description: descriptionLabel.text
     property alias extraContent: extraContentItem.children
 
