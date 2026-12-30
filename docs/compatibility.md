@@ -192,7 +192,6 @@ Missing types and members used by ported apps come first.
 - [ ] `HorizontalScrollDecorator`, `ScrollDecorator` (sailtrix); `SilicaControl` (tooter Opal.Tabs).
 - [ ] `PageStack` as a type, `ColumnView`, `NestedGridView`, `Keypad`, `ColorPicker`, `ColorPickerDialog`,
   `ProgressCircleBase`, `PulleyAnimationHint`.
-- [ ] A horizontal `SilicaListView` cannot scroll (inner view fully expanded, contentWidth = width).
 - [ ] Portrait rotation on a landscape screen.
 - [ ] `Theme`: item sizes vs fonts (Nemo `itemSizeSmall` 40 for 20 + 14 px fonts, Silica 80 for 32 + 24): needs a
   decision; icon sizes follow item sizes since 6.1.1. Missing: `presenceColor()`, `PresenceMode`, `iconForMimeType()`,

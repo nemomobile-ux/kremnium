@@ -15,4 +15,17 @@ Item {
             height: 100
         }
     }
+
+    // A row of pages, as the book pages and the shelves of harbour-books
+    SilicaListView {
+        objectName: "row"
+        anchors.fill: parent
+        orientation: ListView.Horizontal
+        spacing: 10
+        model: 10
+        delegate: Item {
+            width: 480
+            height: 400
+        }
+    }
 }
