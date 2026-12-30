@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 import QtQuick
+import QtCore as QtCore
 import QtTest
 import Sailfish.Silica
 import Sailfish.Pickers
@@ -61,6 +62,12 @@ Item {
             return "file://" + fakePortal.dataDir + "/" + name
         }
 
+        // Null-terminated, as the portal gets the folder
+        function homeFolder() {
+            var home = QtCore.StandardPaths.writableLocation(QtCore.StandardPaths.HomeLocation)
+            return String(home).replace("file://", "") + "\u0000"
+        }
+
         function findByFileName(item, fileName) {
             if (item.fileName === fileName)
                 return item
@@ -104,6 +111,8 @@ Item {
             window.pageStack.push(filePicker)
             tryCompare(fakePortal, "calls", 1)
             compare(fakePortal.lastFilters, "Files:0:*.gpx;All files:0:*")
+            // The default folder of a file picker is the home folder
+            compare(fakePortal.lastFolder, homeFolder())
         }
 
         // As harbour-barcode: pushed by its type name, the result read from selectedContent
@@ -130,6 +139,7 @@ Item {
             })
             tryCompare(window.pageStack, "depth", 1)
             compare(fakePortal.lastMultiple, true)
+            compare(fakePortal.lastFolder, homeFolder())
             compare(fakePortal.lastFilters, "Files:0:*.png,0:*.txt;All files:0:*")
             compare(files, ["a.png", "b.txt"])
         }
