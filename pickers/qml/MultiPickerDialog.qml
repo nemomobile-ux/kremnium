@@ -3,7 +3,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtCore
+// Qualified: the StandardPaths of Sailfish.Silica has no writableLocation()
+import QtCore as QtCore
 import Sailfish.Silica
 import Sailfish.Pickers
 
@@ -23,7 +24,7 @@ Dialog {
     // Adds the filter "All files" after _filterName
     property bool _allFiles: false
     property var _mimeTypes: []
-    property url _folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
+    property url _folder: QtCore.StandardPaths.writableLocation(QtCore.StandardPaths.HomeLocation)
     property bool _asked: false
     property bool _portal: true
     property var _selectedPaths: []
