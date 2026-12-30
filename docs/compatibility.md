@@ -194,9 +194,9 @@ Missing types and members used by ported apps come first.
   `ProgressCircleBase`, `PulleyAnimationHint`.
 - [ ] A horizontal `SilicaListView` cannot scroll (inner view fully expanded, contentWidth = width).
 - [ ] Portrait rotation on a landscape screen.
-- [ ] `Theme`: item sizes vs fonts (Nemo `itemSizeSmall` 40 for 20 + 14 px fonts, Silica 80 for 32 + 24): needs a
-  decision; icon sizes follow item sizes since 6.1.1. Missing: `presenceColor()`, `PresenceMode`, `iconForMimeType()`,
-  `setColorScheme()`, `buttonWidthTiny`, `dp()`.
+- [ ] `Theme`: item sizes and paddings are Silica's values times `pixelRatio` (Nemo `fontSizeMedium` / 32), icon
+  sizes follow the item sizes. Missing: `presenceColor()`, `PresenceMode`, `iconForMimeType()`, `setColorScheme()`,
+  `buttonWidthTiny`, `dp()`.
 - [ ] Inside `Page.qml` `Theme` is Nemo's (`import Nemo`), so `backGestureThreshold` is always the 64 px fallback.
 - [ ] Cover: `Cover.status`, `size`, `transparent`, `CoverActionList.iconBackground`, `trigger()`.
 - [ ] `Screen` cutouts and rounded corners; `CutoutMode`, `RoundedCorner`.

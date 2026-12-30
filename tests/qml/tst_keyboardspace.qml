@@ -23,7 +23,7 @@ Item {
                     width: parent.width
                     Repeater {
                         id: fields
-                        model: 12
+                        model: 24
                         TextField {
                             width: parent.width
                             label: "Field " + index
