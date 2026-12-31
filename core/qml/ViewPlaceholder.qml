@@ -30,11 +30,11 @@ Item {
     override property Silica.Palette palette: Silica.Palette {}
     property string text
     property string hintText
-    property bool enabled: true
     property real verticalOffset
     property real horizontalOffset
     property alias flickable: root._flickable
     property var _flickable
+    // As in Silica, enabled shows the placeholder. It is Item.enabled: an own property would shadow it.
     visible: enabled
     anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
     width: parent ? parent.width - Theme.horizontalPageMargin*2 : implicitWidth
