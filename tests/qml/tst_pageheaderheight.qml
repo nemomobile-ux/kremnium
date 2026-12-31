@@ -18,6 +18,10 @@ Item {
             id: twoLines
             title: "<b>Berlin</b> to<br><b>S Potsdam Hauptbahnhof</b>"
         }
+        PageHeader {
+            id: threeLines
+            title: "Berlin<br>Potsdam<br>Hauptbahnhof"
+        }
     }
 
     TestCase {
@@ -28,7 +32,9 @@ Item {
         }
 
         function test_titleFits() {
-            verify(twoLines.height > oneLine.height, "two lines make the header higher")
+            // Two lines of fontSizeLarge may fit into itemSizeLarge; more lines make the header higher
+            verify(twoLines.height >= oneLine.height)
+            verify(threeLines.height > oneLine.height, "three lines make the header higher")
             for (var i = 0; i < twoLines.children.length; i++) {
                 var child = twoLines.children[i]
                 if (child.text === twoLines.title) {

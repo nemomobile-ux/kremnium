@@ -23,6 +23,8 @@
 #include <QRegularExpression>
 
 static const float SilicaItemSizeMedium = 100.0f;
+// Silica's fontSizeMedium at a pixel ratio of 1
+static const float SilicaFontSizeMedium = 32.0f;
 
 KremniumTheme::KremniumTheme(QObject* parent)
     : QObject { parent }
@@ -124,8 +126,8 @@ QColor KremniumTheme::highlightDimmerFromColor(const QColor& color, int scheme) 
 
 float KremniumTheme::pixelRatio() const
 {
-    // Like the theme sizes: the fine tuning divided by the device pixel ratio of the output scale
-    return m_theme->dp(1);
+    // Silica's sizes keep its proportions to the fonts of the Nemo theme
+    return m_theme->fontSizeMedium() / SilicaFontSizeMedium;
 }
 
 QString KremniumTheme::fontFamilyHeading() const
@@ -210,32 +212,32 @@ int KremniumTheme::fontSizeExtraLargeBase() const
 
 float KremniumTheme::itemSizeExtraSmall() const
 {
-    return m_theme->itemHeightExtraSmall();
+    return 70 * pixelRatio();
 }
 
 float KremniumTheme::itemSizeSmall() const
 {
-    return m_theme->itemHeightSmall();
+    return 80 * pixelRatio();
 }
 
 float KremniumTheme::itemSizeMedium() const
 {
-    return m_theme->itemHeightMedium();
+    return 100 * pixelRatio();
 }
 
 float KremniumTheme::itemSizeLarge() const
 {
-    return m_theme->itemHeightLarge();
+    return 110 * pixelRatio();
 }
 
 float KremniumTheme::itemSizeExtraLarge() const
 {
-    return m_theme->itemHeightExtraLarge();
+    return 135 * pixelRatio();
 }
 
 float KremniumTheme::itemSizeHuge() const
 {
-    return m_theme->itemHeightHuge();
+    return 180 * pixelRatio();
 }
 
 float KremniumTheme::iconSizeExtraSmall() const
@@ -310,17 +312,17 @@ QSize KremniumTheme::coverSizeLarge() const
 
 float KremniumTheme::paddingSmall() const
 {
-    return m_theme->itemSpacingSmall();
+    return 6 * pixelRatio();
 }
 
 float KremniumTheme::paddingMedium() const
 {
-    return m_theme->itemSpacingMedium();
+    return 12 * pixelRatio();
 }
 
 float KremniumTheme::paddingLarge() const
 {
-    return m_theme->itemSpacingLarge();
+    return 24 * pixelRatio();
 }
 
 float KremniumTheme::highlightBackgroundOpacity() const
@@ -330,7 +332,7 @@ float KremniumTheme::highlightBackgroundOpacity() const
 
 float KremniumTheme::horizontalPageMargin() const
 {
-    return m_horizontalPageMargin;
+    return paddingLarge();
 }
 
 float KremniumTheme::_homePageMargin() const

@@ -49,10 +49,22 @@ Item {
             compare(menuItem.color, Theme.primaryColor)
         }
 
-        // Sailfish apps size their own items with N * Theme.pixelRatio. With an output scale of 2 (ctest runs this
-        // also with QT_SCALE_FACTOR=2) the item has the same size in physical pixels as without the scale.
-        function test_pixelRatioFollowsOutputScale() {
-            compare(Theme.pixelRatio * Screen.devicePixelRatio, 1)
+        // Sailfish apps size their own items with N * Theme.pixelRatio. It is the Nemo fontSizeMedium divided by
+        // Silica's 32, so it follows the fonts also with an output scale (ctest runs this with QT_SCALE_FACTOR=2).
+        function test_pixelRatioFollowsFonts() {
+            fuzzyCompare(Theme.pixelRatio, Theme.fontSizeMedium / 32, 0.02)
+        }
+
+        // Silica's proportions of rows and paddings to the font (80 and 24 for 32). With the Nemo item sizes the
+        // rows were low and the paddings wide: Silica apps looked smaller than Glacier apps.
+        function test_itemSizesFollowFonts() {
+            fuzzyCompare(Theme.itemSizeSmall / Theme.fontSizeMedium, 2.5, 0.05)
+            fuzzyCompare(Theme.itemSizeMedium / Theme.fontSizeMedium, 3.125, 0.05)
+        }
+
+        function test_paddingsFollowFonts() {
+            fuzzyCompare(Theme.paddingLarge / Theme.fontSizeMedium, 0.75, 0.02)
+            compare(Theme.horizontalPageMargin, Theme.paddingLarge)
         }
 
         // Silica's proportion of icons to items (64 : 100), at every output scale. The icon sizes were fixed:
