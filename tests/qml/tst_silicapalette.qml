@@ -70,6 +70,23 @@ Item {
         }
     }
 
+    // A slider and a busy indicator drawn on white with a red highlight color and a blue primary color
+    Rectangle {
+        y: 600
+        z: 1
+        width: 480
+        height: 200
+        color: "white"
+        SilicaItem {
+            id: drawnControls
+            anchors.fill: parent
+            palette.highlightColor: "#ff0000"
+            palette.primaryColor: "#0000ff"
+            Slider { id: drawnSlider; width: 300; value: 0.5 }
+            BusyIndicator { id: drawnBusyIndicator; x: 350; running: true }
+        }
+    }
+
     // As in harbour-fahrplan2 GradientBackground: a GradientStop has no palette, the root SilicaItem gives it
     Component {
         id: gradientComponent
@@ -234,6 +251,26 @@ Item {
             controlsPage.palette.primaryColor = undefined
             controlsPage.palette.highlightColor = undefined
             verify(Qt.colorEqual(textField.color, Theme.primaryColor), "reset")
+        }
+
+        // The bar of a slider and the dots of a busy indicator are drawn in the colors of the palette, as text is
+        function test_sliderAndBusyIndicatorDrawWithPalette() {
+            // A grab of the slider alone was white: grab the window
+            waitForRendering(root)
+            const bar = drawnSlider.children[0]
+            const barY = drawnSlider.y + bar.height / 2
+            const image = grabImage(root)
+            const filled = image.pixel(bar.x + bar.width * 0.1, 600 + barY)
+            verify(filled.r > 0.9 && filled.g < 0.1 && filled.b < 0.1, "slider bar left of the value: " + filled)
+            const empty = image.pixel(bar.x + bar.width * 0.9, 600 + barY)
+            verify(empty.b > empty.r + 0.05 && empty.b > empty.g + 0.05, "slider bar right of the value: " + empty)
+
+            // The middle of the top left dot; the dot is drawn in full or with a lower opacity on white
+            const side = drawnBusyIndicator.width
+            tryVerify(function() {
+                const dot = grabImage(root).pixel(drawnBusyIndicator.x + side / 5, 600 + side / 5)
+                return dot.r > 0.9 && dot.g < 0.9 && Math.abs(dot.g - dot.b) < 0.05
+            }, 2000, "busy indicator dot")
         }
 
         // As in Silica: the header of a page with a light color scheme is light

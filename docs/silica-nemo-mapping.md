@@ -52,7 +52,7 @@ Legend: **Map** = can wrap/reuse Nemo directly or with thin adapter; **Extend** 
 | `ComboBox`, `IconComboBox`, `MiniComboBox` | — | **Implement** | No Nemo equivalent. |
 | `Switch`, `TextSwitch`, `IconTextSwitch` | `Nemo.Controls.Checkbox` (different) | **Implement/Adapt** | Silica switch/toggles API & UX differ from checkbox. |
 | `Slider`, `ProgressBar` | `Nemo.Controls.Slider`/`ProgressBar` | **Extend** | Align value/label/animation/indeterminate APIs to Silica. |
-| `BusyIndicator`, `BusyLabel`, `PageBusyIndicator` | `Nemo.Controls.Spinner` (visual analogue) | **Extend/Implement** | Match Silica sizing/running/behavior APIs. |
+| `BusyIndicator`, `BusyLabel`, `PageBusyIndicator` | own; the dots of `Nemo.Controls.Spinner` in the palette colors | **Extend/Implement** | Match Silica sizing/running/behavior APIs. |
 | `BackgroundItem`, `ListItem`, `GridItem`, `DetailItem` | — | **Implement/Extend** | Core interactive list/detail primitives; `ListItem` present but needs parity (menus, contentItem, highlight/remorse integration). |
 | `SectionHeader`, `Separator`, `ViewPlaceholder` | — | **Extend/Implement** | Layout/placeholder components; present ones need API parity. |
 | `Icon`, `HighlightImage`, `HighlightBar` | `NemoIcon` (partial) | **Extend/Implement** | Silica icon/source/highlight behavior and image helpers. |

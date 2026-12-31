@@ -17,19 +17,20 @@
  * Boston, MA 02110-1301, USA.
  */
 
-// NOT IMPLEMENTED!!!
-
 import QtQuick
-import Nemo.Controls
 import Sailfish.Silica 1.0
 
-// Nemo's Spinner shows while it is enabled and has no size of its own
-Spinner {
+// The four dots of Nemo's Spinner, in the highlight color of the palette. Silica's indicator turns while running.
+Item {
     id: busyIndicator
+    // Silica's palette: the palette of a Qt 6 Item has no secondaryColor, secondaryHighlightColor, ...
+    // A color that is not set here comes from the nearest ancestor with a Silica palette, at the top from Theme.
+    override property Palette palette: Palette {}
     property int size: BusyIndicatorSize.Medium
     property bool running: false
+    // The dot drawn brightest
+    property int _activeDot: 0
 
-    enabled: running
     implicitWidth: {
         switch (size) {
         case BusyIndicatorSize.ExtraSmall:
@@ -45,4 +46,35 @@ Spinner {
         }
     }
     implicitHeight: implicitWidth
+    opacity: running ? 1.0 : 0.0
+    visible: opacity > 0
+
+    Behavior on opacity {
+        NumberAnimation { duration: 400 }
+    }
+
+    Timer {
+        interval: 400
+        repeat: true
+        running: busyIndicator.running && Qt.application.state === Qt.ApplicationActive
+        onTriggered: busyIndicator._activeDot = (busyIndicator._activeDot + 1) % 4
+    }
+
+    Grid {
+        anchors.centerIn: parent
+        columns: 2
+        spacing: Math.min(busyIndicator.width, busyIndicator.height) / 5
+
+        Repeater {
+            // In the order of a turn: top left, top right, bottom right, bottom left
+            model: [0, 1, 3, 2]
+            Rectangle {
+                width: Math.min(busyIndicator.width, busyIndicator.height) / 5 * 2
+                height: width
+                radius: width / 2
+                color: busyIndicator.palette.highlightColor
+                opacity: busyIndicator._activeDot === modelData ? 1.0 : Theme.opacityLow
+            }
+        }
+    }
 }
