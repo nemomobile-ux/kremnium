@@ -31,7 +31,8 @@ Flickable {
     property alias populate: listView.populate
     property alias remove: listView.remove
     property alias removeDisplaced: listView.removeDisplaced
-    property alias highlightRangeMode: listView.highlightRangeMode
+    // The inner list never scrolls: StrictlyEnforceRange is done here, see _followPosition()
+    property int highlightRangeMode: ListView.NoHighlightRange
     property alias preferredHighlightBegin: listView.preferredHighlightBegin
     property alias preferredHighlightEnd: listView.preferredHighlightEnd
 
@@ -47,15 +48,16 @@ Flickable {
 
     // As in Silica, the header is above the content origin: at the top contentY is minus the header height (apps
     // move items with -contentY, e.g. harbour-ownkeepass headerBox)
-    readonly property real _headerHeight: headerItem ? headerItem.height : 0
+    readonly property bool _horizontal: orientation === ListView.Horizontal
+    readonly property real _headerHeight: headerItem && !_horizontal ? headerItem.height : 0
     on_HeaderHeightChanged: {
         if (contentY <= 0 && !(pullDownMenu && pullDownMenu.active))
             contentY = -_headerHeight
     }
     topMargin: _headerHeight
 
-    contentWidth: width
-    contentHeight: listView.contentHeight - _headerHeight
+    contentWidth: _horizontal ? listView.contentWidth : width
+    contentHeight: _horizontal ? height : listView.contentHeight - _headerHeight
     // As a ListView, flick only along the orientation, also when an app sets a contentWidth wider than the view
     // (a Dialog swipe or a horizontal move must not scroll the list sideways)
     flickableDirection: orientation === ListView.Horizontal ? Flickable.HorizontalFlick : Flickable.VerticalFlick
@@ -63,8 +65,8 @@ Flickable {
     Item {
         id: listViewContainer
         y: -root._headerHeight
-        width: parent.width
-        height: listView.contentHeight
+        width: root._horizontal ? listView.contentWidth : parent.width
+        height: root._horizontal ? root.height : listView.contentHeight
 
         ListView {
             id: listView
@@ -94,21 +96,87 @@ Flickable {
         let item = listView.itemAtIndex(index)
         if (!item)
             return
-        let top = contentY
+        // Along the orientation: x and width of a horizontal list
+        let itemStart = _horizontal ? item.x : item.y
+        let itemSize = _horizontal ? item.width : item.height
+        let viewSize = _horizontal ? width : height
+        let position = _horizontal ? contentX : contentY
+        let top = position
         if (mode === ListView.Beginning)
-            top = item.y
+            top = itemStart
         else if (mode === ListView.Center)
-            top = item.y + item.height / 2 - height / 2
+            top = itemStart + itemSize / 2 - viewSize / 2
         else if (mode === ListView.End)
-            top = item.y + item.height - height
-        else if (item.y < contentY)
-            top = item.y
-        else if (item.y + item.height > contentY + height)
-            top = item.y + item.height - height
-        contentY = Math.max(-_headerHeight, Math.min(top, contentHeight - height))
+            top = itemStart + itemSize - viewSize
+        else if (itemStart < position)
+            top = itemStart
+        else if (itemStart + itemSize > position + viewSize)
+            top = itemStart + itemSize - viewSize
+        if (_horizontal)
+            contentX = Math.max(0, Math.min(top, contentWidth - width))
+        else
+            contentY = Math.max(-_headerHeight, Math.min(top, contentHeight - height))
     }
-    function positionViewAtBeginning() { contentY = -_headerHeight }
-    function positionViewAtEnd() { contentY = Math.max(-_headerHeight, contentHeight - height) }
+    function positionViewAtBeginning() {
+        if (_horizontal)
+            contentX = 0
+        else
+            contentY = -_headerHeight
+    }
+    function positionViewAtEnd() {
+        if (_horizontal)
+            contentX = Math.max(0, contentWidth - width)
+        else
+            contentY = Math.max(-_headerHeight, contentHeight - height)
+    }
+
+    // StrictlyEnforceRange: as in a ListView, the item in the middle of the highlight range is the current item while the
+    // view scrolls (harbour-books shows only the current page)
+    function _followPosition() {
+        if (highlightRangeMode !== ListView.StrictlyEnforceRange)
+            return
+        let middle = (preferredHighlightBegin + preferredHighlightEnd) / 2
+        let index = _horizontal ? indexAt(contentX + middle, contentY + height / 2)
+                                : indexAt(contentX + width / 2, contentY + middle)
+        if (index >= 0 && index !== currentIndex)
+            currentIndex = index
+    }
+    onContentXChanged: _followPosition()
+    onContentYChanged: _followPosition()
+
+    // SnapOneItem: a swipe moves to the next or the previous item and stops at its start, as a page of a book
+    property int _snapStartIndex: -1
+    onDraggingChanged: {
+        if (snapMode !== ListView.SnapOneItem)
+            return
+        if (dragging) {
+            _snapStartIndex = indexAt(contentX + width / 2, contentY + height / 2)
+            return
+        }
+        let start = listView.itemAtIndex(_snapStartIndex)
+        if (!start)
+            return
+        let moved = _horizontal ? contentX - start.x : contentY - start.y
+        let size = _horizontal ? width : height
+        let index = _snapStartIndex
+        if (moved > size / 6)
+            index = Math.min(index + 1, count - 1)
+        else if (moved < -size / 6)
+            index = Math.max(index - 1, 0)
+        let item = listView.itemAtIndex(index)
+        if (!item)
+            return
+        cancelFlick()
+        snapAnimation.property = _horizontal ? "contentX" : "contentY"
+        snapAnimation.to = _horizontal ? Math.min(item.x, contentWidth - width) : Math.min(item.y, contentHeight - height)
+        snapAnimation.restart()
+    }
+    NumberAnimation {
+        id: snapAnimation
+        target: root
+        duration: 200
+        easing.type: Easing.OutQuad
+    }
     function indexAt(x: real, y: real): int { return listView.indexAt(x, y) }
     function itemAt(x: real, y: real): Item { return listView.itemAt(x, y) }
     function scrollToTop() { contentY = -_headerHeight }
