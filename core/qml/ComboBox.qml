@@ -27,10 +27,13 @@ BackgroundItem {
         y: (Math.max(Theme.itemSizeSmall, height + Theme.paddingSmall * 2) - height) / 2
         anchors.left: parent.left
         anchors.leftMargin: root.leftMargin
+        // Long texts stay in the combo box, also at a large scale
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.horizontalPageMargin
         spacing: 2
-        Label { id: labelLabel; text: root.label; color: root.palette.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
-        Label { id: valueLabel; text: root.value; color: root.palette.primaryColor }
-        Label { text: root.description; visible: text.length>0; color: root.palette.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
+        Label { id: labelLabel; text: root.label; color: root.palette.secondaryHighlightColor; font.pixelSize: Theme.fontSizeExtraSmall; width: parent.width; truncationMode: TruncationMode.Elide }
+        Label { id: valueLabel; text: root.value; color: root.palette.primaryColor; width: parent.width; truncationMode: TruncationMode.Elide }
+        Label { text: root.description; visible: text.length>0; color: root.palette.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; width: parent.width; wrapMode: Text.Wrap }
     }
 
     // The open menu is shown below the value and pushes the following items down
