@@ -73,6 +73,7 @@ set(QML
     qml/HighlightBar.qml
     qml/HighlightImage.qml
     qml/HoldInteractionHint.qml
+    qml/HorizontalScrollDecorator.qml
     qml/Icon.qml
     qml/IconButton.qml
     qml/IconComboBox.qml
@@ -102,6 +103,7 @@ set(QML
     qml/RemorseItem.qml
     qml/RemorsePopup.qml
     qml/RemoveAnimation.qml
+    qml/ScrollDecorator.qml
     qml/SearchField.qml
     qml/SecondaryButton.qml
     qml/SectionDivider.qml

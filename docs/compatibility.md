@@ -21,8 +21,8 @@ State checked on master c922355 (6.1.1 + #73-#76, #78-#82), 2026-12-27.
 
 ## Summary
 - Device qmldir types/singletons: **86**
-- Load in Kremnium: **74** (73 types + the `Remorse` singleton)
-- Missing in Kremnium: **12**
+- Load in Kremnium: **76** (75 types + the `Remorse` singleton)
+- Missing in Kremnium: **10**
 - C++ members of `plugins.qmltypes` present: **152 of 551** properties, signals and methods; **78 of 226** enum values
 - Public C++ types (`Sailfish.Silica/*`): **28 of 42** present
 
@@ -56,6 +56,7 @@ State checked on master c922355 (6.1.1 + #73-#76, #78-#82), 2026-12-27.
 - [x] `GridItem`
 - [x] `HighlightBar`
 - [x] `HighlightImage`
+- [x] `HorizontalScrollDecorator`
 - [x] `Icon`
 - [x] `IconButton`
 - [x] `IconComboBox`
@@ -83,6 +84,7 @@ State checked on master c922355 (6.1.1 + #73-#76, #78-#82), 2026-12-27.
 - [x] `RemorseItem`
 - [x] `RemorsePopup`
 - [x] `RemoveAnimation`
+- [x] `ScrollDecorator`
 - [x] `SearchField`
 - [x] `SecondaryButton`
 - [x] `SectionHeader`
@@ -109,14 +111,12 @@ State checked on master c922355 (6.1.1 + #73-#76, #78-#82), 2026-12-27.
 - [ ] `ColorPicker`
 - [ ] `ColorPickerDialog`
 - [ ] `ColumnView`
-- [ ] `HorizontalScrollDecorator`
 - [ ] `Keypad`
 - [ ] `NestedGridView`
 - [ ] `PageBusyIndicator`
 - [ ] `PageStack`
 - [ ] `ProgressCircleBase`
 - [ ] `PulleyAnimationHint`
-- [ ] `ScrollDecorator`
 
 ### Extra in Kremnium (not in the device qmldir)
 - `Clipboard`, `CoverAction`, `CoverActionList`, `DateTime`, `Formatter`, `GlassItem`, `Notices`, `PagedView`,
@@ -189,7 +189,7 @@ Missing types and members used by ported apps come first.
 - [ ] `DialogResult` and `DialogStatus` enums (used by ported apps for `Dialog.result` and `Dialog.status`).
 - [ ] `PageNavigation` enum and `PageStack` navigation API: `backNavigation`, `forwardNavigation`,
   `navigationStyle`, `pressed`.
-- [ ] `HorizontalScrollDecorator`, `ScrollDecorator` (sailtrix); `SilicaControl` (tooter Opal.Tabs).
+- [ ] `SilicaControl` (tooter Opal.Tabs).
 - [ ] `PageStack` as a type, `ColumnView`, `NestedGridView`, `Keypad`, `ColorPicker`, `ColorPickerDialog`,
   `ProgressCircleBase`, `PulleyAnimationHint`.
 - [ ] Portrait rotation on a landscape screen.
