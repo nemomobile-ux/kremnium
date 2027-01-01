@@ -15,6 +15,10 @@ FocusScope {
     property bool focusOutBehavior: true
     property alias inputMethodHints: input.inputMethodHints
     // As in TextField
+    property alias validator: input.validator
+    property bool errorHighlight: !acceptableInput
+    property bool acceptableInput: input.acceptableInput
+    property alias _editor: input
     property bool autoScrollEnabled: true
     property int textLeftMargin: Theme.horizontalPageMargin
     property int textRightMargin: Theme.horizontalPageMargin
@@ -39,7 +43,7 @@ FocusScope {
         anchors.leftMargin: root.textLeftMargin
         anchors.rightMargin: root.textRightMargin
         anchors.verticalCenter: parent.verticalCenter
-        color: root.palette.primaryColor
+        color: root.errorHighlight ? root.palette.errorColor : root.palette.primaryColor
         placeholderText: root.placeholderText
         placeholderTextColor: root.palette.secondaryColor
         font.pixelSize: Theme.fontSizeMedium
