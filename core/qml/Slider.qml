@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import QtQuick.Controls 2.0 as QQC2
 import Nemo
+import Nemo as NemoStyle
 import Nemo.Controls as NemoControls
 import Sailfish.Silica 1.0
 
@@ -85,6 +86,40 @@ Item {
             if (!sliderItem._canceled)
                 sliderItem.released()
             sliderItem._canceled = false
+        }
+
+        // The shapes of Nemo's slider, in the colors of the palette
+        background: Item {
+            x: slider.leftPadding
+            y: slider.topPadding + (slider.availableHeight - height) / 2
+            implicitWidth: NemoStyle.Theme.itemWidthLarge
+            implicitHeight: NemoStyle.Theme.itemHeightExtraSmall / 2
+            width: slider.availableWidth
+            height: implicitHeight
+            opacity: slider.enabled ? 1.0 : Theme.opacityLow
+
+            Rectangle {
+                anchors.fill: parent
+                color: sliderItem.palette.primaryColor
+                opacity: Theme.opacityFaint
+            }
+            Rectangle {
+                width: slider.visualPosition * parent.width
+                height: parent.height
+                color: sliderItem.palette.highlightColor
+            }
+        }
+
+        handle: Rectangle {
+            x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+            y: slider.topPadding + (slider.availableHeight - height) / 2
+            implicitWidth: NemoStyle.Theme.itemHeightExtraSmall
+            implicitHeight: NemoStyle.Theme.itemHeightExtraSmall
+            radius: height / 2
+            color: sliderItem.palette.highlightColor
+            border.color: sliderItem.palette.primaryColor
+            border.width: NemoStyle.Theme.itemSpacingExtraSmall / 4
+            scale: slider.pressed ? 1.2 : 1
         }
     }
 

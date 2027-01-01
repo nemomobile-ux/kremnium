@@ -43,8 +43,8 @@ Item {
         // As in Silica, an indicator is idle until running is set
         function test_running() {
             compare(stopped.running, false)
-            compare(stopped.enabled, false)
-            compare(medium.enabled, true)
+            compare(stopped.visible, false)
+            compare(medium.visible, true)
         }
 
         // The label of a BusyLabel goes away with the indicator
