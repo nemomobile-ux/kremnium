@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick
 import Sailfish.Silica 1.0
 import Nemo.Controls 2.0 as Nemo
 
@@ -50,8 +50,12 @@ FocusScope {
 
     property alias contentItem: editorArea
     property alias _editor: input
+    // As in Silica: from the top of the field to the middle of the editor, e.g. for an icon next to the text
+    readonly property real textVerticalCenterOffset: editorArea.y + editorArea.height / 2
 
     signal accepted()
+    // As in Silica; mouse has x and y in the coordinates of the field
+    signal clicked(var mouse)
 
     width: parent ? parent.width : implicitWidth
     implicitHeight: labelArea.height + editorArea.implicitHeight + root.textTopMargin + Theme.paddingMedium
@@ -145,6 +149,13 @@ FocusScope {
                 "enterKeyHighlighted": root.EnterKey.highlighted
             })
             on__InputMethodExtensionsChanged: if (input.activeFocus) Qt.inputMethod.update(Qt.ImPlatformData)
+            // Sees the tap without taking it from the text field
+            TapHandler {
+                onTapped: function(eventPoint, button) {
+                    const point = input.mapToItem(root, eventPoint.position.x, eventPoint.position.y)
+                    root.clicked({ "x": point.x, "y": point.y, "button": button, "accepted": true })
+                }
+            }
             onAccepted: {
                 root.accepted()
                 // As in Silica, the Return key of a hardware keyboard acts as the enter key of the virtual keyboard
@@ -161,6 +172,7 @@ FocusScope {
     function forceActiveFocus() { input.forceActiveFocus() }
     function select(start, end) { input.select(start, end) }
     function selectAll() { input.selectAll() }
+    function deselect() { input.deselect() }
     function copy() { input.copy() }
     function paste() { input.paste() }
     function cut() { input.cut() }
