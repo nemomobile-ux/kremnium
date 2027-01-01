@@ -13,33 +13,44 @@ MouseArea {
     property bool busy: false
     property alias icon: iconImage
 
-    implicitWidth: Theme.iconSizeMedium
-    implicitHeight: Theme.iconSizeSmall
+    // As in Silica, the icon is shown in the switch: above the track here
+    implicitWidth: Math.max(track.width, iconImage.visible ? iconImage.width : 0)
+    implicitHeight: (iconImage.visible ? iconImage.height + Theme.paddingSmall : 0) + track.height
     width: implicitWidth
     height: implicitHeight
 
     onClicked: if (automaticCheck) checked = !checked
 
     Rectangle {
-        anchors.fill: parent
+        anchors.fill: track
         radius: height/2
         color: root.checked ? root.palette.highlightColor : root.palette.secondaryColor
         opacity: root.checked ? 0.8 : 0.4
     }
+    // The knob in primaryColor: white on a dark background, black on a light one
     Rectangle {
-        width: parent.height - 4
+        width: track.height - 4
         height: width
         radius: width/2
-        anchors.verticalCenter: parent.verticalCenter
-        x: root.checked ? parent.width - width - 2 : 2
-        color: "white"
+        anchors.verticalCenter: track.verticalCenter
+        x: track.x + (root.checked ? track.width - width - 2 : 2)
+        color: root.palette.primaryColor
         Behavior on x { NumberAnimation { duration: 120 } }
     }
 
-    Image {
+    Item {
+        id: track
+        width: Theme.iconSizeMedium
+        height: Theme.iconSizeSmall
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+    }
+
+    Icon {
         id: iconImage
-        visible: false
-        width: 0; height: 0
-        property bool highlight: false
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        visible: source.toString().length > 0
+        highlighted: root.highlighted
     }
 }
