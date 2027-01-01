@@ -22,6 +22,12 @@ Item {
             description: "A description that explains the value below the label and the value"
         }
         ValueButton {
+            id: narrow
+            width: 200
+            label: "A long label of a narrow value button"
+            value: "A long value of a narrow value button"
+        }
+        ValueButton {
             id: next
             label: "Next"
         }
@@ -30,6 +36,22 @@ Item {
     TestCase {
         name: "ValueButton"
         when: windowShown
+
+        // At a large scale (Display > Scaling 2) long texts end with an ellipsis inside the button
+        function test_longTextFits() {
+            var column = null
+            for (var i = 0; i < narrow.children.length; i++) {
+                if (narrow.children[i] instanceof Column) {
+                    column = narrow.children[i]
+                }
+            }
+            verify(column.children[0].truncated)
+            verify(column.children[1].truncated)
+            for (var j = 0; j < 2; j++) {
+                var label = column.children[j]
+                verify(label.mapToItem(narrow, label.contentWidth, 0).x <= narrow.width - Theme.horizontalPageMargin)
+            }
+        }
 
         // The text fits in the button: the next button no longer overlaps it
         function test_heightFitsText() {

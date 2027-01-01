@@ -40,6 +40,18 @@ Item {
         }
     }
 
+    // Half the width, as in a Row of two: at a large scale (Display > Scaling 2) the texts are this long
+    ComboBox {
+        id: narrowComboBox
+        y: 600
+        width: 200
+        label: "A long label of a narrow combo box"
+        description: "A description that is wider than the combo box"
+        menu: ContextMenu {
+            MenuItem { text: "A long value of a narrow combo box" }
+        }
+    }
+
     SignalSpy {
         id: activatedSpy
         target: selectedComboBox
@@ -81,6 +93,26 @@ Item {
             var column = selectedComboBox.children[2]
             verify(column.height > 0)
             verify(selectedComboBox.height >= column.y + column.height)
+        }
+
+        // Long texts stay inside the combo box: the label and the value end with an ellipsis, the description wraps
+        function test_longTextFits() {
+            var column = null
+            for (var c = 0; c < narrowComboBox.children.length; c++) {
+                if (narrowComboBox.children[c] instanceof Column) {
+                    column = narrowComboBox.children[c]
+                }
+            }
+            var right = narrowComboBox.width - Theme.horizontalPageMargin
+            for (var i = 0; i < 3; i++) {
+                var label = column.children[i]
+                verify(label.implicitWidth > right - column.x, "text " + i + " is long")
+                verify(label.mapToItem(narrowComboBox, label.width, 0).x <= right, "text " + i + " fits")
+            }
+            verify(column.children[0].truncated)
+            verify(column.children[1].truncated)
+            verify(column.children[2].lineCount > 1)
+            verify(narrowComboBox.height >= column.y + column.height)
         }
 
         // A click opens the menu inside the combo box below the value; choosing an item closes it
