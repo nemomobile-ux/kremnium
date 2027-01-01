@@ -33,6 +33,7 @@ MouseArea {
     height: implicitHeight
 
     property alias text: menuItemText.text
+    property alias font: menuItemText.font
     property string description
     property bool down: pressed && containsMouse
     property bool highlighted: down || activeHighlight
