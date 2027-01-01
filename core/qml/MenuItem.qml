@@ -38,6 +38,7 @@ MouseArea {
     property bool highlighted: down || activeHighlight
     property bool activeHighlight: false
     property color color: root.enabled ? (highlighted ? root.palette.highlightColor : root.palette.primaryColor) : root.palette.secondaryColor
+    property alias horizontalAlignment: menuItemText.horizontalAlignment
 
     signal delayedClick()
 
