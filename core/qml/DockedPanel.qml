@@ -12,9 +12,12 @@ Item {
     property real visibleSize: open ? (dock === Dock.Left || dock === Dock.Right ? width : height) : 0
     property real _visibleSize: visibleSize
     property alias background: bg.data
-    property alias contentItem: contentItem
+    property alias contentItem: flickable.contentItem
+    // As in Silica, where DockedPanel is a SilicaFlickable
+    property alias contentHeight: flickable.contentHeight
+    property alias contentWidth: flickable.contentWidth
 
-    default property alias _content: contentItem.data
+    default property alias _content: flickable.flickableData
 
     z: 10
     // A closed panel is hidden; an open one sits at the edge of its dock
@@ -29,9 +32,12 @@ Item {
         opacity: 0.9
         z: -1
     }
-    Item {
-        id: contentItem
+    Flickable {
+        id: flickable
         anchors.fill: parent
+        // Content that fits the panel does not move
+        boundsBehavior: Flickable.StopAtBounds
+        clip: contentHeight > height || contentWidth > width
     }
 
     function show(immediate) { open = true }
