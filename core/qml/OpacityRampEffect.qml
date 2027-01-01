@@ -6,5 +6,7 @@ Item {
     property real offset: 0.5
     property real slope: 1.0
     property int direction: 0
+    // Not in the public Silica docs; cooktimer sets it
+    property real clampFactor: 0.0
     // Placeholder: effect not implemented
 }
