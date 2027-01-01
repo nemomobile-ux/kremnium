@@ -12,7 +12,8 @@ FocusScope {
     property string label
     property string placeholderText
     property string description
-    property bool errorHighlight: false
+    // As in TextField; a TextArea has no validator, so acceptableInput is true unless the app sets its own rule
+    property bool errorHighlight: !acceptableInput
     property bool acceptableInput: true
     property int textLeftMargin: Theme.horizontalPageMargin
     property int textRightMargin: Theme.horizontalPageMargin
@@ -130,7 +131,7 @@ FocusScope {
             width: parent.width
             // The whole editor area takes the tap, not only the lines of text
             height: Math.max(implicitHeight, parent.height)
-            color: root.color
+            color: root.errorHighlight ? root.palette.errorColor : root.color
             font.pixelSize: Theme.fontSizeMedium
             wrapMode: TextEdit.Wrap
             selectByMouse: true
