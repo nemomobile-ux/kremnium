@@ -1,5 +1,6 @@
 #include "plugin.h"
 #include "TabViewAction.h"
+#include "proxyvalidator.h"
 #include <qqml.h>
 
 void SilicaPrivatePlugin::registerTypes(const char *uri)
@@ -8,6 +9,7 @@ void SilicaPrivatePlugin::registerTypes(const char *uri)
     qmlRegisterModule(uri, 1, 0);
     qmlRegisterUncreatableMetaObject(TabViewAction::staticMetaObject, uri, 1, 0, "TabViewAction",
                                      QStringLiteral("Not creatable as it is an enum type"));
+    qmlRegisterType<ProxyValidator>(uri, 1, 0, "ProxyValidator");
 }
 
 #include "plugin.moc"

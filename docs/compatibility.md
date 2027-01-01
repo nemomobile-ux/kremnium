@@ -124,7 +124,8 @@ State checked on master c922355 (6.1.1 + #73-#76, #78-#82), 2026-12-27.
 - `DefaultCover`: private on the device, public in Kremnium.
 - `HapticsEffect`, `HoldInteractionHint`, `SectionDivider`: not in the device snapshot.
 - C++: `KremniumWindow` (window backend of `ApplicationWindow`), `RegExpValidator`.
-- `Sailfish.Silica.private`: only `TabItem`, `TabBar`, `TabView`.
+- `Sailfish.Silica.private`: only `TabItem`, `TabBar`, `TabView` and the C++ `ProxyValidator` (`strictValidation` of
+  `TextField` and `SearchField`).
 
 ## Public C++ types (`Sailfish.Silica/*` in plugins.qmltypes)
 Present = members and enum values found / all. Missing = the first public (non-`_`) ones.

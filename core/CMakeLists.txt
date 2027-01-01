@@ -175,6 +175,8 @@ qt6_add_qml_module(silicaprivateplugin
         private/plugin.cpp
         private/plugin.h
         private/TabViewAction.h
+        private/proxyvalidator.cpp
+        private/proxyvalidator.h
     QML_FILES
         qml/private/TabItem.qml
         qml/private/TabBar.qml

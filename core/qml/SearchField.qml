@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Nemo.Controls 2.0 as Nemo
+import Sailfish.Silica.private 1.0 as Private
 
 // A focus scope, as in Silica: the field has activeFocus while its input is edited
 FocusScope {
@@ -15,7 +16,8 @@ FocusScope {
     property bool focusOutBehavior: true
     property alias inputMethodHints: input.inputMethodHints
     // As in TextField
-    property alias validator: input.validator
+    property alias validator: proxyValidator.validator
+    property alias strictValidation: proxyValidator.strictValidation
     property bool errorHighlight: !acceptableInput
     property bool acceptableInput: input.acceptableInput
     property alias _editor: input
@@ -46,6 +48,7 @@ FocusScope {
         color: root.errorHighlight ? root.palette.errorColor : root.palette.primaryColor
         placeholderText: root.placeholderText
         placeholderTextColor: root.palette.secondaryColor
+        validator: Private.ProxyValidator { id: proxyValidator }
         font.pixelSize: Theme.fontSizeMedium
         // Maliit reads the enter key of the focused editor here (MInputContext::updateInputMethodExtensions)
         property var __inputMethodExtensions: ({
