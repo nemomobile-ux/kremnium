@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Silica components
+Comment=Sailfish Silica component gallery on kremnium
+Exec=/usr/libexec/kremnium-silicacomponentgallery/kremnium-silicacomponentgallery
+Icon=kremnium-silicacomponentgallery
+Categories=Development;
+
+[X-Sailjail]
+Permissions=
+OrganizationName=org.nemomobile
+ApplicationName=kremnium-silicacomponentgallery
