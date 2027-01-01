@@ -96,9 +96,11 @@ Item {
             compareColor(grabImage(coloredIcon).pixel(16, 16), Qt.rgba(1, 0, 0, 1), "an icon with a color")
             plainIcon.highlighted = true
             coloredIcon.highlighted = true
-            waitForRendering(root)
-            compareColor(grabImage(plainIcon).pixel(16, 16), Theme.highlightColor, "a highlighted icon without a color")
-            compareColor(grabImage(coloredIcon).pixel(16, 16), Qt.rgba(0, 1, 0, 1), "a highlighted icon")
+            // The tinted image loads asynchronously
+            tryVerify(function() { return isColor(grabImage(plainIcon).pixel(16, 16), Theme.highlightColor) }, 5000,
+                      "a highlighted icon without a color")
+            tryVerify(function() { return isColor(grabImage(coloredIcon).pixel(16, 16), Qt.rgba(0, 1, 0, 1)) }, 5000,
+                      "a highlighted icon")
             plainIcon.highlighted = false
             coloredIcon.highlighted = false
         }
