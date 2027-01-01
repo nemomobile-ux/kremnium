@@ -180,8 +180,16 @@ Item {
             return page
         }
 
-        // Silica resolves a relative URL against the caller's file: try the current page, then the app's main file
+        // Silica resolves a relative URL against the caller's file: try that file, the current page, then the app's
+        // main file. The page may be declared in another file: harbour-barcode declares its ScanPage in the main
+        // file, and ScanPage.qml pushes "SettingsPage.qml" from its own folder.
         function _relativePage(page) {
+            var callerUrl = _callerUrl()
+            if (callerUrl) {
+                var callerComponent = Qt.createComponent(_resolved(page, callerUrl))
+                if (callerComponent.status !== Component.Error)
+                    return callerComponent
+            }
             var url = page
             var bases = [stackView.currentItem, applicationWindow]
             for (var i = 0; i < bases.length; i++) {
@@ -193,6 +201,24 @@ Item {
                     return component
             }
             return url
+        }
+
+        // The first file on the JavaScript stack outside of this module ("push@qrc:/Sailfish/Silica/...:210")
+        function _callerUrl() {
+            var frames = new Error().stack.split("\n")
+            for (var i = 0; i < frames.length; i++) {
+                var url = frames[i].replace(/^[^@]*@/, "").replace(/:\d+$/, "")
+                if (/^[a-z]+:/.test(url) && url.indexOf("/Sailfish/Silica/") < 0)
+                    return url
+            }
+            return ""
+        }
+
+        function _resolved(page, baseUrl) {
+            var url = baseUrl.substring(0, baseUrl.lastIndexOf("/") + 1) + page
+            while (/\/[^\/.][^\/]*\/\.\.\//.test(url))
+                url = url.replace(/\/[^\/.][^\/]*\/\.\.\//, "/")
+            return url.replace(/\/\.\//g, "/")
         }
 
         // A page that fails to load is not pushed: StackView would keep an empty entry and the page below it visible
