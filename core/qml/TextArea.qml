@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick
 import Sailfish.Silica 1.0
 
 // A focus scope, as in Silica: the field has activeFocus while its input is edited
@@ -47,6 +47,11 @@ FocusScope {
 
     property alias contentItem: editorArea
     property alias _editor: input
+    // As in Silica: from the top of the text area to the middle of the first line, e.g. for an icon next to the text
+    readonly property real textVerticalCenterOffset: editorArea.y + input.y + input.cursorRectangle.height / 2
+
+    // As in Silica; mouse has x and y in the coordinates of the text area
+    signal clicked(var mouse)
 
     width: parent ? parent.width : implicitWidth
     implicitHeight: labelArea.height + editorArea.implicitHeight + root.textTopMargin + Theme.paddingMedium
@@ -137,6 +142,13 @@ FocusScope {
                 "enterKeyHighlighted": root.EnterKey.highlighted
             })
             on__InputMethodExtensionsChanged: if (input.activeFocus) Qt.inputMethod.update(Qt.ImPlatformData)
+            // Sees the tap without taking it from the editor
+            TapHandler {
+                onTapped: function(eventPoint, button) {
+                    const point = input.mapToItem(root, eventPoint.position.x, eventPoint.position.y)
+                    root.clicked({ "x": point.x, "y": point.y, "button": button, "accepted": true })
+                }
+            }
         }
 
         Label {
@@ -155,6 +167,7 @@ FocusScope {
     function forceActiveFocus() { input.forceActiveFocus() }
     function select(start, end) { input.select(start, end) }
     function selectAll() { input.selectAll() }
+    function deselect() { input.deselect() }
     function copy() { input.copy() }
     function paste() { input.paste() }
     function cut() { input.cut() }
