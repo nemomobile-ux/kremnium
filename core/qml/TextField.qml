@@ -13,8 +13,10 @@ FocusScope {
     property string label
     property string placeholderText
     property string description
-    property bool errorHighlight: false
-    property bool acceptableInput: true
+    // As in Silica: true without a validator; errorHighlight shows the inverse by default.
+    // Apps may set their own acceptableInput (the Sailfish component gallery, harbour-kaidan).
+    property bool errorHighlight: !acceptableInput
+    property bool acceptableInput: input.acceptableInput
     property int textLeftMargin: Theme.horizontalPageMargin
     property int textRightMargin: Theme.horizontalPageMargin
     property int textTopMargin: Theme.paddingMedium
@@ -135,7 +137,7 @@ FocusScope {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            color: root.color
+            color: root.errorHighlight ? root.palette.errorColor : root.color
             placeholderText: root.placeholderText.length > 0 ? root.placeholderText : root.label
             placeholderTextColor: root.placeholderColor
             font.pixelSize: Theme.fontSizeMedium
