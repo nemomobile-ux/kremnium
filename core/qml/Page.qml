@@ -94,6 +94,9 @@ NemoPage {
             popAttached: function(p, op) { return s.popAttached ? s.popAttached(p, op) : null },
             navigateForward: function(op) { return s.navigateForward ? s.navigateForward(op) : null },
             navigateBack: function(op) { return s.navigateBack ? s.navigateBack(op) : (s.pop ? s.pop(undefined, op) : null) },
+            previousPage: function(p) { return s.previousPage ? s.previousPage(p) : null },
+            nextPage: function(p) { return s.nextPage ? s.nextPage(p) : null },
+            find: function(f) { return s.find ? s.find(f) : null },
             completeAnimation: function() { if (s.completeAnimation) s.completeAnimation() },
             _stack: s
         }
