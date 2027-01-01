@@ -54,5 +54,40 @@ Item {
             verify(aliasPlaceholder.visible)
             verify(placeholderChild.enabled)
         }
+
+        function findText(item, text) {
+            for (let i = 0; i < item.children.length; i++) {
+                const child = item.children[i]
+                if (child.text === text)
+                    return child
+                const found = findText(child, text)
+                if (found)
+                    return found
+            }
+            return null
+        }
+
+        // leftMargin, rightMargin and textFormat as in Silica; created from a string, so that a missing property
+        // fails this test only
+        function test_marginsAndTextFormat() {
+            const plain = Qt.createQmlObject('import Sailfish.Silica; ViewPlaceholder { text: "<b>Empty</b>" }',
+                                             root)
+            compare(plain.leftMargin, Theme.horizontalPageMargin)
+            compare(plain.rightMargin, Theme.horizontalPageMargin)
+            compare(plain.textFormat, Text.PlainText)
+            compare(findText(plain, "<b>Empty</b>").textFormat, Text.PlainText)
+            plain.destroy()
+
+            const placeholder = Qt.createQmlObject('import QtQuick; import Sailfish.Silica; ViewPlaceholder {'
+                                                   + ' leftMargin: 40; rightMargin: 10; textFormat: Text.StyledText;'
+                                                   + ' text: "Empty"; hintText: "Pull down" }', root)
+            compare(placeholder.width, root.width)
+            const label = findText(placeholder, "Empty")
+            compare(label.mapToItem(placeholder, 0, 0).x, 40)
+            compare(label.width, root.width - 50)
+            compare(label.textFormat, Text.StyledText)
+            compare(findText(placeholder, "Pull down").textFormat, Text.StyledText)
+            placeholder.destroy()
+        }
     }
 }
