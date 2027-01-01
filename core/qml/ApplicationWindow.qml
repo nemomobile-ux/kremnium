@@ -207,30 +207,63 @@ Item {
             return true
         }
 
+        // As in Silica, a page may change the stack in onStatusChanged (the harbour-sailhub setup wizard clears it
+        // and pushes its first page). StackView refuses a change while it completes one: run it after that one.
+        property int _changing: 0
+        property var _queued: []
+        function _change(operation) {
+            if (_changing > 0) {
+                _queued.push(operation)
+                if (_queued.length === 1)
+                    Qt.callLater(_runQueued)
+                return null
+            }
+            _changing++
+            try {
+                return operation()
+            } finally {
+                _changing--
+            }
+        }
+        function _runQueued() {
+            var operations = _queued
+            _queued = []
+            for (var i = 0; i < operations.length; i++)
+                _change(operations[i])
+        }
+
         function push(page, properties, operation) {
             page = _page(page)
             if (!_loadable(page))
                 return null
-            var item = stackView.push(page, properties === undefined ? {} : properties, operation)
-            pageStackItem.currentPage = stackView.currentItem
-            return item
+            return _change(function() {
+                var item = stackView.push(page, properties === undefined ? {} : properties, operation)
+                pageStackItem.currentPage = stackView.currentItem
+                return item
+            })
         }
         function pop(page, operation) {
-            var item = stackView.pop(page, operation)
-            pageStackItem.currentPage = stackView.currentItem
-            return item
+            return _change(function() {
+                var item = stackView.pop(page, operation)
+                pageStackItem.currentPage = stackView.currentItem
+                return item
+            })
         }
         function replace(page, properties, operation) {
             page = _page(page)
             if (!_loadable(page))
                 return null
-            var item = stackView.replace(page, properties === undefined ? {} : properties, operation)
-            pageStackItem.currentPage = stackView.currentItem
-            return item
+            return _change(function() {
+                var item = stackView.replace(page, properties === undefined ? {} : properties, operation)
+                pageStackItem.currentPage = stackView.currentItem
+                return item
+            })
         }
         function clear() {
-            stackView.clear()
-            pageStackItem.currentPage = null
+            _change(function() {
+                stackView.clear()
+                pageStackItem.currentPage = null
+            })
         }
         function animatorPush(page, properties, operation) {
             var item = push(page, properties, operation)
