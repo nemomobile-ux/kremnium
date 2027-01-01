@@ -9,7 +9,8 @@ SET(SOURCES
     declarativebuttonlayout.cpp
     declarativeregexpvalidator.cpp
     declarativenotice.cpp
-    silicascreen.cpp)
+    silicascreen.cpp
+    silicaformat.cpp)
 
 SET(HEADERS
     plugin.h
@@ -65,7 +66,6 @@ set(QML
     qml/FadeAnimation.qml
     qml/FadeAnimator.qml
     qml/FirstTimeUseCounter.qml
-    qml/Formatter.qml
     qml/FullscreenContentPage.qml
     qml/GlassItem.qml
     qml/GridItem.qml
@@ -129,9 +129,6 @@ set(QML
     qml/ViewPlaceholder.qml)
 
 set_source_files_properties(qml/Clipboard.qml PROPERTIES
-    QT_QML_SINGLETON_TYPE TRUE
-)
-set_source_files_properties(qml/Formatter.qml PROPERTIES
     QT_QML_SINGLETON_TYPE TRUE
 )
 set_source_files_properties(qml/Notices.qml PROPERTIES
