@@ -21,13 +21,6 @@ MouseArea {
 
     onClicked: if (automaticCheck) checked = !checked
 
-    Image {
-        id: iconItem
-        visible: false
-        width: 0; height: 0
-        property bool highlight: false
-    }
-
     Rectangle {
         id: indicator
         anchors.left: parent.left
@@ -40,9 +33,20 @@ MouseArea {
         opacity: 0.6
     }
 
+    // Silica's IconTextSwitch sets the icon; TextSwitch shows none unless its source is set
+    Icon {
+        id: iconItem
+        anchors.left: indicator.right
+        anchors.leftMargin: visible ? Theme.paddingMedium : 0
+        anchors.verticalCenter: parent.verticalCenter
+        width: visible ? implicitWidth : 0
+        visible: source.toString().length > 0
+        highlighted: root.highlighted
+    }
+
     Column {
         id: contentColumn
-        anchors.left: indicator.right
+        anchors.left: iconItem.right
         anchors.leftMargin: Theme.paddingMedium
         anchors.right: parent.right
         anchors.rightMargin: Theme.horizontalPageMargin
