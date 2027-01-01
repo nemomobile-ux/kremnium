@@ -91,8 +91,10 @@ Item {
     onMinimumValueChanged: if (slider.from !== minimumValue) slider.from = minimumValue
     onMaximumValueChanged: if (slider.to !== maximumValue) slider.to = maximumValue
     onStepSizeChanged: if (slider.stepSize !== stepSize) slider.stepSize = stepSize
+    // No global functions such as isNaN() here: in the delegate of a Repeater with a JS array model they were
+    // looked up in the model data. A NaN is the only value that is not equal to itself.
     onValueChanged: {
-        if (value === undefined || isNaN(Number(value))) {
+        if (value === undefined || value !== value) {
             sliderItem.value = 0
             return
         }
@@ -100,7 +102,7 @@ Item {
     }
 
     Component.onCompleted: {
-        if (sliderItem.value === undefined || isNaN(Number(sliderItem.value))) sliderItem.value = 0
+        if (sliderItem.value === undefined || sliderItem.value !== sliderItem.value) sliderItem.value = 0
         slider.from = sliderItem.minimumValue
         slider.to = sliderItem.maximumValue
         slider.stepSize = sliderItem.stepSize
