@@ -80,6 +80,10 @@ void QQuickKremniumControlsExtensionPlugin::registerTypes(const char* uri)
     qmlRegisterSingletonType<SilicaFormat>(uri, 1, 0, "Format", [](QQmlEngine *engine, QJSEngine *) -> QObject * {
         return new SilicaFormat(engine);
     });
+    // As in Silica, Formatter is the same type: apps write Format.formatDate(date, Formatter.DurationElapsed)
+    qmlRegisterSingletonType<SilicaFormat>(uri, 1, 0, "Formatter", [](QQmlEngine* engine, QJSEngine*) -> QObject* {
+        return new SilicaFormat(engine);
+    });
     qmlRegisterSingletonType<SilicaStandardPaths>(uri, 1, 0, "StandardPaths", [](QQmlEngine* engine, QJSEngine*) -> QObject* {
         return new SilicaStandardPaths(engine);
     });

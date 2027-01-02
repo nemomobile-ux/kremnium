@@ -119,8 +119,8 @@ State checked on master c922355 (6.1.1 + #73-#76, #78-#82), 2026-12-27.
 - [ ] `PulleyAnimationHint`
 
 ### Extra in Kremnium (not in the device qmldir)
-- `Clipboard`, `CoverAction`, `CoverActionList`, `DateTime`, `Formatter`, `GlassItem`, `Notices`, `PagedView`,
-  `SilicaItem`: C++ types on the device, QML files in Kremnium.
+- `Clipboard`, `CoverAction`, `CoverActionList`, `DateTime`, `GlassItem`, `Notices`, `PagedView`, `SilicaItem`: C++
+  types on the device, QML files in Kremnium.
 - `DefaultCover`: private on the device, public in Kremnium.
 - `HapticsEffect`, `HoldInteractionHint`, `SectionDivider`: not in the device snapshot.
 - C++: `KremniumWindow` (window backend of `ApplicationWindow`), `RegExpValidator`.
