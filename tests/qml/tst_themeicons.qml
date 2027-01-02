@@ -3,7 +3,7 @@ import QtTest
 import Sailfish.Silica
 
 // The theme icons come from tests/qml/data/themes (M_THEME_DIR, set by ctest): white 16x16 bluetooth-b.png, plus.png,
-// lock.png and hand-pointer.png
+// lock.png, hand-pointer.png, thumbs-up.png, wifi.png and signal.png
 Item {
     id: root
     width: 480
@@ -39,6 +39,24 @@ Item {
         x: 100
         y: 100
         source: "image://theme/icon-m-gesture?#0000ff"
+    }
+    // Icons of packaged Sailfish apps: harbour-sailhn (score), harbour-stumblefish (Wi-Fi and cell buttons)
+    Image {
+        id: like
+        y: 200
+        source: "image://theme/icon-s-like?#0000ff"
+    }
+    Image {
+        id: wlan
+        x: 100
+        y: 200
+        source: "image://theme/icon-m-wlan?#0000ff"
+    }
+    Image {
+        id: mobileNetwork
+        x: 200
+        y: 200
+        source: "image://theme/icon-m-mobile-network?#0000ff"
     }
     Image {
         id: glacierName
@@ -78,6 +96,15 @@ Item {
                 compare(images[i].implicitWidth, Theme.iconSizeMedium)
                 var image = grabImage(images[i])
                 compare(image.pixel(images[i].width / 2, images[i].height / 2), Qt.color("#0000ff"))
+            }
+        }
+
+        function test_appIcons() {
+            var images = [like, wlan, mobileNetwork]
+            for (var i = 0; i < images.length; i++) {
+                tryCompare(images[i], "status", Image.Ready)
+                var image = grabImage(images[i])
+                compare(image.pixel(images[i].width / 2, images[i].height / 2), Qt.color("#0000ff"), images[i].source)
             }
         }
 
