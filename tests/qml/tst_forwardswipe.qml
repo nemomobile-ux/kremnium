@@ -20,6 +20,14 @@ Item {
     }
 
     Component {
+        id: attachedPageWithText
+        Page {
+            objectName: "attached"
+            property string text
+        }
+    }
+
+    Component {
         id: noForwardPage
         Page { forwardNavigation: false }
     }
@@ -62,6 +70,14 @@ Item {
             mouseDrag(window, 360, 300, -250, 0)
             tryCompare(window.pageStack, "depth", 2)
             compare(window.pageStack.currentPage.objectName, "attached")
+        }
+
+        // harbour-spokentimer passes its settings and timer to the attached settings page
+        function test_attachedPageGetsProperties() {
+            window.pageStack.pushAttached(attachedPageWithText, { text: "passed" })
+            mouseDrag(window, 360, 300, -250, 0)
+            tryCompare(window.pageStack, "depth", 2)
+            compare(window.pageStack.currentPage.text, "passed")
         }
 
         function test_rightSwipeStays() {

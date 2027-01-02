@@ -246,6 +246,7 @@ Item {
         }
 
         property var _attachedPage: null
+        property var _attachedProperties: ({})
         // As in Silica, the page is attached to the current page, and stays attached when the user goes back to it
         property Item _attachedTo: null
         property var _currentContainer: ({ attachedContainer: null })
@@ -254,17 +255,19 @@ Item {
         // and null while the initial page activates (harbour-fahrplan2 attaches in onStatusChanged)
         function pushAttached(page, properties) {
             _attachedPage = page
+            _attachedProperties = properties === undefined ? {} : properties
             _attachedTo = stackView.depth > 0 ? stackView.get(stackView.depth - 1, StackView.DontLoad) : null
             return page
         }
         function popAttached(page, operation) {
             _attachedPage = null
+            _attachedProperties = {}
             _attachedTo = null
             return null
         }
         function navigateForward(operation) {
             if (_attachedPage && _attachedTo === stackView.currentItem)
-                return push(_attachedPage, {}, operation)
+                return push(_attachedPage, _attachedProperties, operation)
             return null
         }
         // As in Silica, the first page from the top for which func returns true
